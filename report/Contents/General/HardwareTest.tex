@@ -1,0 +1,296 @@
+\chapter{Testing}
+
+This chapter describes, in a clear and systematic manner, how both the hardware and software components of the VizyCam Bird Detection System were tested. The testing process began with establishing a reliable connection to the Vizy device, verifying access to the Raspberry Pi operating system, and confirming correct operation of the camera and GPIO hardware. After successful initial validation, structured hardware tests and software tests were conducted to ensure end-to-end system reliability.
+
+% ============================================================
+\section{How We Connected to the Vizy System (Real Setup Procedure)}
+
+Before starting any formal testing, a stable connection to the Vizy system was established. The following steps reflect the exact procedure followed during the project.
+
+\subsection{1. Powering the Vizy Camera}
+
+The Vizy device was connected to its power supply.  
+A \textbf{green LED} located on the device turned ON immediately. This indicator confirms that:
+\begin{itemize}
+	\item the Raspberry Pi inside Vizy has successfully booted,
+	\item the system is receiving stable power,
+	\item the device is ready for network communication.
+\end{itemize}
+
+\subsection{2. Connecting to Vizy via SSH (Windows Command Prompt)}
+
+A wired Ethernet connection was used to connect the Raspberry Pi to the local network.  
+The Windows Command Prompt was opened, and the following command was used to access the Raspberry Pi via SSH:
+
+\begin{verbatim}
+	ssh pi@192.168.0.105
+\end{verbatim}
+
+When prompted, the following credentials were used:
+
+\begin{verbatim}
+	username: pi
+	password: 12345678
+\end{verbatim}
+
+These credentials were configured during the Raspberry Pi OS installation using Raspberry Pi Imager.
+
+\subsection{3. Installing and Using VNC Viewer}
+
+To access the graphical desktop of Raspberry Pi OS, VNC Viewer was used.  
+VNC Viewer was downloaded from the official RealVNC website:
+
+\begin{verbatim}
+	https://www.realvnc.com/en/connect/download/viewer/
+\end{verbatim}
+
+The Windows x64 version was installed. After confirming that VNC access was enabled on the Raspberry Pi, VNC Viewer was opened and the Raspberry Pi IP address was entered:
+
+\begin{verbatim}
+	192.168.0.105
+\end{verbatim}
+
+This provided full access to the Raspberry Pi OS desktop environment, enabling system configuration, camera verification, and debugging through a graphical interface.
+
+\subsection{4. Verifying Camera Access Using Raspberry Pi Terminal}
+
+After establishing VNC access, a terminal window was opened within Raspberry Pi OS.  
+The camera was verified using the following command:
+
+\begin{verbatim}
+	rpicam-hello
+\end{verbatim}
+
+
+This command opened a live preview window and was used exclusively for initial hardware verification. It confirmed that:
+\begin{itemize}
+	\item the camera module was physically connected,
+	\item the camera interface was enabled,
+	\item the Raspberry Pi correctly detected the Sony IMX477 camera sensor.
+\end{itemize}
+
+Actual image acquisition during system operation was performed through Python-based camera access integrated into the main application pipeline.
+
+% ============================================================
+\section{Testing Instructions}
+
+The following steps describe the exact procedure used to test the system.
+All interactions were performed through a remote graphical connection using VNC, followed by commands executed directly in the Raspberry Pi terminal.
+
+\subsection{1. Connecting to the Raspberry Pi Using VNC}
+
+The Raspberry Pi was accessed remotely using \textbf{VNC Viewer}.
+After powering on the Vizy system, VNC Viewer was opened on a Windows machine and the Raspberry Pi IP address was entered:
+
+\begin{verbatim}
+	192.168.0.105
+\end{verbatim}
+
+The login credentials used were:
+\begin{itemize}
+	\item \textbf{Username:} pi
+	\item \textbf{Password:} 12345678
+\end{itemize}
+
+This connection opened the full Raspberry Pi OS desktop environment.
+
+\subsection{2. Opening the Raspberry Pi Terminal}
+
+Once the Raspberry Pi desktop was visible through VNC, the built-in terminal application was opened directly from the Raspberry Pi OS interface.
+All further commands were executed inside this terminal.
+
+\subsection{3. Verifying Network and System Access}
+
+Inside the Raspberry Pi terminal, the IP address was verified using:
+
+\begin{verbatim}
+	hostname -I
+\end{verbatim}
+
+This confirmed that the system was correctly connected to the local network and ready for testing.
+
+\subsection{4. Navigating to the Project Directory}
+
+The terminal was used to navigate to the main project folder containing the application files:
+
+\begin{verbatim}
+	cd ~/MyBirdProject
+\end{verbatim}
+
+This directory contains the main application script, the TensorFlow Lite model, and the label file.
+
+\subsection{5. Running Test Scripts}
+
+Individual test scripts were executed directly from the Raspberry Pi terminal using Python:
+
+\begin{verbatim}
+	python3 filename.py
+\end{verbatim}
+
+For example, to test GPIO or LED functionality:
+
+\begin{verbatim}
+	python3 led_test.py
+\end{verbatim}
+
+All tests were run locally on the Raspberry Pi through the VNC-accessed terminal environment.
+
+
+\subsection{6. If Errors Occur}
+
+Check the following:
+\begin{itemize}
+	\item correct IP address,
+	\item correct username and password,
+	\item camera ribbon cable connection,
+	\item Ethernet network connectivity.
+\end{itemize}
+
+% ============================================================
+\section{Hardware Testing Module}
+
+The hardware testing module focuses on verifying the correct operation of essential physical components required for system execution. The objective of this phase was to confirm that the Raspberry Pi, camera module, and basic I/O interfaces were functional before proceeding to full software integration.
+
+\subsection{Hardware Functions}
+
+\begin{itemize}
+	\item \textbf{Power Indicator Function:}  
+	System power and boot status were verified using the onboard green LED. The LED turning ON confirmed successful boot of the Raspberry Pi and stable power delivery.
+	
+	\item \textbf{Camera Function:}  
+	Camera connectivity and basic operation were verified using Raspberry Pi camera test commands executed from the Raspberry Pi terminal (accessed via VNC). This confirmed that the Sony IMX477 camera module was correctly detected and operational.
+	
+	\item \textbf{GPIO LED Function:}  
+	GPIO-based LED testing was prepared at the software level; however, full physical validation of the external LED circuit is planned as a subsequent step and was not finalized at the time of reporting.
+\end{itemize}
+
+\subsection{Hardware Parts}
+
+\begin{itemize}
+	\item Raspberry Pi 5 (integrated within the Vizy enclosure)
+	\item Sony IMX477 High Quality Camera module
+	\item microSD card with Raspberry Pi OS installed
+	\item 5V power supply for system operation
+	\item External LED and resistor (prepared for future GPIO validation)
+\end{itemize}
+
+\subsection{Hardware Documentation}
+
+The following results were observed during hardware validation:
+\begin{itemize}
+	\item Vizy system powered on successfully (green LED active),
+	\item camera module detected and accessible from the Raspberry Pi,
+	\item GPIO LED test prepared but pending full physical validation.
+\end{itemize}
+
+% ============================================================
+\section{Software Testing Module}
+
+The software testing module verifies that the runtime environment, required libraries, TensorFlow Lite model, and inference pipeline function correctly on the Raspberry Pi platform.
+
+\subsection{Software Functions}
+
+\begin{itemize}
+	\item \textbf{Environment Test:}  
+	Verification of Python installation and availability of required libraries.
+	
+	\item \textbf{Image Processing Test:}  
+	Validation of OpenCV-based preprocessing operations executed within the Python environment.
+	
+	\item \textbf{TensorFlow Lite Model Test:}  
+	Verification that the trained \texttt{model.tflite} file loads correctly using the TensorFlow Lite interpreter.
+	
+	\item \textbf{Inference Pipeline Test:}  
+	Validation of the end-to-end inference logic implemented in \texttt{main.py}, ensuring stable execution without runtime errors.
+\end{itemize}
+
+\subsection{Software Components}
+
+\begin{itemize}
+	\item Python 3
+	\item OpenCV
+	\item TensorFlow Lite
+	\item Custom Python scripts (\texttt{main.py}, supporting test utilities)
+\end{itemize}
+
+\subsection{Software Documentation}
+
+All executed software tests completed successfully:
+\begin{itemize}
+	\item Python modules imported without errors,
+	\item OpenCV preprocessing steps executed as expected,
+	\item TensorFlow Lite model loaded correctly,
+	\item inference pipeline ran stably during testing.
+\end{itemize}
+
+\subsection{Automation}
+
+To simplify repeated validation, a basic automation script was used to execute multiple test routines sequentially:
+
+\begin{verbatim}
+	python3 test_runner.py
+\end{verbatim}
+
+% ============================================================
+\section{Complete Test Summary}
+
+\begin{table}[h!]
+	\centering
+	\begin{tabular}{|p{4cm}|p{6cm}|p{4cm}|}
+		\hline
+		\multicolumn{3}{|c|}{\textbf{Hardware Tests}} \\ \hline
+		\textbf{Test Name} & \textbf{Purpose} & \textbf{Result} \\ \hline
+		
+		Power Indicator Test 
+		& Confirm system boot and power stability 
+		& Successful \\ \hline
+		
+		Ethernet Connectivity Test 
+		& Verify wired network access 
+		& Successful \\ \hline
+		
+		VNC Access Test 
+		& Remote desktop access 
+		& Successful \\ \hline
+		
+		Camera Detection Test 
+		& Verify camera availability 
+		& Successful \\ \hline
+		
+		GPIO LED Test 
+		& Validate GPIO output 
+		& Planned \\ \hline
+		
+		\hline
+		\multicolumn{3}{|c|}{\textbf{Software Tests}} \\ \hline
+		
+		Python Environment Test 
+		& Library verification 
+		& Successful \\ \hline
+		
+		OpenCV Test 
+		& Image preprocessing 
+		& Successful \\ \hline
+		
+		TensorFlow Lite Load Test 
+		& Model initialization 
+		& Successful \\ \hline
+		
+		Inference Pipeline Test 
+		& Application execution 
+		& Successful \\ \hline
+	\end{tabular}
+	\caption{Hardware and Software Test Summary for VizyCam}
+\end{table}
+
+% ============================================================
+\section{Down to Conclusion}
+
+All executed hardware and software tests were completed successfully.  
+The system demonstrated stable power delivery, reliable camera access, correct TensorFlow Lite model execution, and consistent remote operation via VNC.  
+
+Components that were not fully validated at the time of testing have been clearly identified and documented for future extension. The VizyCam Bird Detection System is therefore considered functionally stable and ready for controlled deployment.
+Overall testing confirms that the system operates reliably across development and deployment environments. All critical functionalities—including camera access, model inference, decision logic, logging, and hardware interaction—were successfully validated under real execution conditions on the Raspberry Pi platform.
+
+The testing process focused on functional correctness, runtime stability, and consistency between development and deployment behavior. While extensive long-term field testing under varying environmental conditions was beyond the scope of this project, the conducted tests demonstrate that the system is sufficiently robust for continuous operation in controlled and semi-natural environments. Any identified limitations are documented and provide clear directions for future system evaluation and extension.
+

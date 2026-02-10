@@ -1,0 +1,88 @@
+\chapter{GPIO Pinout and Peripheral Interfacing}
+
+The Raspberry Pi 5 exposes a 40-pin GPIO (General Purpose Input/Output) header, providing versatile connectivity options for sensors, actuators, cameras, displays, and other peripherals. This chapter gives a comprehensive guide for developers to utilize the GPIO pins efficiently, including pin functions, voltage specifications, safe interfacing, and common use cases.
+
+\section{GPIO Header Overview}
+
+The Raspberry Pi 5 maintains the standard 40-pin header configuration found in previous models. Key details:
+
+\begin{itemize}
+	\item \textbf{Power Pins:} 3.3V and 5V supply pins for external modules.
+	\item \textbf{Ground Pins:} Multiple GND pins for stable voltage reference.
+	\item \textbf{Digital I/O Pins:} Programmable pins capable of input/output signals.
+	\item \textbf{Special Function Pins:} PWM, I2C, SPI, UART interfaces for advanced peripherals.
+\end{itemize}
+
+\section{GPIO Pin Functions}
+
+\begin{itemize}
+	\item \textbf{GPIO Pins:} Programmable for digital input/output.
+	\item \textbf{PWM Pins:} Pulse-width modulation for motor control, LED brightness.
+	\item \textbf{I2C Pins:} SDA and SCL for connecting sensors and displays.
+	\item \textbf{SPI Pins:} MISO, MOSI, SCLK, CE for high-speed peripheral communication.
+	\item \textbf{UART Pins:} TX, RX for serial communication.
+	\item \textbf{Power Pins:} 5V, 3.3V, and GND.
+\end{itemize}
+
+\section{Safe Interfacing Guidelines}
+
+\begin{todolist}
+	\item Always use resistors or level shifters to prevent voltage mismatch.
+	\item Avoid drawing more than 50 mA from a single GPIO pin.
+	\item Connect GND pins between Pi and peripheral modules.
+	\item Use protective diodes for inductive loads like motors.
+\end{todolist}
+
+\section{Common Peripheral Examples}
+
+\begin{itemize}
+	\item \textbf{LEDs and Buttons:} Simple digital output/input.
+	\item \textbf{Motors and Servos:} Controlled via PWM or H-Bridge circuits.
+	\item \textbf{Sensors:} Temperature, pressure, humidity, light sensors using I2C or SPI.
+	\item \textbf{Displays:} OLED, LCD, and touchscreens via I2C, SPI, or DSI.
+\end{itemize}
+
+\section{GPIO Pinout Diagram}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[every node/.style={draw, minimum width=1.8cm, minimum height=0.7cm, align=center, font=\footnotesize}]
+		% Left column (Pins 1-20)
+		\node[fill=red!20] (P1) at (0,0) {5V};
+		\node[fill=gray!20, below=0.3cm of P1] (P3) {GPIO 2 (SDA1)};
+		\node[fill=gray!20, below=0.3cm of P3] (P5) {GPIO 3 (SCL1)};
+		\node[fill=red!20, below=0.3cm of P5] (P7) {GPIO 4};
+		\node[fill=gray!20, below=0.3cm of P7] (P9) {GND};
+		\node[fill=gray!20, below=0.3cm of P9] (P11) {GPIO 17};
+		\node[fill=gray!20, below=0.3cm of P11] (P13) {GPIO 27};
+		\node[fill=gray!20, below=0.3cm of P13] (P15) {GPIO 22};
+		\node[fill=red!20, below=0.3cm of P15] (P17) {3.3V};
+		\node[fill=gray!20, below=0.3cm of P17] (P19) {GPIO 10 (MOSI)};
+		
+		% Right column (Pins 2-40)
+		\node[fill=gray!20, right=1.5cm of P1] (P2) {5V};
+		\node[fill=gray!20, below=0.3cm of P2] (P4) {GPIO 14 (TXD)};
+		\node[fill=gray!20, below=0.3cm of P4] (P6) {GND};
+		\node[fill=gray!20, below=0.3cm of P6] (P8) {GPIO 15 (RXD)};
+		\node[fill=gray!20, below=0.3cm of P8] (P10) {GND};
+		\node[fill=gray!20, below=0.3cm of P10] (P12) {GPIO 18 (PWM)};
+		\node[fill=gray!20, below=0.3cm of P12] (P14) {GND};
+		\node[fill=gray!20, below=0.3cm of P14] (P16) {GPIO 23};
+		\node[fill=gray!20, below=0.3cm of P16] (P18) {GPIO 24};
+		\node[fill=gray!20, below=0.3cm of P18] (P20) {GND};
+		
+		% Connect left and right visually
+		\draw[dashed] (P1.east) -- (P2.west);
+		\draw[dashed] (P3.east) -- (P4.west);
+		\draw[dashed] (P5.east) -- (P6.west);
+		\draw[dashed] (P7.east) -- (P8.west);
+		\draw[dashed] (P9.east) -- (P10.west);
+		\draw[dashed] (P11.east) -- (P12.west);
+		\draw[dashed] (P13.east) -- (P14.west);
+		\draw[dashed] (P15.east) -- (P16.west);
+		\draw[dashed] (P17.east) -- (P18.west);
+		\draw[dashed] (P19.east) -- (P20.west);
+		
+	\end{tikzpicture}
+	\caption{Raspberry Pi 5 40-Pin GPIO Layout (simplified)}
+\end{figure}

@@ -1,0 +1,82 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Wings $
+% $Datum: 2020-07-24 09:05:07Z $
+% $Pfad: GDV/Vortraege/latex - Ausarbeitung/Kapitel/Einleitung.tex $
+% $Version: 4732 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Introduction}
+
+\section{Problem Description}
+Automated monitoring and identification of bird species is a crucial task in conservation biology, ecological research, and smart environmental monitoring. Traditional bird identification methods often rely on manual observation or expensive, proprietary equipment, which can limit scalability, temporal resolution, and real-time responsiveness \cite{Jolles:2021, Wilkinson2021}. Moreover, human observation is prone to error, fatigue, and observer bias, which can compromise data quality \cite{Droissart2021, Pestell2025}.
+
+Recent advances in embedded computing, particularly the emergence of high-performance yet affordable platforms like the Raspberry Pi, have enabled researchers to deploy low-cost, autonomous monitoring systems in natural habitats \cite{Mathe:2024, Ghael:2021, Hosny:2023}. Combined with high-resolution camera modules and AI accelerators, these systems facilitate real-time object detection, species classification, and data logging without relying on cloud infrastructure \cite{Dhake:2025, Brook2025, Lambert:2024}. This technological shift allows researchers and conservationists to deploy scalable monitoring networks, enhancing species monitoring over large geographic areas while maintaining high temporal resolution.
+
+\section{Project Aim}
+The aim of this project is to design and implement an integrated bird identification system leveraging the Raspberry Pi 5, RASP CAM HQ, RPIZ CAM 16MM, and the Raspberry Pi AI Kit. The system is designed to:  
+\begin{enumerate}
+	\item Localize birds within captured images using state-of-the-art object detection algorithms \cite{Dhake:2025, Pestell2025}.
+	\item Identify the species of the detected birds through optimized classification models suitable for edge computing \cite{Brook2025, Delussu2024}.
+	\item Save identification results persistently for subsequent analysis and monitoring \cite{Wilkinson2021, Belcore2019}.
+	\item Activate a green LED as a user-friendly indicator upon successful identification, ensuring immediate feedback in field conditions.
+\end{enumerate}
+By processing data locally on the Raspberry Pi, the system addresses privacy concerns and reduces dependency on network connectivity, which is critical for remote ecological applications \cite{Lambert:2024, UsingNAS:2025}.
+
+\section{Literature Review}
+The Raspberry Pi has been widely adopted in ecological, environmental, and engineering domains due to its affordability, versatility, and ease of integration with sensors and peripherals \cite{Mathe:2024, Sahu:2021, Ghael:2021}. Applications range from wildlife monitoring and canopy dynamics assessment \cite{Jolles:2021, Wilkinson2021, Droissart2021} to UAV-based remote sensing \cite{Belcore2019, Kersten2024, Taylor2023}.  
+
+Embedded AI systems, particularly those using convolutional neural networks (CNNs), have demonstrated high accuracy in object detection and species classification while maintaining low computational footprints \cite{Dhake:2025, Pestell2025}. Edge inference allows these models to operate on-device, reducing latency and enabling real-time monitoring, which is essential for behavioral studies and rapid response to ecological events \cite{Brook2025, Delussu2024}. The integration of AI accelerators and optimized software frameworks has further enhanced the feasibility of deploying complex models on Raspberry Pi hardware \cite{Lambert:2024, Dhake:2025}.
+
+Performance evaluation studies highlight the capabilities and limitations of different Raspberry Pi models in real-world applications, including power consumption, virtualization, network storage, and video streaming \cite{Gamess:2025, GamessEvaluation:2025, UsingNAS:2025}. These findings are critical for selecting the appropriate hardware configuration that balances computational requirements, energy efficiency, and field deployability.
+
+\section{Challenges}
+Despite technological advances, several challenges persist in deploying embedded bird monitoring systems. First, constrained processing power and memory limit the complexity of on-device AI models, necessitating careful optimization \cite{Dhake:2025, Gamess:2025}. Second, natural environmental variability—such as lighting changes, occlusions, and motion—can degrade detection accuracy \cite{Pestell2025, Delussu2024}. Third, obtaining labeled training data for diverse bird species is difficult, particularly for rare or cryptic species, which can limit model generalization \cite{Brook2025, Jolles:2021}. Finally, real-time performance must be balanced against energy consumption, as field deployments often rely on battery or solar-powered setups \cite{Lambert:2024, Belcore2019}.
+
+\section{Proposed Solution}
+To address these challenges, the proposed system employs:  
+\begin{itemize}
+	\item Hardware: Raspberry Pi 5, RASP CAM HQ, RPIZ CAM 16MM, and the Raspberry Pi AI Kit, providing sufficient computational resources and camera resolution for edge inference \cite{Dhake:2025, Lambert:2024}.
+	\item Software: Lightweight object detection and classification algorithms, optimized for Raspberry Pi deployment \cite{Brook2025, Dhake:2025}.
+	\item Data Handling: Local logging of identification results to avoid network dependency and ensure data integrity in remote field conditions \cite{Wilkinson2021, UsingNAS:2025}.
+	\item User Feedback: Visual indicator via a green LED for immediate confirmation of successful identification, facilitating intuitive operation in field conditions.
+\end{itemize}
+This end-to-end approach ensures scalability, real-time performance, and robustness in diverse ecological monitoring scenarios \cite{Dhake:2025, Brook2025, Pestell2025}.
+
+
+\begin{figure}[h!]
+	\centering
+	\begin{tikzpicture}[
+		node distance=2cm,
+		every node/.style={text centered, rounded corners, minimum width=3.5cm, minimum height=1cm},
+		startstop/.style={rectangle, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black, fill=red!30},
+		process/.style={rectangle, minimum width=3cm, minimum height=1cm,text centered, draw=black, fill=blue!30},
+		arrow/.style={thick,->,>=stealth},
+		shadow/.style={drop shadow, opacity=0.6}
+		]
+		
+		% Nodes
+		\node[startstop, shadow] (camera) {Camera Module\\(RASP CAM HQ / RPIZ CAM 16MM)};
+		\node[process, shadow, below=of camera] (pi) {Raspberry Pi 5\\with AI Kit};
+		\node[process, shadow, below left=of pi, xshift=-2.5cm] (preprocess) {Image Preprocessing\\(resizing, normalization)};
+		\node[process, shadow, below=of preprocess] (detect) {Object Detection\\(Localize Birds)};
+		\node[process, shadow, below=of detect] (classify) {Species Classification\\(CNN / Edge AI)};
+		\node[process, shadow, below=of classify] (log) {Data Logging\\(Save results locally)};
+		\node[startstop, shadow, below right=of pi, xshift=2.5cm] (led) {LED Indicator\\(Green LED for success)};
+		
+		% Arrows
+		\draw[arrow] (camera) -- (pi);
+		\draw[arrow] (pi) -- (preprocess);
+		\draw[arrow] (preprocess) -- (detect);
+		\draw[arrow] (detect) -- (classify);
+		\draw[arrow] (classify) -- (log);
+		\draw[arrow] (pi) -- (led);
+		
+		% Optional: curved connection for visual clarity
+		\draw[arrow, bend right=25] (pi.east) to (led.north west);
+		
+	\end{tikzpicture}
+	\caption{Workflow of the Raspberry Pi-based Bird Identification System}
+	\label{fig:bird-system-workflow}
+\end{figure}

@@ -1,0 +1,21 @@
+\chapter{Full Camera and AI Pipeline Test}
+
+This chapter validates the complete operational workflow of the system, from live image capture using the Raspberry Pi HQ Camera to on-device machine learning inference using a TensorFlow Lite model. The objective is to confirm correct integration of camera input, preprocessing, and classification logic prior to continuous deployment.
+
+\section{Step 1: Camera Capture Validation}
+Before running the full inference pipeline, the camera was tested independently using the Raspberry Pi camera utilities:
+\begin{verbatim}
+	rpicam-still -o image.jpg
+\end{verbatim}
+
+This step confirms correct camera detection, image capture capability, and proper CSI interface functionality.
+
+\section{Step 2: End-to-End AI Inference Execution}
+The complete camera-to-inference pipeline was executed using the project’s main Python application. This script integrates live camera input, preprocessing, TensorFlow Lite inference, and decision logic:
+\begin{verbatim}
+	python3 main.py
+\end{verbatim}
+
+During execution, frames captured by the camera are processed in real time, resized to match the model input dimensions, and passed to the trained TensorFlow Lite classification model. Prediction confidence determines system response, including LED activation and optional image logging, as implemented in the application logic.
+
+This end-to-end test confirms that the deployed system functions correctly as a real-time embedded bird recognition pipeline without reliance on external acceleration or cloud-based inference.

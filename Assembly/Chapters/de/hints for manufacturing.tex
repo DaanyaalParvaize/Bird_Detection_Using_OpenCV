@@ -1,0 +1,31 @@
+%%%%%%%%%%%%
+%
+% $Autor: Jana Meenakshi $
+% $Datum: 2025-01-31 08:03:15Z $
+% $Pfad: MainFunction.tex $
+% $Version: 4250 $
+% !TeX spellcheck = en_GB/de_DE
+% !TeX encoding = utf8
+% !TeX root = manual 
+% !TeX TXS-program:bibliography = txs:///biber
+%
+%%%%%%%%%%%%
+
+\chapter{Main Function}
+
+\begin{enumerate}
+	\item Initialization:The Main function often starts by initializing the necessary components for your application. This may include setting up the camera, loading the YOLOv8 model, and preparing any required libraries or dependencies.
+	
+	\item Configuration:You may have configuration parameters defined, such as camera resolution, frame rate, or thresholds for object detection (like the distance from sharp objects). These parameters can be set at the beginning of the Main function.
+	
+	\item Main Loop:The Main function usually contains a loop that continuously processes the video feed from the camera. In this loop, you can:
+	\begin{itemize}
+		\item Capture frames from the camera.
+		\item Process these frames through the YOLOv8 model for object detection.
+		\item Analyze the results to determine if any detected objects pose a risk (e.g., sharp objects near the baby).
+	\end{itemize}
+	
+	\item Display/Output:After processing, the Main function might handle outputting results, such as displaying the processed frames with bounding boxes around detected objects or sending alerts if a danger is detected.
+	
+	\item Termination:The Main function should also include a mechanism to gracefully terminate the application, such as releasing resources, closing the camera connection, and ensuring that any ongoing processes are stopped correctly.
+\end{enumerate}

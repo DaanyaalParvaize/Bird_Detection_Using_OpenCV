@@ -1,0 +1,116 @@
+\chapter{Hardware Integration and System Setup for Vizy Cam on Raspberry Pi 5}
+
+This chapter provides a technical guide for integrating the Vizy Cam system on Raspberry Pi 5, including the HQ Camera, 16mm lens, and Raspberry Pi AI Kit. It focuses on correct hardware connections, system initialization, and data flow for AI-driven computer vision applications.
+
+\section{Component Verification and Preparation}
+
+\begin{todolist}
+	\item Confirm the presence of: Raspberry Pi 5, HQ Camera, 16mm lens, AI Kit, ribbon cables, USB-C 5V/5A power supply, and optional peripherals (HDMI monitor, keyboard, mouse, external storage).
+	\item Verify the integrity of all connectors (CSI, GPIO, USB 3.0) and check for bent pins or damaged ribbons.
+	\item Ensure storage media (microSD, NVMe, or USB) contains Raspberry Pi OS (64-bit) or Ubuntu with kernel \(\geq 6.1\).
+\end{todolist}
+
+\section{Camera and AI Kit Physical Integration}
+
+\subsection{HQ Camera Module}
+
+\begin{todolist}
+	\item Attach the 16mm lens to the HQ Camera, ensuring proper focus and mechanical stability.
+	\item Connect the camera module to CSI0 using the flat ribbon cable:
+	\begin{itemize}
+		\item Metallic contacts must face the GPU.
+		\item Insert straight and lock the connector latch gently.
+	\end{itemize}
+	\item Mount the camera on a vibration-damped platform to avoid motion artifacts in imaging.
+\end{todolist}
+
+\subsection{AI Kit Edge Accelerator}
+
+\begin{todolist}
+	\item Connect the AI Kit to Raspberry Pi 5 via GPIO and USB 3.0, observing correct orientation for data and power pins.
+	\item Confirm driver installation and compatibility with the OS:
+	\begin{itemize}
+		\item AI Kit SDK for Python and C++.
+		\item Kernel modules for USB 3.0 acceleration.
+	\end{itemize}
+	\item Ensure the AI Kit is powered adequately; the USB-C 5V/5A supply can support both Pi and accelerator simultaneously.
+\end{todolist}
+
+\section{Power, Cooling, and Thermal Management}
+
+\begin{todolist}
+	\item Connect USB-C power supply (5V/5A) directly to Raspberry Pi 5.
+	\item Install heatsink and active fan on the CPU and AI Kit if high-load inference is expected.
+	\item Monitor system temperature via \texttt{vcgencmd measure\_temp} or AI Kit thermal telemetry to prevent throttling.
+\end{todolist}
+
+\section{Software Initialization and Testing}
+
+\begin{todolist}
+	\item Boot the system and enable interfaces:
+	\begin{itemize}
+		\item \texttt{sudo raspi-config} → Enable Camera and I2C/SPI interfaces.
+		\item Confirm USB devices are recognized: \texttt{lsusb} and \texttt{dmesg}.
+	\end{itemize}
+	\item Install libraries for data acquisition and AI:
+	\begin{itemize}
+		\item Picamera2 for high-performance capture.
+		\item OpenCV 4.x for image processing pipelines.
+		\item AI Kit SDK for neural network inference.
+	\end{itemize}
+	\item Capture a test frame and run a pre-trained AI model to validate camera-to-accelerator pipeline.
+\end{todolist}
+
+\section{Networking and Remote Monitoring}
+
+\begin{todolist}
+	\item Configure Ethernet or Wi-Fi for remote monitoring.
+	\item Optional: Enable SSH or VNC for headless operation.
+	\item Validate data streaming from camera to remote system for real-time AI inference.
+\end{todolist}
+
+\section{System-Level Testing Workflow}
+
+\begin{todolist}
+	\item Step 1: Camera module initialization and test capture.
+	\item Step 2: AI Kit inference on a sample image or video feed.
+	\item Step 3: Thermal monitoring to ensure CPU/GPU/accelerator remain within operational limits.
+	\item Step 4: End-to-end pipeline: camera → processing → AI Kit → output (HDMI or network).
+	\item Step 5: Integrate additional modules incrementally (e.g., USB storage, external sensors).
+\end{todolist}
+
+\section{Integration and Data Flow Diagram}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		node distance=1cm, 
+		box/.style={draw, rounded corners, minimum width=2cm, minimum height=0.8cm, align=center, fill=#1!20, font=\footnotesize}, 
+		arrow/.style={->, thick, >=stealth}
+		]
+		% Central Processing Unit
+		\node[box=blue] (pi) {Raspberry Pi 5 \\ CPU/GPU};
+		
+		% Camera Input
+		\node[box=green, above left=2cm and 2cm of pi] (camera) {HQ Camera \\ 16mm Lens \\ CSI0 Interface};
+		
+		% AI Kit
+		\node[box=orange, above right=2cm and 2cm of pi] (aikit) {AI Kit Accelerator \\ GPIO + USB3 \\ Neural Network Inference};
+		
+		% Power Supply
+		\node[box=purple, below=2cm of pi] (power) {USB-C 5V/5A \\ Power Management};
+		
+		% Output
+		\node[box=cyan, right=3cm of pi] (display) {HDMI / Network Output \\ Real-Time Visualization};
+		
+		% Arrows
+		\draw[arrow] (camera.south east) -- (pi.north west) node[midway, left]{Image Data};
+		\draw[arrow] (pi.north east) -- (aikit.south west) node[midway, right]{Feature Maps / AI Tasks};
+		\draw[arrow] (power.north) -- (pi.south);
+		\draw[arrow] (pi.east) -- (display.west) node[midway, above]{Processed Data};
+		
+		% Fixed dashed arrow: vertical then horizontal
+		\draw[arrow, dashed] (aikit.east) -- ++(0.5,0) -- ++(0,-1.5) -- (display.north west) node[midway, right]{Inference Results};
+	\end{tikzpicture}
+	\caption{Vizy Cam Hardware Integration and Data Flow Architecture}
+\end{figure}

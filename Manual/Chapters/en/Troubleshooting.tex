@@ -1,0 +1,99 @@
+%%%%%%%%%%%%
+%
+% $Autor: Wings $
+% $Datum: 2019-03-05 08:03:15Z $
+% $Pfad: Troubleshooting.tex $
+% $Version: 4250 $
+% !TeX spellcheck = en_GB/de_DE
+% !TeX encoding = utf8
+% !TeX root = manual 
+% !TeX TXS-program:bibliography = txs:///biber
+%
+%%%%%%%%%%%%
+
+\chapter{Troubleshooting}
+
+This chapter helps fix common problems with your Vizy Cam.  
+Simple steps solve most issues quickly so you can get back to watching birds.
+
+\bigskip
+
+\section{Quick Power Checks}
+
+\begin{itemize}
+	\item Make sure the power cable is plugged in tightly.
+	\item Try a different power outlet.
+	\item Check that the camera light turns on when plugged in.
+\end{itemize}
+
+\bigskip
+
+\section{Common Problems and Fixes}
+
+\begin{itemize}
+	\item \textbf{No Picture:} Remove the lens cover and wipe the lens clean.
+	\item \textbf{Camera Too Hot:} Move to a cooler location and clear air vents.
+	\item \textbf{Not Starting:} Unplug for 30 seconds, then plug back in.
+	\item \textbf{Blurry Pictures:} Clean the lens gently with a soft cloth.
+	\item \textbf{Not Finding Birds:} Ensure the camera is aimed at the bird feeder area.
+\end{itemize}
+
+\bigskip
+
+\section{Daily Care Tips}
+
+\begin{itemize}
+	\item Keep the lens clean for sharp bird images.
+	\item Do not block air vents to prevent overheating.
+	\item Place the camera on a stable surface.
+\end{itemize}
+
+\bigskip
+
+\section{Problem Solving Steps}
+
+\begin{enumerate}
+	\item Unplug the camera for 30 seconds.
+	\item Clean the lens and check air vents.
+	\item Move the camera to a cooler, shaded location.
+	\item Try again — this resolves most issues.
+\end{enumerate}
+
+\bigskip
+
+\section{Get More Help}
+
+\begin{itemize}
+	\item Visit the Vizy Cam website for guides and videos.
+	\item Ask other bird watchers in online communities.
+	\item Contact technical support if the problem continues.
+\end{itemize}
+
+\bigskip
+
+\section{Troubleshooting Flow}
+
+\begin{figure}[h!]
+	\centering
+	\begin{tikzpicture}[
+		node distance=1.8cm,
+		box/.style={rectangle, draw=blue!70, fill=yellow!20, rounded corners,
+			minimum width=7cm, minimum height=0.8cm, align=center,
+			font=\small\sffamily},
+		arrow/.style={->, thick, >=stealth, draw=green!70!black}
+		]
+		
+		\node[box] (power) {No Power?\\Check cable and outlet};
+		\node[box, below=of power] (lens) {No Picture?\\Clean the lens};
+		\node[box, below=of lens] (heat) {Too Hot?\\Clear air vents};
+		\node[box, below=of heat] (restart) {Still Problems?\\Unplug for 30 seconds};
+		\node[box, below=of restart] (works) {Problem Solved};
+		
+		\draw[arrow] (power) -- (lens);
+		\draw[arrow] (lens) -- (heat);
+		\draw[arrow] (heat) -- (restart);
+		\draw[arrow] (restart) -- (works);
+		
+	\end{tikzpicture}
+	\caption{Simple Troubleshooting Steps}
+\end{figure}

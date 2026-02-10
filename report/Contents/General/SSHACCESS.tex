@@ -1,0 +1,53 @@
+\chapter{SSH Access, Networking, and Remote Control}
+
+The Raspberry Pi is accessed remotely using Secure Shell (SSH)
+and Virtual Network Computing (VNC). Remote access enables configuration, monitoring, and
+control of the system without requiring a directly connected display, keyboard, or mouse.
+
+\section{Finding the Raspberry Pi IP Address}
+
+The Raspberry Pi is assigned an IP address dynamically by the active network. As a result,
+the IP address may change after rebooting the device, reinstalling the operating system,
+or switching to a different network environment.
+
+The currently assigned IP address can be identified locally or after logging in via the
+terminal using the following command:
+\begin{verbatim}
+	hostname -I
+\end{verbatim}
+
+Before establishing any remote connection, the current IP address must be verified.
+
+\section{SSH Login}
+
+Remote command-line access to the Raspberry Pi is provided through Secure Shell (SSH).
+SSH enables system configuration, file management, and execution of application scripts
+from a remote computer.
+
+A typical SSH connection is established using the following command format:
+\begin{verbatim}
+	ssh <username>@<hostname>
+\end{verbatim}
+In the documented setup, the Raspberry Pi hostname was configured during system
+installation and used for remote access. This allows SSH connections to be established
+without explicitly specifying an IP address, provided that hostname resolution is
+supported by the local network. Using the hostname simplifies access when the IP address
+changes dynamically.
+
+
+Authentication is performed using the user credentials configured during the operating
+system installation. SSH access was used extensively for system configuration, software
+management, and execution of the bird detection application.
+
+\section{Remote Desktop Access (VNC)}
+
+In addition to SSH, graphical remote access was achieved using Virtual Network Computing
+(VNC). VNC allows full interaction with the Raspberry Pi desktop environment, including
+graphical applications and system settings.
+
+To establish a VNC connection, the client device and the Raspberry Pi must be connected
+to the same local network. The connection is initiated by entering the current IP address
+of the Raspberry Pi along with valid user credentials in a VNC client application.
+
+This approach enables convenient system control and monitoring while maintaining a
+headless hardware setup.

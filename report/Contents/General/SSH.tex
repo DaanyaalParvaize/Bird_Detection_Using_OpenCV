@@ -1,0 +1,24 @@
+\chapter{Enabling Interfaces}
+
+This chapter describes how to enable essential interfaces for camera access, remote control, and peripheral communication.
+
+\section{GUI Method}
+Navigate to:
+\begin{itemize}
+	\item Menu → Preferences → Raspberry Pi Configuration → Interfaces.
+\end{itemize}
+Enable:
+\begin{itemize}
+	\item Camera (libcamera / Picamera2),
+	\item SSH,
+	\item I2C,
+	\item SPI,
+	\item VNC.
+\end{itemize}
+
+\section{CLI Method}
+\begin{verbatim}
+	sudo raspi-config
+	# Interfacing Options → enable Camera, SSH, I2C, SPI
+\end{verbatim}
+Reboot when prompted to apply interface and driver changes.

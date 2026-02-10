@@ -1,0 +1,117 @@
+\chapter{Machine Learning Model: MobileNetV2}
+
+Reason describing the machine learning model used for bird recognition in the
+VizyCam embedded system. The selected architecture is MobileNetV2, a lightweight
+convolutional neural network specifically designed for efficient inference on
+resource-constrained devices. The chapter explains the motivation for selecting
+MobileNetV2, its internal architecture, and its integration into the embedded
+edge-computing pipeline.
+
+% ============================================================
+\section{Motivation for Model Selection}
+
+Embedded vision systems operate under strict constraints related to computational
+capacity, memory availability, power consumption, and thermal stability. In contrast
+to cloud-based deep learning solutions, edge-based systems must perform inference
+locally while maintaining real-time responsiveness.
+
+MobileNetV2 was selected for this project because it is explicitly optimized for mobile
+and embedded deployment, offering a favorable trade-off between computational
+efficiency and classification accuracy \cite{Sandler2018MobileNetV2}. The architecture
+significantly reduces the number of parameters and floating-point operations compared
+to conventional convolutional neural networks, making it suitable for execution on the
+Raspberry Pi~5 with optional AI-HAT acceleration.
+
+Furthermore, MobileNetV2 is fully supported by TensorFlow Lite, enabling optimized
+inference on embedded hardware and compatibility with dedicated neural processing
+units \cite{Warden2021TinyML,Kashyap2024ObjectDetectionTFLite}.
+
+% ============================================================
+\section{Overview of MobileNetV2 Architecture}
+
+MobileNetV2 introduces several architectural innovations that enable efficient
+convolutional neural network inference on constrained hardware platforms
+\cite{Sandler2018MobileNetV2}. The architecture is built around three key concepts:
+
+\begin{itemize}
+	\item Depthwise separable convolutions
+	\item Inverted residual blocks
+	\item Linear bottleneck layers
+\end{itemize}
+
+These components allow the network to maintain strong representational capacity while
+significantly reducing computational complexity.
+
+% ============================================================
+\section{Depthwise Separable Convolutions}
+
+Standard convolutional layers combine spatial filtering and channel mixing in a single
+operation, which is computationally expensive. MobileNetV2 replaces this with
+depthwise separable convolutions, decomposing the operation into depthwise and
+pointwise stages \cite{Sandler2018MobileNetV2}. This design drastically reduces the
+number of required multiply–accumulate operations.
+
+% ============================================================
+\section{Inverted Residual Blocks}
+
+A defining feature of MobileNetV2 is the use of inverted residual blocks. Unlike
+traditional residual networks, MobileNetV2 expands the input feature space before
+applying depthwise convolution and then projects it back to a lower-dimensional
+representation \cite{Sandler2018MobileNetV2}. Residual connections preserve information
+flow and improve training stability.
+
+% ============================================================
+\section{Linear Bottleneck Layers}
+
+MobileNetV2 introduces linear bottleneck layers at the output of inverted residual
+blocks. By avoiding nonlinear activations at low-dimensional layers, the model
+prevents information loss and preserves representational power
+\cite{Sandler2018MobileNetV2}.
+
+% ============================================================
+\section{Integration into the Embedded System}
+
+In the VizyCam system, MobileNetV2 is deployed in TensorFlow Lite format and executed
+locally on the Raspberry Pi~5. Image frames captured by the Sony IMX477 camera are
+preprocessed and forwarded to the MobileNetV2 classifier. Where available, inference
+is offloaded to the AI-HAT accelerator, while the CPU manages preprocessing, system
+control, and monitoring logic.
+
+This division of responsibilities ensures that real-time constraints are met without
+overloading the main processor, enabling long-term autonomous operation.
+
+% ============================================================
+\section{Implementation: MobileNetV2 Inference Pipeline}
+
+Listing~\ref{lst:mobilenetv2_code} presents the complete implementation of the
+MobileNetV2 inference pipeline used in the VizyCam system. The code is maintained as a
+separate Python module to ensure modularity, reproducibility, and consistency between
+the software implementation and the documented system design.
+
+The implementation includes:
+\begin{itemize}
+	\item TensorFlow Lite model loading
+	\item MobileNetV2-compatible image preprocessing
+	\item On-device inference execution
+	\item Confidence-based decision logic for monitoring
+\end{itemize}
+
+\lstinputlisting[
+language=Python,
+caption={MobileNetV2-based embedded inference pipeline for the VizyCam system},
+label={lst:mobilenetv2code}
+]{../../../Code/BirdDetectionVizyCam/ModelArchitecture/Mobilnetv2.py}
+
+
+% ============================================================
+\section{Summary}
+
+This chapter presented MobileNetV2 as the core machine learning model used for embedded
+bird recognition in the VizyCam system. Through architectural innovations such as
+depthwise separable convolutions, inverted residual blocks, and linear bottlenecks,
+MobileNetV2 achieves an effective balance between efficiency and accuracy
+\cite{Sandler2018MobileNetV2}.
+
+The integration of the MobileNetV2 inference pipeline using TensorFlow Lite ensures
+compatibility with embedded hardware and optional AI acceleration, making the model
+well suited for real-time, on-device ecological monitoring.

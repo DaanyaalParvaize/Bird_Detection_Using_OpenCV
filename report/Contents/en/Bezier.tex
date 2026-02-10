@@ -1,0 +1,45 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Wings $
+% $Datum: 2020-07-24 09:05:07Z $
+% $Pfad: GDV/Vortraege/latex - Ausarbeitung/Kapitel/Bezier.tex $
+% $Version: 4732 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Challenges}
+
+In the development and implementation of Vizycam, several key challenges were encountered. These challenges primarily revolved around the selection and retraining of machine learning models, the identification of relevant use cases, and the management of datasets to ensure accurate performance. 
+\bigskip
+
+Below is a detailed breakdown of these challenges:
+\bigskip
+	
+\textbf{Identifying the Appropriate Pre-trained Model}
+The first major challenge was selecting a pre-trained machine learning model that could be effectively retrained to meet the specific needs of the project. Pre-trained models are essential for transfer learning, where existing knowledge is adapted to new tasks. However, selecting the right model requires a deep understanding of the model’s architecture and its applicability to our target use cases. For instance, models designed for image classification may not perform optimally on astronomical data unless specifically fine-tuned. Evaluating various models for compatibility with our requirements, including performance metrics like accuracy, precision, recall, and scalability, was a crucial step in this process.
+\bigskip
+
+\textbf{Identifying Relevant Use Cases for Classification}
+ Another challenge involved pinpointing the specific use cases that Vizycam needed to address. This required narrowing down the broad scope of applications, particularly within specialized fields like astronomy. For example, in the context of astronomy data, the challenge was not just selecting a model, but also identifying which phenomena the model should classify. We needed to decide which celestial objects or movements, such as the Sun’s rotation, planetary orbits, or specific space events, should be included. This process required collaboration with subject matter experts to ensure the selection of meaningful use cases that could provide valuable insights once classified.
+\bigskip
+
+\textbf{Acquiring and Labeling the Relevant Dataset}
+Once the use cases were established, the next challenge was sourcing or creating relevant datasets. In the case of astronomy, the objective was to capture data that represented various celestial phenomena accurately. This data needed to be labeled carefully, a process known as "data labeling," where each piece of data is tagged with identifiers that help the model recognize patterns during training. For example, if our use case involved identifying sunspots, the dataset would need to be annotated with examples of sunspots across various stages, ensuring the model learned to differentiate between normal solar activity and these specific features. This step was labor-intensive and required domain expertise for accurate labeling.
+\bigskip
+
+\textbf{Pre-processing the Dataset}
+Pre-processing the dataset was another critical challenge. Raw data is often noisy, incomplete, or inconsistent, which can hinder model performance. In this phase, the data had to be cleaned, normalized, and formatted in a way that could be ingested by the model. For example, in astronomical imagery, pre-processing might involve noise reduction, image resizing, and augmentation to ensure the dataset is suitable for training. This process ensures that the data used for training is consistent and representative of the real-world scenarios the model will encounter.
+\bigskip
+
+ \textbf{Developing a Data Augmentation Strategy}
+Another important challenge was devising a strategy for data augmentation. Data augmentation involves artificially increasing the size and variability of the dataset by creating modified versions of the existing data. This is particularly useful when there is a limited amount of data available. For example, in the astronomy use case, images of celestial objects could be rotated, flipped, or altered in brightness to simulate different conditions, providing the model with more diverse data to learn from. Choosing the right augmentation techniques was essential to ensure the model generalized well to new, unseen data.
+\bigskip
+
+\textbf{Proof of Concept (POC) with Transfer Learning}
+After addressing the initial challenges of identifying the model, use cases, and dataset, the next step was to conduct a Proof of Concept (POC). This involved retraining the selected pre-trained model on the new dataset using transfer learning. Transfer learning is a machine learning technique in which knowledge gained from one task is transferred to improve performance on a different but related task. For instance, a model pre-trained on image recognition could be retrained to classify astronomical images by fine-tuning it with the new labeled dataset. The POC was essential to demonstrate that the model could be adapted to the new task and that it would produce accurate and meaningful results.
+
+\bigskip
+
+\textbf{Validating the Proof of Concept (POC)}
+The final challenge was validating the POC by testing the retrained model’s performance. This involved evaluating the model on a separate validation dataset to measure its accuracy and correctness after retraining. Validation metrics such as precision, recall, and F1-score were used to assess how well the model performed in the new context. For example, in astronomy, this could involve testing the model's ability to correctly identify solar phenomena like sunspots or planetary movement. Ensuring that the model produced reliable and accurate predictions was critical before moving forward with full-scale deployment.
+

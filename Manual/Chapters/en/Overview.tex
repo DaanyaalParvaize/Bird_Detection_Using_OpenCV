@@ -1,0 +1,68 @@
+%%%%%%%%%%%%
+%
+% $Autor: Meenakshi Jana $
+% $Datum: \today $
+% $Pfad: Overview.tex $
+% $Version: 4251 $
+% !TeX spellcheck = en_GB/de_DE
+% !TeX encoding = utf8
+% !TeX root = manual 
+% !TeX TXS-program:bibliography = txs:///biber
+%
+%%%%%%%%%%%%
+
+\chapter{OVERVIEW}
+
+The \textbf{Bird Detection System (VizyCam Project)} demonstrates the practical use of 
+\textbf{machine learning} and \textbf{computer vision} techniques to automatically 
+detect birds in real time using an embedded vision platform.  
+The project highlights how intelligent edge-based systems can support ecological 
+monitoring, education, and smart observation tasks without relying on cloud services.
+
+\bigskip
+
+\textbf{Purpose of the Project:}  
+The primary objective of this project is to design and implement a compact and 
+efficient system capable of detecting the presence of birds within a camera’s 
+field of view. When a bird appears, the system identifies it using a trained 
+machine learning model and provides immediate feedback.  
+This feedback may include a visual indication on the screen and can optionally be 
+extended to hardware-based outputs such as LEDs.  
+The system is intended to operate continuously and autonomously, enabling 
+long-term observation without manual supervision.
+
+\bigskip
+
+\textbf{System Concept:}  
+The system continuously processes live video input captured by a camera connected 
+to a Raspberry Pi~5. Each frame is analysed locally using a TensorFlow Lite 
+inference model optimised for edge devices.  
+When a bird is detected, the system confirms its presence and displays the result 
+through an on-screen marker or classification output.  
+All computation is performed directly on the device, ensuring low latency and 
+independence from cloud-based services.
+
+\bigskip
+
+\textbf{Applications:}
+\begin{itemize}
+	\item \textbf{Wildlife Observation:} Continuous monitoring of bird feeders, nests, or outdoor habitats.
+	\item \textbf{Environmental Research:} Supporting biodiversity studies and behavioural analysis.
+	\item \textbf{Educational Use:} Demonstrating computer vision, machine learning, and automation concepts.
+	\item \textbf{Smart Monitoring Systems:} A foundation for extending detection to other species or objects.
+\end{itemize}
+
+\bigskip
+
+\textbf{Advantages:}
+\begin{itemize}
+	\item Fully \textbf{autonomous} on-device processing using edge AI.
+	\item \textbf{Real-time feedback} through graphical detection indicators.
+	\item Beginner-friendly operation with remote access via VNC.
+	\item \textbf{Scalable architecture} allowing future integration of additional models or sensors.
+\end{itemize}
+
+\begin{center}
+	\includegraphics[width=1.05\textwidth]{Images/VizySketch.jpg}
+	\captionof{figure}{Simplified functional overview of the Bird Detection System}
+\end{center}

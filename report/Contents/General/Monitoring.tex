@@ -1,0 +1,371 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Ayush Plawat $
+% $Datum: 2025-10-11 16:36:22Z $
+% $Pfad: D:/ML_Project/ML26-06-Vizy-CAM/report/System/EdgeComputer/VizyCam_Report_2025.tex $
+% $Version: 1793 $
+%
+% !TeX encoding = utf8
+% !TeX root = Rename
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Monitoring}
+
+\section{Idea}
+The monitoring module continuously oversees the bird recognition system’s operation in the field. At its core, the idea is to run the image capture and inference loop autonomously on-device and to record all detection results locally for later analysis. When a bird is detected with sufficient confidence, the system saves the image frame and logs the timestamp, predicted label, confidence score, and related information to a persistent file. This structured logging enables long-term tracking of observations without relying on external connectivity, aligning with best practices for offline ecological monitoring \cite{Pestell2025}. In addition, a green LED indicator provides immediate feedback to signal a successful identification, ensuring that field operators or passersby receive a clear cue when relevant events occur. Overall, this approach leverages the VizyCam’s embedded AI capability on the Raspberry Pi to create a self-contained monitoring system that respects privacy and data integrity.
+
+\section{Plan/Description}
+The monitoring pipeline is implemented entirely on the Raspberry Pi 5 (the VizyCam platform) with the M.2 AI accelerator for on-board inference. In each loop iteration, the PiCamera captures an image frame, which is resized and fed to the TensorFlow Lite model. The model outputs a confidence distribution over bird species; if the maximum confidence exceeds a fixed threshold (e.g.\ 0.60), the frame is considered a valid detection. The system then executes the output-handling logic: the detected frame is saved with a timestamped filename, the green LED is turned on briefly, and an entry is appended to a local log file. The log entry contains the inference timestamp, confidence score, predicted label, and the saved image filename. If no class exceeds the threshold, the system simply continues to the next frame without logging. All of this occurs offline on the VizyCam device, avoiding any cloud or network dependency. By performing all processing and data storage locally, the design minimizes data transfer and preserves user privacy while maintaining real-time operation \cite{Pestell2025,Brook2025}.
+
+\section{Getting New Data}
+New data (images and log entries) are acquired from the deployed device through manual or network methods. In practice, one can connect to the Raspberry Pi via Ethernet or Wi-Fi (using SSH or VNC) to copy the results.log file and any saved images to a workstation. Alternatively, the microSD card can be removed and read on another computer. In either case, the collected log entries (each containing timestamp, label, confidence, etc.) and the corresponding image files are gathered for analysis. These data form the raw monitoring output. Because the system operates offline, this periodic data retrieval step is necessary to obtain observations made during deployment. Once retrieved, the data can be inspected for accuracy and completeness. For example, one would verify that each log line includes a valid timestamp and expected fields, and that the saved images indeed correspond to detected birds. If any retrieval errors or data corruption are found, hardware checks can be performed (e.g.\ testing the camera ribbon or storage) to ensure continued reliable operation.
+
+\section{Data Updating in the ML Pipeline}
+The images and logs collected from the field can be used to update the machine learning pipeline offline. In particular, new images of birds (and any missed detections) can be labeled and added to the existing training dataset. The model can then be retrained or fine-tuned off-device to incorporate this new data, potentially improving accuracy or expanding class coverage. After training, the updated TensorFlow Lite model (and an updated labels file if needed) is redeployed to the Raspberry Pi. This creates a feedback loop where the deployed system generates data that feed back into model refinement. By iteratively expanding the dataset with real-world examples from the target environment, the pipeline maintains model relevance and adapts to changes (e.g.\ new bird species or seasonal variations). All retraining and model updates occur in the development environment; the embedded device simply runs inference on the newest model. In this way, the monitoring process directly informs and improves the overall system performance over time.
+
+\section{Checks}
+To ensure reliable monitoring, the system performs several runtime checks and validations:
+
+System Health: On startup and during operation, the software verifies that the camera is accessible and that required system resources (CPU, memory, disk space) are available. Hardware signals (e.g.\ the onboard green power LED) confirm that the Raspberry Pi has booted correctly.
+
+Inference Output: After each prediction, the system checks that the results have been logged properly. For example, it ensures that each line appended to results.log contains the expected number of fields (timestamp, confidence, label, status, image name). This prevents malformed entries.
+
+Loop Continuity: The main loop is designed to handle interruptions gracefully. The program can be terminated by user input without data loss, and on restart it continues logging new data. This robustness is achieved by explicitly closing the log file each iteration and by catching runtime errors so the process does not crash unexpectedly.
+
+Data Integrity: Periodic offline audits verify that the collected log file and image folder are intact (no missing or zero-byte files) before and after model updates. These checks can be automated via simple test scripts or done manually. By validating both hardware and data integrity continuously, the monitoring system maintains operational reliability in the field.
+
+\section{Code: Functions}
+Key functions in the monitoring code handle logging and output management. For example, the following Python code snippet shows how inference results are written to the log file in append mode:
+
+\begin{lstlisting}[language=Python]
+	with open("results.log", "a") as f:
+	f.write(
+	f"{time.time():.0f},"
+	f"{top_conf:.4f},"
+	f"{top_label},"
+	f"{display_text},"
+	f"{image_filename}\n"
+	)
+\end{lstlisting}
+
+In this block, each line written to results.log contains the current timestamp (in seconds), the confidence score, the predicted label, a display message, and the filename of the saved image. Using append mode ensures that all detections are recorded sequentially without overwriting previous data. This function encapsulates the core monitoring behavior of persisting results for offline analysis.
+
+\section{Code: Test}
+The deployment code also includes the inference pipeline that feeds into monitoring. A representative example of the frame processing and inference logic is shown below:
+
+\begin{lstlisting}[language=Python]
+	img = cv2.resize(frame, (width, height))
+	input_data = np.expand_dims(img, axis=0).astype(input_details[0]["dtype"])
+	interpreter.set_tensor(input_details[0]['index'], input_data)
+	interpreter.invoke()
+	output_data = interpreter.get_tensor(output_details[0]['index'])[0]
+	top_idx = int(np.argmax(output_data))
+	top_conf = float(output_data[top_idx])
+\end{lstlisting}
+
+This snippet demonstrates how each captured frame (frame) is preprocessed and passed to the TensorFlow Lite interpreter for classification. The highest-confidence prediction (top\_conf and its index top\_idx) is then used by the monitoring logic (as shown in the previous section) to decide whether to log a detection. While not a “test script” per se, this code is critical to the system’s operation and was verified during testing. In practice, separate test scripts (e.g.\ led\_test.py for GPIO/LED and others) were also run on the Raspberry Pi to validate individual components, as documented in the testing chapter.
+
+\section{Privacy}
+The monitoring design inherently protects privacy by keeping all processing on the device. Since the Raspberry Pi and VizyCam operate offline, no images or location data are transmitted to external services. All sensitive data (camera frames, labels, timestamps) remain on the local hardware, under the control of the researcher. This eliminates privacy concerns related to streaming wildlife images over networks or storing them in the cloud. Only aggregated results (e.g.\ log summaries) are reviewed later in a controlled environment. By designing the system for edge computation, the project adheres to privacy-by-design principles and ensures that field observations are kept confidential \cite{Pestell2025}.
+
+\section{Robustness}
+Several features enhance the robustness of the monitoring system. First, the confidence-threshold mechanism itself promotes robustness: predictions with confidence below the threshold are classified as “No bird”, which prevents spurious false positives when the system encounters unfamiliar or noisy input. This conservative decision rule means the system prioritizes reliability over over-reporting. Second, the code includes defensive programming practices. Hardware resources (like the camera interface) are explicitly initialized and released, and the main loop can be exited and restarted cleanly without leaving the camera or file handles in an invalid state. Proper cleanup prevents crashes during long-term operation. Third, the offline logging provides a full record of system behavior, which aids in diagnosing any issues that arise. For example, a sudden drop in saved detections can be traced by examining the log timestamps. These design choices follow the example of existing edge-based monitoring systems that emphasize stable, long-term deployment \cite{Brook2025,Pestell2025}. Together, these measures ensure that the VizyCam monitoring unit remains resilient under varying field conditions.
+
+\section{Process}
+The end-to-end monitoring process proceeds as follows (see Figure~\ref{fig:monitoring_flow} for an overview):
+\begin{enumerate}
+	\item The VizyCam captures an image frame using the Raspberry Pi High Quality Camera.
+	\item The frame is preprocessed (resized, color-corrected) and fed to the on-device neural network for inference.
+	\item The model outputs a confidence score for each bird species. The system checks whether the highest confidence exceeds the preset threshold.
+	\item If the threshold is met, the system (a) turns on the green LED as a signal, (b) saves the image to local storage with a timestamp, and (c) writes a new line to the log file recording the timestamp, predicted label, confidence, and image filename. If the threshold is not met, no image is saved and no log entry is made.
+	\item The system immediately returns to step 1 and repeats this loop continuously until shutdown.
+	\item Periodically (e.g.\ during maintenance), the accumulated log file and saved images are transferred off the device (via network or removable media) for analysis. These data can then be used to update the model or generate reports as needed.
+\end{enumerate}
+
+\begin{figure}[ht]
+	\centering
+	\tikzset{
+		process/.style={
+			rectangle,
+			draw,
+			minimum width=3cm,
+			minimum height=1cm,
+			align=center
+		},
+		decision/.style={
+			diamond,
+			draw,
+			aspect=2,
+			align=center
+		}
+	}
+	
+	\begin{tikzpicture}[node distance=2cm, >=stealth]
+		
+		\node (capture) [process] {Capture Image};
+		\node (infer) [process, below of=capture] {Preprocess \& Inference};
+		\node (decide) [decision, below of=infer, yshift=-0.5cm] {Confidence $\ge$ Threshold?};
+		\node (log) [process, below of=decide, yshift=-0.5cm] {Save Image \& Log Result\\LED On};
+		\node (no) [process, right of=decide, xshift=3.5cm] {No Action};
+		\node (loop) [process, below of=log] {Continue Loop};
+		
+		\draw[->] (capture) -- (infer);
+		\draw[->] (infer) -- (decide);
+		\draw[->] (decide) -- node[anchor=east] {Yes} (log);
+		\draw[->] (decide) -- node[anchor=south] {No} (no);
+		\draw[->] (log) -- (loop);
+		\draw[->] (no) |- (capture);
+		\draw[->] (loop) -- (capture);
+		
+	\end{tikzpicture}
+	\caption{Flowchart of the on-device monitoring loop}
+	\label{fig:monitoring_flow}
+\end{figure}
+
+This workflow ensures that the system operates as a closed-loop monitoring unit: it captures, infers, and records autonomously, then requires manual retrieval of the logged data for any further updates. By following this process, the project meets its monitoring objectives of continuous, real-time detection and robust data collection in an embedded setting \cite{Pestell2025,Brook2025}.
+
+\chapter{Model Drift and Data Evolution in Long-Term Monitoring}
+
+Machine learning models deployed in real-world environments are exposed to continuously 
+changing data distributions. In long-term monitoring scenarios, such as automated bird 
+recognition, the statistical properties of input data may evolve due to seasonal changes, 
+environmental conditions, or the appearance of new species. This phenomenon, commonly 
+referred to as \emph{model drift}, can significantly degrade prediction reliability if not 
+identified and addressed.
+
+Since the Bird Recognition System is designed for prolonged autonomous operation, 
+understanding and managing model drift is essential to maintaining long-term system 
+performance. Edge-based ecological monitoring systems are particularly susceptible to 
+data evolution, as they operate under uncontrolled and dynamic environmental conditions 
+\cite{Pestell2025,Wilkinson2021}.
+
+\section{Sources of Model Drift}
+
+Several factors contribute to data and model drift in the deployed system. Unlike 
+controlled laboratory datasets, real-world camera input varies continuously over time.
+
+Key sources of drift include:
+\begin{itemize}
+	\item \textbf{Seasonal variation}, such as changes in foliage, background color, and 
+	lighting conditions across different times of the year.
+	\item \textbf{Species distribution changes}, where bird species appear or disappear 
+	depending on migration patterns.
+	\item \textbf{Environmental conditions}, including rain, fog, shadows, and low-light 
+	scenarios.
+	\item \textbf{Camera aging and placement}, which may subtly alter image characteristics 
+	over extended deployment periods.
+\end{itemize}
+
+These factors can cause the input data distribution during deployment to differ from the 
+distribution observed during training, leading to reduced classification confidence or 
+increased misclassification rates \cite{Brook2025}.
+
+\section{Detection of Data Evolution Through Monitoring}
+
+The monitoring architecture of the system provides a natural mechanism for detecting 
+model drift. Each inference result is logged together with a confidence score and 
+timestamp. Over time, these logs form a temporal record of the model’s behavior.
+
+Indicators of potential drift include:
+\begin{itemize}
+	\item A gradual decrease in average confidence values.
+	\item An increase in discarded predictions due to confidence thresholds.
+	\item Changes in the frequency of detected classes.
+	\item Increased occurrence of ambiguous or borderline predictions.
+\end{itemize}
+
+By analyzing these trends offline, it becomes possible to identify periods where the 
+model’s performance may no longer align with expected behavior. Such log-based drift 
+detection techniques are commonly used in long-term monitoring systems where continuous 
+ground-truth labeling is impractical \cite{Delussu2024}.
+
+\section{Data Evolution and Dataset Expansion}
+
+The images collected during deployment represent a valuable source of new training data. 
+Correctly classified detections, false positives, and missed detections can all contribute 
+to dataset expansion once manually reviewed and labeled.
+
+This evolving dataset enables:
+\begin{itemize}
+	\item Adaptation to new species or visual patterns.
+	\item Improved robustness against environmental variation.
+	\item Reduction of systematic errors observed during deployment.
+\end{itemize}
+
+By periodically incorporating selected monitoring data into the training dataset, the 
+model can be retrained or fine-tuned in the development environment. This controlled 
+update cycle preserves reproducibility while allowing the system to adapt to real-world 
+conditions \cite{Knupfer2025DataVersionMgmt}.
+
+\section{Model Update Strategy}
+
+To avoid uncontrolled changes in system behavior, model updates are performed offline and 
+explicitly versioned. Each updated model is trained, evaluated, and converted to the 
+TensorFlow Lite format before redeployment.
+
+The update strategy follows a closed-loop process:
+\begin{itemize}
+	\item Monitoring data is collected on the embedded device.
+	\item Relevant samples are reviewed and labeled offline.
+	\item The model is retrained using the expanded dataset.
+	\item The updated model is validated and versioned.
+	\item The new \texttt{model.tflite} file is redeployed to the device.
+\end{itemize}
+
+This approach ensures that data evolution leads to controlled improvement rather than 
+unpredictable behavior. Similar iterative refinement pipelines are widely recommended in 
+machine learning systems deployed for long-term observation tasks \cite{Schroeer2020CRISPDMSLR}.
+
+\section{Conceptual Overview of Drift Management}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		node distance=2.6cm,
+		box/.style={
+			draw,
+			rectangle,
+			rounded corners,
+			align=center,
+			minimum width=4.4cm,
+			minimum height=1.2cm
+		},
+		arrow/.style={->, thick}
+		]
+		
+		\node[box] (deploy) {Deployed Model\\Embedded Inference};
+		\node[box, below of=deploy] (monitor) {Monitoring and Logging\\Confidence, Labels, Time};
+		\node[box, below of=monitor] (analysis) {Offline Analysis\\Trend and Drift Detection};
+		\node[box, below of=analysis] (retrain) {Model Retraining\\Expanded Dataset};
+		\node[box, below of=retrain] (update) {Model Update\\Versioned Deployment};
+		
+		\draw[arrow] (deploy) -- (monitor);
+		\draw[arrow] (monitor) -- (analysis);
+		\draw[arrow] (analysis) -- (retrain);
+		\draw[arrow] (retrain) -- (update);
+		\draw[arrow] (update.east) -- ++(2,0) |- (deploy.east);
+		
+	\end{tikzpicture}
+	\caption{Closed-loop process for managing model drift and data evolution in long-term monitoring}
+\end{figure}
+
+
+\chapter{Explainability Through Confidence and Logging}
+
+In real-world machine learning deployments, prediction accuracy alone is insufficient 
+to establish trust in system behavior. Particularly in ecological monitoring applications, 
+it is important to understand not only \emph{what} decision a model makes, but also 
+\emph{how confident} the system is in that decision. This requirement becomes even more 
+critical in embedded systems operating autonomously and without continuous human 
+supervision.
+
+The Bird Recognition System addresses explainability through the explicit use of 
+prediction confidence values and persistent logging. Rather than treating the neural 
+network as a black box, the system exposes internal decision metrics that allow users to 
+interpret, audit, and validate model behavior over time. Such lightweight explainability 
+mechanisms are well suited to edge-based machine learning systems where computational 
+resources are limited \cite{Delussu2024}.
+
+\section{Confidence as an Explainability Mechanism}
+
+Each inference performed by the deployed model produces a confidence score representing 
+the model’s estimated probability for the predicted class. This confidence value is used 
+as a primary decision criterion in the system.
+
+A predefined confidence threshold determines whether a prediction is accepted as a valid 
+bird detection or discarded as uncertain. This mechanism provides an interpretable link 
+between model output and system behavior:
+\begin{itemize}
+	\item High-confidence predictions indicate strong model agreement with learned patterns.
+	\item Low-confidence predictions signal uncertainty and are intentionally ignored.
+\end{itemize}
+
+By explicitly rejecting low-confidence outputs, the system avoids overconfident false 
+detections and communicates uncertainty in a transparent manner. Confidence-based decision 
+rules are commonly applied in safety- and reliability-critical monitoring systems to 
+balance sensitivity and precision \cite{Brook2025}.
+
+\section{Logging for Post-Hoc Interpretability}
+
+In addition to real-time decision-making, the system records all inference outcomes in a 
+persistent log file. Each log entry includes the prediction timestamp, confidence score, 
+predicted label, and associated image filename where applicable.
+
+These logs enable post-hoc interpretability by providing a chronological record of system 
+decisions. By examining logged confidence values over time, users can:
+\begin{itemize}
+	\item Identify periods of increased uncertainty.
+	\item Detect systematic misclassifications.
+	\item Correlate prediction confidence with environmental conditions.
+\end{itemize}
+
+Such log-based interpretability is particularly valuable in long-term deployments where 
+ground-truth labels are unavailable during operation. Similar approaches have been shown 
+to support transparent analysis of machine learning behavior in monitoring and surveillance 
+applications \cite{Pestell2025}.
+
+\section{Explainability in Long-Term Monitoring}
+
+Explainability through confidence and logging also supports long-term system maintenance. 
+Gradual changes in logged confidence distributions may indicate model drift, sensor 
+degradation, or environmental shifts. As a result, explainability mechanisms are not only 
+useful for understanding individual predictions, but also for identifying broader system 
+trends.
+
+By combining confidence-based filtering with persistent logging, the Bird Recognition 
+System provides a simple yet effective form of explainable artificial intelligence (XAI) 
+that is compatible with embedded constraints. This approach avoids the need for 
+computationally expensive visualization or attribution techniques while still enabling 
+meaningful insight into model behavior \cite{ShuYeKnowledgeDiscovery}.
+
+\section{Conceptual Overview of Explainability Workflow}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		node distance=2.6cm,
+		box/.style={
+			draw,
+			rectangle,
+			rounded corners,
+			align=center,
+			minimum width=4.6cm,
+			minimum height=1.2cm
+		},
+		arrow/.style={->, thick}
+		]
+		
+		\node[box] (input) {Camera Frame\\Input Image};
+		\node[box, below of=input] (model) {Neural Network Inference\\Prediction + Confidence};
+		\node[box, below of=model] (threshold) {Confidence Threshold\\Accept or Reject};
+		\node[box, below of=threshold] (logging) {Logging\\Label, Confidence, Timestamp};
+		\node[box, below of=logging] (analysis) {Offline Analysis\\Interpretability and Auditing};
+		
+		\draw[arrow] (input) -- (model);
+		\draw[arrow] (model) -- (threshold);
+		\draw[arrow] (threshold) -- (logging);
+		\draw[arrow] (logging) -- (analysis);
+		
+	\end{tikzpicture}
+	\caption{Explainability workflow based on confidence-aware decisions and logging}
+\end{figure}
+
+\section{Summary}
+
+Explainability in the Bird Recognition System is achieved through explicit exposure of 
+prediction confidence and systematic logging of inference outcomes. This design enables 
+users to interpret individual decisions, audit system behavior over time, and detect 
+potential performance degradation. By integrating explainability directly into the 
+deployment pipeline, the system supports transparent and trustworthy operation without 
+introducing additional computational overhead.
+
+
+\section{Summary}
+
+Model drift and data evolution are inherent challenges in long-term embedded monitoring 
+systems. By combining continuous logging, offline analysis, and controlled model updates, 
+the Bird Recognition System is able to adapt to changing conditions while maintaining 
+predictable behavior. This structured approach ensures that performance improvements are 
+driven by observed data evolution and are introduced in a reproducible and verifiable 
+manner.

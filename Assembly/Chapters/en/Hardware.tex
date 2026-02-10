@@ -1,0 +1,61 @@
+\chapter{Hardware And Components}
+
+The Raspberry Pi 5 represents the latest advancement in the Raspberry Pi Foundation’s line of affordable yet powerful computing platforms. It offers significant upgrades over its predecessors in terms of processing performance, graphics capabilities, memory support, connectivity, and peripheral interfaces. This chapter details the technical specifications and highlights why the Raspberry Pi 5 has become a key tool for both educational and professional development environments.
+
+\section{Processor and GPU}
+The Raspberry Pi 5 is powered by the Broadcom BCM2712 system-on-chip (SoC), featuring a quad-core 64-bit Arm Cortex-A76 CPU clocked at 2.4 GHz. This provides a substantial performance increase over the Cortex-A72 processor used in the Raspberry Pi 4. The architecture allows for faster single-threaded performance, better thermal management, and improved energy efficiency.
+
+The graphics are driven by the VideoCore VII GPU, supporting OpenGL ES 3.1 and Vulkan 1.2. This makes the Raspberry Pi 5 capable of handling modern graphics workloads, such as 4K video playback, GPU-accelerated computing, and lightweight gaming.
+
+\section{Memory}
+The Raspberry Pi 5 comes in multiple RAM configurations: 4 GB and 8 GB LPDDR4X. This is a step up from the LPDDR4 used in the Raspberry Pi 4, offering higher bandwidth and lower latency. The increased memory options allow developers to select the board that best suits their project requirements, from small IoT applications to memory-intensive workloads such as data analysis or multimedia processing.
+
+\section{Connectivity}
+\begin{itemize}
+	\item \textbf{Networking:} Onboard Gigabit Ethernet for high-speed wired networking.
+	\item \textbf{Wireless:} Dual-band 802.11ac Wi-Fi and Bluetooth 5.0 for wireless communication.
+	\item \textbf{I/O Interfaces:} PCIe 2.0 lanes, USB 3.0 ports (x2), USB 2.0 ports (x2), GPIO header with 40 pins.
+	\item \textbf{Display:} Dual micro-HDMI ports supporting up to 4K@60fps video output.
+	\item \textbf{Camera:} Dual camera/display connectors via MIPI interfaces.
+\end{itemize}
+
+\section{Storage}
+The Raspberry Pi 5 continues to use a microSD card slot for primary storage but introduces support for high-speed SD cards (SDR104 mode). In addition, the board supports NVMe SSDs through its PCIe lane, enabling much faster read/write speeds compared to microSD cards.
+
+\section{Power Management}
+A significant improvement in the Raspberry Pi 5 is its dedicated power management IC (PMIC), which allows for dynamic voltage and frequency scaling (DVFS). This ensures optimal power efficiency while maintaining performance. The board is powered via USB-C with support for Power Delivery (PD), requiring a recommended 5V/5A power supply.
+
+\section{Board Layout Diagram}
+Below is a simplified hardware layout diagram of the Raspberry Pi 5 for reference.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[every node/.style={draw, rounded corners, minimum height=0.8cm, align=center}]
+		% CPU
+		\node[fill=blue!20, minimum width=3.5cm] (cpu) {Broadcom BCM2712 \\ Quad-core Cortex-A76 CPU};
+		% GPU
+		\node[below=of cpu, fill=green!20, minimum width=3.5cm] (gpu) {VideoCore VII GPU};
+		% RAM
+		\node[right=of cpu, fill=orange!20, minimum width=2.8cm] (ram) {LPDDR4X RAM \\ 4GB/8GB};
+		% Connectivity
+		\node[below=of gpu, fill=yellow!30, minimum width=3.5cm] (conn) {\shortstack{Connectivity \\ Wi-Fi, BT 5.0, USB 3.0, PCIe}};
+		% Ethernet
+		\node[left=of conn, fill=purple!20, minimum width=3cm] (net) {\shortstack{Gigabit \\ Ethernet}};
+		% HDMI
+		\node[right=of conn, fill=red!20, minimum width=3cm] (hdmi) {\shortstack{Dual Micro-HDMI \\ 4K@60fps}};
+		% Camera
+		\node[below=of conn, fill=teal!20, minimum width=3.5cm] (cam) {\shortstack{Dual Camera/Display \\ Interfaces (MIPI)}};
+		% Power
+		\node[below=of cam, fill=gray!20, minimum width=3.5cm] (power) {\shortstack{USB-C Power Delivery \\ 5V/5A with PMIC}};
+		
+		% Arrows
+		\draw[->] (cpu) -- (gpu);
+		\draw[->] (cpu) -- (ram);
+		\draw[->] (gpu) -- (conn);
+		\draw[->] (conn) -- (cam);
+		\draw[->] (cam) -- (power);
+		\draw[->] (conn) -- (net);
+		\draw[->] (conn) -- (hdmi);
+	\end{tikzpicture}
+	\caption{Raspberry Pi 5 Hardware Layout (simplified)}
+\end{figure}

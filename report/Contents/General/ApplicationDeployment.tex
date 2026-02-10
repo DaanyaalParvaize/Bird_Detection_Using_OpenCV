@@ -1,0 +1,222 @@
+\chapter{Deployment Pipeline}
+
+This chapter describes the deployment pipeline used to execute the trained bird
+recognition model on embedded hardware. The deployment pipeline represents the
+final stage of the system lifecycle, where a validated and trained machine
+learning model is transformed into a real-time operational system.
+
+Unlike the development and training phases, which are performed offline and may
+require significant computational resources, deployment focuses on efficient
+inference execution, stability, and real-time responsiveness. This chapter
+explains how the trained model is executed at runtime, the software components
+involved in deployment, and the rationale behind selecting specific deployment
+technologies.
+
+A particular emphasis is placed on TensorFlow Lite Runtime (LiteRT) and
+TensorFlow Lite Micro (LiteRT Micro), as these runtimes are commonly used for
+embedded machine learning systems. Their capabilities, limitations, and
+suitability for this project are discussed and justified using existing
+literature.
+
+\section{Overview of the Deployment Pipeline}
+
+The deployment pipeline begins after the completion of model training and
+validation. At this stage, the trained model is considered immutable and is no
+longer modified. The objective of deployment is to apply this fixed model to
+incoming data in a reliable and reproducible manner.
+
+In this project, deployment is performed on an embedded Linux platform using a
+Python-based application. Camera frames are captured sequentially, preprocessed,
+and passed to the trained model for inference. This design aligns with common
+embedded computer vision pipelines, where real-time constraints and system
+stability are prioritized over adaptive or online learning
+\cite{Pestell2025,Jolles:2021}.
+
+\section{TensorFlow Lite Runtime (LiteRT)}
+
+\subsection{Description}
+
+LiteRT refers to the TensorFlow Lite Runtime used for executing trained machine
+learning models on edge and embedded systems that run an operating system. It is
+designed exclusively for inference and omits all training-related functionality,
+resulting in a significantly reduced runtime footprint compared to full
+TensorFlow deployments \cite{Kashyap2024ObjectDetectionTFLite}.
+
+LiteRT supports dynamic memory allocation, file system access, and operating
+system services. These features make it suitable for embedded Linux platforms
+such as the Raspberry Pi, where applications must integrate camera drivers,
+persistent storage, visualization pipelines, and user interaction
+\cite{Jolles:2021}. In Python-based deployments, LiteRT is accessed through the
+\texttt{tflite\_runtime} package, which provides a minimal inference-only runtime
+environment.
+
+\subsection{Code Example}
+
+The following code excerpt illustrates how LiteRT is used to initialize the
+inference engine and load the trained model during deployment.
+
+\begin{lstlisting}[caption={TensorFlow Lite Runtime initialization using LiteRT}]
+	import tflite_runtime.interpreter as tflite
+	
+	interpreter = tflite.Interpreter(model_path="model.tflite")
+	interpreter.allocate_tensors()
+	
+	input_details = interpreter.get_input_details()
+	output_details = interpreter.get_output_details()
+\end{lstlisting}
+
+\textbf{Explanation:}  
+The LiteRT interpreter loads the trained \texttt{model.tflite} file from disk.
+The \texttt{allocate\_tensors()} call prepares memory for all input, intermediate,
+and output tensors required during inference. Input and output tensor metadata
+are retrieved so that runtime data can be correctly formatted before inference
+execution. This initialization step is performed once at program startup to
+avoid unnecessary overhead during real-time operation.
+
+\subsection{Use in the Project}
+
+LiteRT is the primary inference runtime used in the bird recognition system. Its
+role within the deployment pipeline includes:
+\begin{itemize}
+	\item Loading the trained TensorFlow Lite model from persistent storage
+	\item Executing real-time inference on individual camera frames
+	\item Supporting Python-based preprocessing, visualization, and logging
+	\item Operating within an embedded Linux environment
+\end{itemize}
+
+The use of LiteRT enables the system to balance inference efficiency with
+system-level flexibility, making it suitable for camera-based embedded
+applications that require real-time processing and persistent data storage
+\cite{Pestell2025}.
+
+\section{TensorFlow Lite Micro (LiteRT Micro)}
+
+\subsection{Description}
+
+LiteRT Micro, also known as TensorFlow Lite for Microcontrollers, is a highly
+constrained inference runtime designed for TinyML systems operating under
+extreme memory and compute limitations \cite{Warden2021TinyML}. It targets
+microcontroller-based platforms that typically do not run an operating system
+and have no native file system support.
+
+LiteRT Micro does not support dynamic memory allocation or operating system
+services. Trained models are converted into static byte arrays and compiled
+directly into firmware binaries. All memory required for inference is allocated
+at compile time using fixed buffers, commonly referred to as tensor arenas
+\cite{Warden2021TinyML}.
+
+\subsection{Code Example}
+
+The following code fragment illustrates a typical LiteRT Micro inference setup.
+This example is provided for conceptual understanding only and is not part of
+the implementation used in this project.
+
+\begin{lstlisting}[caption={Illustrative LiteRT Micro model inclusion (not used in this project)}]
+	#include "model_data.h"
+	
+	tflite::MicroInterpreter interpreter(
+	model, resolver, tensor_arena,
+	tensor_arena_size, error_reporter
+	);
+\end{lstlisting}
+
+\textbf{Explanation:}  
+In LiteRT Micro, the trained model is embedded directly into the firmware as a
+static array. A fixed memory region, known as the tensor arena, is manually
+allocated to store all tensors used during inference. This approach eliminates
+runtime memory allocation but significantly limits flexibility and scalability.
+
+\subsection{Use in the Project}
+
+LiteRT Micro is \textbf{not used} in this project. The bird recognition system
+requires:
+\begin{itemize}
+	\item An operating system to manage camera hardware and device drivers
+	\item A file system to dynamically load model and label files
+	\item Python-based preprocessing, visualization, and logging
+	\item Runtime debugging and result inspection
+\end{itemize}
+
+These requirements are incompatible with the architectural constraints of
+LiteRT Micro, particularly the absence of operating system and file system
+support. As a result, LiteRT Micro is unsuitable for this deployment scenario
+\cite{Warden2021TinyML,Jolles:2021}.
+
+\section{Architectural Comparison}
+
+\begin{figure}[H]
+	\centering
+	\resizebox{0.9\textwidth}{!}{%
+		\begin{tikzpicture}[
+			font=\small,
+			>=stealth,
+			box/.style={
+				rectangle,
+				rounded corners,
+				draw=blue!70!black,
+				fill=blue!15,
+				thick,
+				minimum width=4.8cm,
+				minimum height=1.2cm,
+				align=center
+			},
+			micro/.style={
+				rectangle,
+				rounded corners,
+				draw=orange!80!black,
+				fill=orange!20,
+				thick,
+				minimum width=4.8cm,
+				minimum height=1.2cm,
+				align=center
+			},
+			arrow/.style={->, thick}
+			]
+			
+			\node[box] (os) {Embedded Linux OS\\(Raspberry Pi)};
+			\node[box, below=of os] (fs) {File System\\Model Loaded from Disk};
+			\node[box, below=of fs] (litert) {LiteRT\\TensorFlow Lite Runtime};
+			\node[box, below=of litert] (app) {Python Application\\Camera + Inference};
+			
+			\node[micro, right=6cm of os] (mcu) {Microcontroller\\No Operating System};
+			\node[micro, below=of mcu] (firmware) {Firmware Binary\\Model as Byte Array};
+			\node[micro, below=of firmware] (micro_rt) {LiteRT Micro\\Static Memory};
+			\node[micro, below=of micro_rt] (loop) {Sensor Loop\\No File System};
+			
+			\draw[arrow] (os) -- (fs);
+			\draw[arrow] (fs) -- (litert);
+			\draw[arrow] (litert) -- (app);
+			
+			\draw[arrow] (mcu) -- (firmware);
+			\draw[arrow] (firmware) -- (micro_rt);
+			\draw[arrow] (micro_rt) -- (loop);
+			
+			\node[above=0.5cm of os] {\textbf{LiteRT (Used in Project)}};
+			\node[above=0.5cm of mcu] {\textbf{LiteRT Micro (Not Used)}};
+			
+		\end{tikzpicture}
+	}
+	\caption{Architectural comparison between LiteRT and LiteRT Micro for embedded
+		deployment, highlighting operating system support and memory management
+		differences \cite{Warden2021TinyML,Kashyap2024ObjectDetectionTFLite}.}
+	\label{fig:litert_vs_micro}
+\end{figure}
+
+\section{Deployment Pipeline All-In-All}
+
+The deployment pipeline of the bird recognition system uses LiteRT as the
+inference engine to execute a trained machine learning model in real time on
+embedded hardware. LiteRT provides the necessary balance between computational
+efficiency and system-level functionality, enabling seamless integration with
+camera input, persistent storage, and visualization components.
+
+LiteRT Micro is deliberately excluded due to its restrictive execution model
+and lack of operating system support. This design decision is consistent with
+established TinyML literature and embedded system constraints
+\cite{Warden2021TinyML}. The resulting deployment architecture is robust,
+maintainable, and well aligned with the project’s functional requirements.
+
+The final deployment pipeline was designed to balance computational efficiency, flexibility, and operational stability on the Raspberry Pi platform. TensorFlow Lite Runtime (LiteRT) was selected over more constrained alternatives to allow seamless integration with the Raspberry Pi operating system, camera interfaces, and system-level services.
+
+While more minimal runtimes offer reduced memory footprints, LiteRT provides sufficient performance for real-time inference while maintaining compatibility with standard Linux-based workflows. This trade-off enables reliable long-term operation, easier debugging, and extensibility for future system enhancements. Overall, the chosen deployment pipeline aligns with the practical requirements of embedded bird recognition while preserving engineering flexibility.
+

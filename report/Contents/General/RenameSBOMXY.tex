@@ -1,0 +1,117 @@
+\chapter{Software Bill of Materials (SBOM)}
+
+\section{Overview}
+The Software Bill of Materials (SBOM) provides a structured overview of all software components, libraries, and tools utilized in the development and deployment of the \textbf{ML26-06 Vizy-CAM} system.  
+It ensures transparency, reproducibility, and maintainability of the entire software stack.
+
+This SBOM is designed according to three primary evaluation criteria:
+\begin{itemize}
+	\item \textbf{Completeness:} All libraries and dependencies required for the project are explicitly listed, including auxiliary and visualization tools.
+	\item \textbf{Minimalism:} Only essential components are installed to reduce computational load and prevent software bloat.
+	\item \textbf{Documentation:} Each dependency is version-locked, documented, and traceable through \texttt{requirements.txt}.
+\end{itemize}
+
+\section{List of Core Software Dependencies}
+The following table outlines all software libraries and packages employed in the system.
+
+\begin{center}
+	\setlength{\extrarowheight}{3pt}
+	\begin{longtable}{
+			|c|
+			>{\arraybackslash}m{3.0cm}|   % Package
+			>{\arraybackslash}m{1.6cm}|   % Version
+			>{\arraybackslash}m{5.2cm}|   % Purpose
+			>{\arraybackslash}m{2.7cm}|   % Source
+			|}
+		\caption{Software Components List for ML26-06 Vizy-CAM System} \\ \hline
+		\textbf{S.No} & \textbf{Package / Tool} & \textbf{Version} & \textbf{Purpose / Description} & \textbf{Source / Repository} \\ \hline
+		\endfirsthead
+		
+		\multicolumn{5}{c}{{\bfseries \tablename\ \thetable{} -- continued from previous page}} \\ \hline
+		\textbf{S.No} & \textbf{Package / Tool} & \textbf{Version} & \textbf{Purpose / Description} & \textbf{Source / Repository} \\ \hline
+		\endhead
+		
+		\hline \multicolumn{5}{r}{{Continued on next page}} \\ \hline
+		\endfoot
+		
+		\hline
+		\endlastfoot
+		
+		1 & \textbf{opencv-python} & 4.11.0.86 &
+		Computer vision library for camera interfacing, image capture, and frame analysis. &
+		\href{https://pypi.org/project/opencv-python/}{PyPI (OpenCV)} \\ \hline
+		
+		2 & \textbf{numpy} & 2.3.4 &
+		Core numerical computation library used for data arrays, tensors, and matrix operations. &
+		\href{https://pypi.org/project/numpy/}{PyPI (NumPy)} \\ \hline
+		
+		3 & \textbf{pandas} & 2.2.3 &
+		Data manipulation and analysis toolkit for structured datasets and time-series processing. &
+		\href{https://pypi.org/project/pandas/}{PyPI (Pandas)} \\ \hline
+		
+		4 & \textbf{matplotlib} & 3.9.2 &
+		Plotting and data visualization library for generating static and dynamic charts. &
+		\href{https://pypi.org/project/matplotlib/}{PyPI (Matplotlib)} \\ \hline
+		
+		5 & \textbf{plotly} & 5.24.0 &
+		Interactive graphing library for Python; supports Dash and web-based visualization. &
+		\href{https://pypi.org/project/plotly/}{PyPI (Plotly)} \\ \hline
+		
+		6 & \textbf{dash} & 3.2.0 &
+		Web-based framework for building AI dashboards and real-time visualization of inference results. &
+		\href{https://pypi.org/project/dash/}{PyPI (Dash)} \\ \hline
+		
+		7 & \textbf{dash-html-components} & 2.0.0 &
+		HTML component layer for Dash (e.g., buttons, divs, forms, layout elements). &
+		\href{https://pypi.org/project/dash-html-components/}{PyPI (Plotly)} \\ \hline
+		
+		8 & \textbf{dash-devices} & 1.12.0 &
+		Hardware extension for Dash enabling GPIO, I2C, and sensor integration. &
+		\href{https://pypi.org/project/dash-devices/}{PyPI (Dash Devices)} \\ \hline
+		
+		9 & \textbf{scipy} & 1.14.1 &
+		Scientific computing library for numerical optimization, signal filtering, and statistics. &
+		\href{https://pypi.org/project/scipy/}{PyPI (SciPy)} \\ \hline
+		
+		10 & \textbf{flask} & 3.0.3 &
+		Lightweight web framework used internally by Dash for server-side routing. &
+		\href{https://pypi.org/project/Flask/}{PyPI (Flask)} \\ \hline
+		
+	11 & \textbf{kritter} & --- &
+	Python package for AI-enabled camera control and inference integration, developed by Charmed Labs. &
+	\href{https://github.com/charmedlabs/kritter}{GitHub (Charmed Labs)} \\ \hline
+	
+	12 & \textbf{vizy} & 1.0.6 &
+	Official Vizy SDK used for image recognition, GPIO control, and AI model deployment on Raspberry Pi. &
+	\href{https://pypi.org/project/vizy/}{PyPI (Charmed Labs)} \\ \hline
+	
+	\end{longtable}
+\end{center}
+
+\section{Completeness and Minimalism Evaluation}
+\begin{itemize}
+	\item \textbf{Completeness:} The SBOM includes all dependencies required for functional operation of the Vizy-CAM system, covering computational (NumPy, SciPy), visualization (Matplotlib, Plotly, Dash), and camera-interfacing layers (OpenCV, Kritter, Vizy).
+	\item \textbf{Minimalism:} Only necessary packages are installed. Developer utilities such as \texttt{jupyter}, \texttt{pytest}, or \texttt{notebook} are intentionally excluded to reduce image size and runtime load on the Raspberry Pi.
+	\item \textbf{Documentation:} Each dependency is version-locked and recorded in \texttt{requirements.txt} to maintain reproducibility and ensure environment stability.
+\end{itemize}
+
+\section{Operating System Considerations}
+The primary deployment environment is the \textbf{Raspberry Pi 5} platform.  
+The choice between using \textbf{Raspberry Pi OS} or an alternative Linux-based environment is under evaluation.
+
+\begin{itemize}
+	\item If Raspberry Pi OS is selected, the Python packages can be installed via:
+	\begin{verbatim}
+		pip install -r requirements.txt
+	\end{verbatim}
+	\item If a desktop or Docker-based environment is used, the same SBOM applies with minor additions of system-level libraries (e.g., \texttt{libcamera}, \texttt{v4l2-utils}).
+\end{itemize}
+
+\section{Documentation and Maintenance}
+All software dependencies are version-controlled through Git and documented in the repository’s \texttt{requirements.txt}.  
+Future updates or replacements will be tracked under release notes, ensuring:
+\begin{itemize}
+	\item Continuous reproducibility of the software environment.  
+	\item Traceable upgrade paths across deployments.  
+	\item Secure package management with minimal dependency conflicts.
+\end{itemize}

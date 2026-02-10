@@ -1,0 +1,22 @@
+\chapter{Hardware and Tools Required}
+
+This chapter describes the hardware components and auxiliary tools required to assemble and operate the bird recognition system.
+\section{Raspberry Pi Board}
+
+The Raspberry Pi 5 serves as the central processing unit of the system. It provides sufficient computational resources, PCIe support for the AI HAT, and native camera interfaces required for real-time image acquisition and inference. A stable 5\,V power supply capable of delivering adequate current is required to ensure reliable operation of both the camera and accelerator hardware.
+\section{MicroSD Card}
+
+A microSD card is used as the primary boot and storage medium:
+\begin{itemize}
+	\item Minimum capacity: 16\,GB,
+	\item Recommended capacity: 32\,GB or higher (Class~10).
+\end{itemize}
+\section{Network Connectivity}
+
+The system is accessed exclusively through a wired Ethernet connection. Wireless interfaces such as Wi-Fi and Bluetooth are not used during operation. Ethernet connectivity ensures stable remote access and file transfer throughout development and deployment.
+\section{Raspberry Pi High Quality Camera}
+
+The Raspberry Pi High Quality (HQ) Camera uses a Sony IMX477 sensor and connects via the MIPI CSI interface. It supports interchangeable C- and CS-mount lenses, enabling flexible optical configurations for different monitoring environments.
+\section{M.2 AI HAT}
+
+The M.2 AI HAT provides dedicated hardware acceleration for machine-learning inference. It connects to the Raspberry Pi 5 via the PCIe interface and significantly improves inference performance compared to CPU-only execution.

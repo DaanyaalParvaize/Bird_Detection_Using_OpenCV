@@ -1,0 +1,369 @@
+%================================================
+% Introduction
+%================================================
+
+\Mysection{Introduction}
+
+\begin{frame}{Introduction}
+	\begin{itemize}
+		\item Automated bird species recognition is an important tool in ecological monitoring, supporting biodiversity assessment and long-term environmental observation.
+		
+		\item Recent progress in computer vision has improved classification performance; however, many existing approaches depend on cloud-based inference and high-performance computing resources.
+		
+		\item These dependencies introduce latency, limit system autonomy, and reduce applicability in remote or infrastructure-constrained environments.
+		
+		\item Edge artificial intelligence enables real-time visual recognition directly on low-power embedded platforms, supporting autonomous operation with reduced latency and improved data privacy.
+		
+		\item This work investigates the feasibility of deploying bird species recognition entirely on an embedded edge device
+		\parencite{Parvaize2026BirdDetection}.
+	\end{itemize}
+\end{frame}
+
+
+
+
+%================================================
+% Application
+%================================================
+\Mysection{Application}
+
+\begin{frame}{The Application}
+	\begin{itemize}
+		\item The application implements a real-time bird species recognition system for embedded edge deployment.
+		
+		\item A Raspberry Pi~5 with a Vizy smart camera captures RGB frames at 640$\times$480 resolution for continuous monitoring.
+		
+		\item Frames are locally resized to 224$\times$224 pixels and processed using a TensorFlow Lite pipeline with a MobileNetV2-based classifier.
+		
+		\item On-device inference produces bird class labels and confidence scores in real time without cloud dependency.
+		
+		\item A fixed region-of-interest overlay provides basic spatial indication while maintaining low latency and robustness for long-term remote operation.
+	\end{itemize}
+	
+	\vspace{0.1cm}
+	Low-cost Raspberry Pi–based camera systems are effective for wildlife monitoring
+	\parencite{Jolles:2021,Wilkinson2021,Pestell2025}.
+\end{frame}
+
+
+
+
+
+\begin{frame}{Setup}
+	\centering
+	\includegraphics[height=0.75\textheight]{images/VizySketch.jpg}
+	
+	\vspace{0.15cm}
+	{\footnotesize Physical setup of the Vizy camera and Raspberry Pi used for bird detection}
+\end{frame}
+
+%------------------------------------------------
+
+\begin{frame}{Use Cases}
+	
+	\begin{itemize}
+		\item Traditional bird monitoring methods rely heavily on manual observation, making long-term and large-scale studies labor-intensive and error-prone.
+		\item Automated camera-based monitoring systems enable continuous, non-invasive data collection with improved temporal coverage.
+		\item Deploying computer vision models directly on edge devices enables continuous, unattended monitoring without dependence on communication infrastructure.
+		
+	\end{itemize}
+	
+	\vspace{0.2cm}
+	Recent studies highlight the effectiveness of low-cost, vision-based monitoring systems for ecological research and wildlife observation
+	\parencite{Droissart2021,Brook2025}.
+	
+\end{frame}
+
+
+\begin{frame}{Use Case In Action}
+	\centering
+	\includegraphics[height=0.75\textheight]{images/BirdDetectionExample.png}
+	
+	\vspace{0.15cm}
+	{\footnotesize Illustrative example of edge-based bird detection}
+\end{frame}
+
+%------------------------------------------------
+
+\begin{frame}{System Overview}
+	\begin{itemize}
+		\item A Sony IMX sensor–based Vizy camera captures RGB video frames at 640$\times$480 resolution with an average throughput of 20--25~FPS.
+		
+		\item Captured frames are locally resized to 224$\times$224 pixels to satisfy fixed neural network input constraints and reduce computational load.
+		
+		\item On-device inference is performed on the Raspberry Pi~5 using a TensorFlow Lite runtime with a MobileNetV2-based image classification model.
+		
+		\item Spatial indication is provided via a fixed central region-of-interest overlay without performing explicit object detection or bounding-box regression.
+		
+		\item Predicted class labels, confidence scores, and timestamps are stored locally to support offline analysis and system evaluation.
+	\end{itemize}
+	
+	\vspace{0.1cm}
+	Edge-based inference on Raspberry Pi platforms has been validated in prior work
+	\parencite{Dhake:2025,Ghael:2021,Hosny:2023}.
+\end{frame}
+
+
+%------------------------------------------------
+
+\begin{frame}{Hardware and Software Platform}
+	\centering
+	\begin{tikzpicture}[
+		box/.style={
+			rounded corners,
+			draw,
+			thick,
+			minimum width=4.6cm,
+			minimum height=3.8cm,
+			text width=4.3cm,
+			align=center,
+			inner sep=6pt
+		},
+		hardware/.style={
+			box,
+			fill=blue!8,
+			draw=blue!60
+		},
+		software/.style={
+			box,
+			fill=green!8,
+			draw=green!60
+		}
+		]
+		
+		% -------- Hardware Box --------
+		\node[hardware] (hw) {
+			\textbf{\normalsize Hardware Platform}\\[0.3cm]
+			\begin{itemize}
+				\item Raspberry Pi~5 (ARM-based CPU)
+				\item Sony IMX sensor–based Vizy camera
+				\item GPIO interface for LED feedback
+			\end{itemize}
+		};
+		
+		% -------- Software Box --------
+		\node[software, right=0.9cm of hw] (sw) {
+			\textbf{\normalsize Software Stack}\\[0.3cm]
+			\begin{itemize}
+				\item Python-based application logic
+				\item OpenCV for image processing \parencite{bradski2000opencv}
+				\item TensorFlow Lite for on-device inference \parencite{Kashyap2024ObjectDetectionTFLite}
+			\end{itemize}
+		};
+		
+	\end{tikzpicture}
+\end{frame}
+
+
+
+%================================================
+% Challenges
+%================================================
+\Mysection{Challenges}
+
+\begin{frame}{System Challenges}
+	\begin{itemize}
+		\item \textbf{Resource Constraints:}
+		Embedded edge devices such as the Raspberry Pi provide limited CPU performance and memory, restricting the use of large-scale deep learning models.
+		
+		\item \textbf{Environmental Variability:}
+		Outdoor deployment introduces uncontrolled conditions, including varying illumination, partial occlusions, background clutter, and motion blur.
+		
+		\item \textbf{High Inter-Class Similarity:}
+		Many bird species exhibit similar visual characteristics, making fine-grained classification challenging under limited input resolution.
+		
+		\item \textbf{Limited Training Data:}
+		The availability of labeled images is uneven across species, increasing the risk of overfitting and biased model performance.
+	\end{itemize}
+	
+	\vspace{0.15cm}
+	These challenges are widely reported in the literature on automated bird species recognition
+	\parencite{wah2019bird,berg2014birdsnap}.
+\end{frame}
+
+
+
+%================================================
+% Solutions
+%================================================
+\Mysection{Solutions}
+
+\begin{frame}{Proposed Solutions}
+	\begin{itemize}
+		\item \textbf{Lightweight Model Design:}
+		A MobileNetV2-based architecture was selected to balance accuracy and computational efficiency.
+		
+		\item \textbf{Optimized Edge Inference:}
+		TensorFlow Lite enables low-latency, memory-efficient on-device inference.
+		
+		\item \textbf{Reduced Classification Scope:}
+		The number of target species was limited to improve robustness under visual similarity.
+		
+		\item \textbf{Confidence-Based Filtering:}
+		Low-confidence predictions are discarded to reduce false positives.
+		
+		\item \textbf{Fully Local Processing:}
+		All computation is performed on-device to ensure autonomous operation.
+	\end{itemize}
+	
+	\vspace{0.1cm}
+	Comparable edge-based strategies have been reported in recent studies
+	\parencite{Brook2025,Pestell2025}.
+\end{frame}
+
+
+\begin{frame}{System Architecture Overview}
+	\centering
+	\begin{tikzpicture}[
+		box/.style={
+			rounded corners,
+			draw,
+			thick,
+			minimum width=3.6cm,
+			minimum height=0.85cm,
+			align=center,
+			font=\tiny
+		},
+		hw/.style={box, fill=blue!10, draw=blue!60},
+		sw/.style={box, fill=green!10, draw=green!60},
+		outnode/.style={box, fill=gray!15, draw=gray!70},
+		node distance=0.45cm
+		]
+		
+		% Hardware
+		\node[hw] (cam) {Vizy Camera (Sony IMX)};
+		\node[hw, below=of cam] (pi) {Raspberry Pi~5};
+		
+		% Software
+		\node[sw, right=1.3cm of cam] (proc) {Preprocessing\\640$\times$480 $\rightarrow$ 224$\times$224};
+		\node[sw, below=of proc] (infer) {Inference\\TFLite + MobileNetV2};
+		\node[sw, below=of infer] (logic) {Prediction Logic\\Confidence Threshold};
+		
+		% Output
+		\node[outnode, below=of logic] (output) {Prediction + Logging};
+		
+		% Arrows
+		\draw[->, thick] (cam) -- (proc);
+		\draw[->, thick] (pi) -- (proc);
+		\draw[->, thick] (proc) -- (infer);
+		\draw[->, thick] (infer) -- (logic);
+		\draw[->, thick] (logic) -- (output);
+		
+	\end{tikzpicture}
+\end{frame}
+
+
+
+
+
+%------------------------------------------------
+
+\begin{frame}{Proposed System Workflow}
+	\centering
+	\begin{tikzpicture}[
+		node distance=1.2cm,
+		every node/.style={
+			draw,
+			rounded corners,
+			align=center,
+			minimum width=3.2cm,
+			minimum height=0.8cm,
+			font=\footnotesize
+		},
+		acq/.style={fill=blue!10, draw=blue!60},
+		pre/.style={fill=orange!10, draw=orange!60},
+		inf/.style={fill=green!10, draw=green!60},
+		dec/.style={fill=yellow!15, draw=yellow!60},
+		log/.style={fill=gray!15, draw=gray!70}
+		]
+		
+		\node[acq] (cam) {Image Acquisition};
+		\node[pre, below of=cam] (pre) {Image Preprocessing};
+		\node[inf, below of=pre] (model) {On-Device Inference};
+		\node[dec, below of=model] (dec) {Confidence Evaluation};
+		\node[log, below of=dec] (log) {Local Logging};
+		
+		\draw[->, thick] (cam) -- (pre);
+		\draw[->, thick] (pre) -- (model);
+		\draw[->, thick] (model) -- (dec);
+		\draw[->, thick] (dec) -- (log);
+		
+	\end{tikzpicture}
+	
+	\vspace{0.15cm}
+	{\footnotesize
+		The processing pipeline follows standard edge-AI design principles
+		\parencite{Dhake:2025}.}
+\end{frame}
+
+
+%================================================
+% Results
+%================================================
+\Mysection{Results}
+
+\begin{frame}{Experimental Results}
+	\begin{itemize}
+		\item The system achieves stable real-time bird species classification on a Raspberry Pi~5.
+		\item On-device inference operates reliably under typical outdoor lighting conditions.
+\item Predictions are accepted only when the model confidence exceeds a predefined threshold of 0.6, improving result reliability.
+
+		\item Classification outputs, timestamps, and confidence scores are logged locally for post-analysis.
+	\end{itemize}
+	\vspace{0.2cm}
+	The observed performance is consistent with comparable low-cost, edge-based wildlife monitoring systems
+	\parencite{Wilkinson2021,Pestell2025}.
+\end{frame}
+\begin{frame}{Experimental Result Example}
+	\centering
+	\includegraphics[height=0.75\textheight]{images/Result.jpeg}
+	
+	\vspace{0.15cm}
+	{\footnotesize
+		Output of the edge-based bird recognition system showing the predicted species label, confidence score, and a fixed region-of-interest used for spatial indication during inference.}
+\end{frame}
+
+
+%------------------------------------------------
+
+\begin{frame}{Limitations}
+	\begin{itemize}
+		\item The system is evaluated on a limited set of 13 bird species, which constrains generalization to larger and more diverse avian datasets.
+		\item Spatial localization is implemented as a fixed region-of-interest overlay and does not involve learned object detection or adaptive bounding-box regression.
+		\item Recognition performance is sensitive to challenging environmental conditions such as low illumination, motion blur, and background clutter.
+	\end{itemize}
+\end{frame}
+
+
+
+%------------------------------------------------
+
+\begin{frame}{Conclusion and Future Work}
+	\begin{itemize}
+		\item This work demonstrates the feasibility of real-time, edge-based bird species recognition on resource-constrained embedded hardware.
+		\item The proposed system operates entirely on-device, eliminating dependency on cloud infrastructure and enabling deployment in remote environments.
+		\item The approach is suitable for scalable and cost-effective ecological monitoring in remote and infrastructure-limited environments.
+		
+		\item Future work will focus on expanding the supported species set beyond the current 13 classes and improving spatial localization through learned object detection techniques.
+	\end{itemize}
+\end{frame}
+\begin{frame}{}
+	\centering
+	
+	\textbf{\Large \textbf{\Large \textbf{\Large To Live System Demonstration}
+		}
+	}
+	
+	\vspace{0.5cm}
+	
+	\begin{itemize}
+		\item A live demonstration of the implemented bird recognition system will be shown.
+		\item The demo illustrates real-time inference, confidence-based prediction output, and spatial indication.
+		\item All processing is performed locally on the Raspberry Pi without cloud connectivity.
+	\end{itemize}
+	
+	\vspace{0.5cm}
+	
+	
+\end{frame}
+

@@ -1,0 +1,17 @@
+\chapter{Troubleshooting and Maintenance}
+
+This chapter provides solutions to common issues encountered during setup, testing, and operation of the system.
+
+\section{Common Issues}
+\begin{itemize}
+	\item \textbf{Camera not detected:} Re-check CSI ribbon cable orientation and ensure the camera interface is enabled. Verify camera functionality using \texttt{rpicam-hello}.
+	\item \textbf{AI Hat not detected:} Ensure the M.2 AI Hat is securely seated and that the system is fully powered off during installation. PCIe devices may require a reboot for detection.
+	\item \textbf{SSH or VNC connection issues:} Verify the Ethernet connection and confirm the IP address (\texttt{192.168.0.105}) assigned to the Raspberry Pi.
+	\item \textbf{Low performance or instability:} Ensure a stable power supply rated for Raspberry Pi~5 operation is used to avoid undervoltage conditions.
+\end{itemize}
+
+\section{System Updates}
+Regular system updates help maintain driver compatibility, security patches, and library stability:
+\begin{verbatim}
+	sudo apt update && sudo apt full-upgrade -y
+\end{verbatim}

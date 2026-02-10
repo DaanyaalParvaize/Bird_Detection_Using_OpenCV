@@ -1,0 +1,93 @@
+\chapter{Power Management, Thermal Design, and Reliability}
+
+The Raspberry Pi 5 introduces a state-of-the-art power management and thermal design to ensure maximum performance, energy efficiency, and system stability. For developers deploying high-performance computing, AI/ML workloads, or continuous production systems, understanding these mechanisms is critical.
+
+\section{Power Supply and USB-C Delivery}
+
+The Raspberry Pi 5 is powered via a USB-C interface, with a recommended stable supply of \textbf{5V/5A}. Peak currents may reach 7–8 A under heavy CPU/GPU loads with peripherals. Key aspects:
+
+\begin{itemize}
+	\item \textbf{USB-C Power Delivery (PD):} Negotiates voltage and current dynamically to optimize efficiency while protecting the board.
+	\item \textbf{Voltage Rails:} Dedicated PMIC regulates multiple rails: 1.8V (CPU core), 3.3V (peripherals), 5V (USB \& board logic).
+	\item \textbf{Protection Features:} Overvoltage, undervoltage, overcurrent, and short-circuit protection safeguard both the Pi and connected devices.
+	\item \textbf{Load Balancing:} Peripheral current distribution prevents overloading individual ports, especially when using USB 3.0 devices.
+\end{itemize}
+
+\section{Power Management IC (PMIC)}
+
+The PMIC integrates advanced features for efficiency and reliability:
+
+\begin{itemize}
+	\item \textbf{Dynamic Voltage and Frequency Scaling (DVFS):} Adjusts CPU and GPU voltages based on workload, reducing power consumption without compromising performance.
+	\item \textbf{Thermal Coordination:} Works with on-board thermal sensors to initiate throttling or fan control when temperatures rise.
+	\item \textbf{Peripheral Monitoring:} Continuously monitors USB, PCIe, GPIO, and camera/display interfaces to prevent voltage drops and overcurrent.
+	\item \textbf{Firmware Integration:} PMIC settings are accessible via \texttt{vcgencmd} and low-level configuration files for developers seeking fine-grained control.
+\end{itemize}
+
+\section{Thermal Design and Heat Management}
+
+Maintaining optimal temperature ensures sustained high performance and system longevity:
+
+\begin{itemize}
+	\item \textbf{Operating Range:} 0°C–70°C ambient; CPU/GPU throttling above 80°C prevents thermal damage.
+	\item \textbf{Cooling Solutions:} Passive heatsinks, active fans, and thermal pads recommended for heavy computational workloads or AI/ML inference.
+	\item \textbf{Thermal Throttling:} Reduces clock speed and voltage under high load to prevent overheating, while maintaining system stability.
+	\item \textbf{Environmental Considerations:} Enclosed cases, direct sunlight, or high ambient temperatures can reduce performance; airflow optimization is crucial.
+\end{itemize}
+
+\section{Reliability and Best Practices}
+
+For production-grade or continuous operation systems:
+
+\begin{todolist}
+	\item Always use a \textbf{high-quality, stable 5V/5A USB-C power supply}.
+	\item Employ a \textbf{UPS} or backup power for critical deployments.
+	\item Monitor \textbf{voltage, current, and temperature} programmatically, with automated alerts.
+	\item Avoid unregulated peripherals or drawing excessive current from USB ports.
+	\item Implement \textbf{clean shutdown procedures} to prevent file system corruption.
+	\item Regularly check PMIC and firmware updates to improve stability, USB/NVMe compatibility, and thermal management.
+\end{todolist}
+
+\section{Advanced Power and Thermal Architecture}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		circleNode/.style={draw, circle, minimum size=1.5cm, align=center, font=\footnotesize, fill=#1!30},
+		arrow/.style={->, thick, >=stealth},
+		node distance=2cm
+		]
+		
+		% Top: USB-C Power
+		\node[circleNode=blue] (usb) {USB-C Power \\ 5V/5A};
+		
+		% PMIC below USB
+		\node[circleNode=green, below=2cm of usb] (pmic) {PMIC \\ DVFS, Multi-Rail Regulation, Protection};
+		
+		% CPU/GPU side by side below PMIC
+		\node[circleNode=orange, below left=2.5cm and 2cm of pmic] (cpu) {CPU \\ Cortex-A76 \\ DVFS};
+		\node[circleNode=orange, below right=2.5cm and 2cm of pmic] (gpu) {GPU \\ VideoCore VII \\ DVFS};
+		
+		% Peripherals below PMIC, centered
+		\node[circleNode=purple, below=4cm of pmic] (periph) {Peripherals \\ USB, PCIe, GPIO, Camera/Display};
+		
+		% Thermal to left of Peripherals
+		\node[circleNode=red, left=3cm of periph] (thermal) {Thermal Sensors \\ Heatsink, Fan, Throttling};
+		
+		% Temporary coordinate for right-angle arrow
+		\coordinate (therm_mid) at ($(thermal)!0.5!(gpu)$);
+		
+		% Arrows
+		\draw[arrow] (usb) -- (pmic);
+		\draw[arrow] (pmic.south west) -- (cpu.north);
+		\draw[arrow] (pmic.south east) -- (gpu.north);
+		\draw[arrow] (pmic.south) -- (periph.north);
+		\draw[arrow] (thermal.east) -- (periph.west);
+		\draw[arrow] (thermal.north east) -- (cpu.south);
+		
+		% Split arrow: vertical then horizontal from Thermal to GPU
+		\draw[arrow] (thermal.south) -- ++(0,-0.7) -| (gpu.south west);
+		
+	\end{tikzpicture}
+	\caption{Raspberry Pi 5 Power, Thermal, and Peripheral Management Architecture}
+\end{figure}

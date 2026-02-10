@@ -1,0 +1,74 @@
+%%%%%%
+%
+% $Autor: Jana Meenakshi $
+% $Datum: Today $
+% $Pfad: WuSt/Skript/Produktspezifikation/powerpoint/ImageProcessing.tex $
+% $Version: 4620 $
+%
+%%%%%%
+
+\section{Development Environment}
+\label{chap:Development Environment}
+
+\section{Hardware Configuration}
+
+\subsection{Raspberry Pi 5}
+\textbf{Description:} Raspberry Pi 5 is a compact and high-performance single-board computer designed for IoT and edge computing applications. It features enhanced processing power, improved connectivity options, and support for machine learning tasks, making it ideal for real-time motion detection.
+
+\begin{itemize}
+	\item \textbf{Version:} Raspberry Pi 5 Model B, 8GB RAM variant.
+	\item \textbf{Installation:} The board requires a power adapter (USB-C), microSD card (minimum 32GB, Class 10), and peripherals such as a monitor, keyboard, and mouse for setup. The Raspberry Pi OS is recommended and can be installed using the Raspberry Pi Imager tool.
+	\item \textbf{Configuration:} Connect all peripherals, attach the microSD card with Raspberry Pi OS, and power on the device. Access the Raspberry Pi Configuration tool to enable SSH, GPIO, and camera interfaces.
+	\item \textbf{First Steps:} Verify hardware setup by running a basic GPIO test. For example, blink an LED connected to a GPIO pin to ensure that the board is functioning correctly.
+	\item \textbf{Program "Hello World":} 
+	A simple Python script to toggle GPIO pins:
+	\begin{lstlisting}[style=pythonstyle]
+		import RPi.GPIO as GPIO
+		import time
+		
+		# Set GPIO mode and pin
+		GPIO.setmode(GPIO.BCM)
+		GPIO.setup(18, GPIO.OUT)
+		
+		# Blink LED
+		for i in range(5):
+		GPIO.output(18, GPIO.HIGH)
+		time.sleep(1)
+		GPIO.output(18, GPIO.LOW)
+		time.sleep(1)
+		
+		# Cleanup GPIO setup
+		GPIO.cleanup()
+	\end{lstlisting}
+\end{itemize}
+
+\subsection{Sensor Camera}
+\textbf{Description:} The high-resolution sensor camera module is designed for capturing real-time video streams. It supports resolutions up to 12 MP and is optimized for integration with the Raspberry Pi for tasks like motion detection and image processing.
+
+\begin{itemize}
+	\item \textbf{Version:} High-Resolution Camera Module (12 MP or higher).
+	\item \textbf{Installation:} Attach the camera module to the Camera Serial Interface (CSI) port on the Raspberry Pi. Ensure a secure connection with the ribbon cable. Update the Raspberry Pi OS to the latest version to support the camera module.
+	\item \textbf{Configuration:} Enable the camera in the Raspberry Pi Configuration tool. Verify camera functionality using terminal commands or Python scripts. Adjust focus and resolution based on project requirements.
+	\item \textbf{First Steps:} Test the camera by capturing an image or recording a video. Use the following command in the terminal to capture an image:
+	\begin{lstlisting}[style=bashstyle]
+		raspistill -o test_image.jpg
+	\end{lstlisting}
+	\item \textbf{Program "Hello World":} 
+	A Python script to capture a single frame using OpenCV:
+	\begin{lstlisting}[style=pythonstyle]
+		import cv2
+		
+		# Initialize camera
+		camera = cv2.VideoCapture(0)
+		
+		# Capture a frame
+		ret, frame = camera.read()
+		if ret:
+		cv2.imshow("Captured Frame", frame)
+		cv2.imwrite("captured_image.jpg", frame)
+		
+		# Release resources
+		camera.release()
+		cv2.destroyAllWindows()
+	\end{lstlisting}
+\end{itemize}

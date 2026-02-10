@@ -1,0 +1,116 @@
+\chapter{Storage, Boot, and File System}
+
+The Raspberry Pi 5 provides flexible storage and a robust boot process suitable for both experimental development and production-grade applications. It introduces modern storage interfaces such as high-speed microSD, USB 3.0, and NVMe over PCIe, enabling developers to tailor performance and reliability to their specific projects. Understanding the storage architecture, boot sequence, and file system management is crucial for achieving optimal system stability and responsiveness.
+
+\section{Primary Storage Options}
+
+\subsection{microSD Card}
+
+The microSD card remains the primary boot and storage medium for Raspberry Pi 5. Key technical considerations:
+
+\begin{itemize}
+	\item Supports SDHC/SDXC cards in UHS-I SDR104 mode, achieving up to 100 MB/s read throughput.
+	\item Recommended brands: Samsung EVO+, SanDisk Extreme, Kingston Canvas for durability and reliability.
+	\item Ideal for small-scale projects, lightweight OS, and development work.
+\end{itemize}
+
+\subsection{USB Storage}
+
+The Raspberry Pi 5 supports booting from USB 3.0 mass storage devices, including SSDs and flash drives. Benefits include:
+
+\begin{itemize}
+	\item Up to 5 Gbps theoretical throughput via USB 3.0 ports.
+	\item Suitable for medium-to-large workloads: databases, containerized applications, or media servers.
+	\item Developers can create persistent or rootless storage environments using Docker or other virtualization tools.
+\end{itemize}
+
+\subsection{NVMe SSD via PCIe}
+
+A major upgrade in the Raspberry Pi 5 is NVMe support via PCIe 2.0 x1 lane:
+
+\begin{itemize}
+	\item Delivers ultra-fast read/write performance (~800–1000 MB/s practical throughput depending on NVMe SSD and OS driver support).
+	\item Ideal for AI/ML workloads, large data processing, and real-time logging applications.
+	\item Requires PCIe adapter card; developers should verify compatibility and thermal dissipation.
+\end{itemize}
+
+\section{Boot Process}
+
+The Raspberry Pi 5 uses an EEPROM-based bootloader, which allows flexible boot strategies:
+
+\begin{enumerate}
+	\item microSD Boot: Default method; loads firmware and OS kernel from SD card.
+	\item USB Boot: Allows SSDs or flash drives as the root file system; requires enabling USB boot in EEPROM settings.
+	\item Network Boot (PXE): Supports headless deployments for industrial or IoT applications.
+\end{enumerate}
+
+\subsection{Bootloader Configuration}
+
+Developers can manage the bootloader using:
+
+\begin{itemize}
+	\item Raspberry Pi Imager: GUI tool to update EEPROM and configure boot order.
+	\item rpi-eeprom-update utility: Command-line tool for firmware inspection, updates, and configuration.
+\end{itemize}
+
+\noindent Important developer notes:
+
+\begin{itemize}
+	\item The bootloader supports boot order prioritization: USB → SD → Network.
+	\item Firmware updates can improve USB/NVMe compatibility and boot reliability.
+	\item Proper EEPROM backup is recommended before changing boot parameters in production environments.
+\end{itemize}
+
+\section{File System Recommendations}
+
+\begin{itemize}
+	\item \textbf{Root File System:} Ext4 is recommended for stability, journaling support, and performance.
+	\item \textbf{Boot Partition:} FAT32 for compatibility with Raspberry Pi firmware; must be contiguous and less than 256 MB for standard SD cards.
+	\item \textbf{USB/NVMe Partitions:} Ext4 or XFS recommended; can optimize block size depending on workload (e.g., 4 KB default for small files, 64 KB for large sequential data).
+	\item \textbf{Special Considerations:} NTFS or ExFAT for USB drives if interoperability with Windows systems is needed, though performance may be lower.
+\end{itemize}
+
+\section{Best Practices for Developers}
+
+\begin{todolist}
+	\item Use high-quality, high-speed SD cards or NVMe drives to reduce the risk of corruption under heavy I/O workloads.
+	\item Implement regular backups of boot and root partitions.
+	\item Utilize a clean shutdown procedure or UPS to prevent file system corruption.
+	\item Optimize file system mount options for performance: `noatime`, `discard` (for SSD/NVMe), and journaling options.
+	\item Separate OS and data partitions when deploying AI, ML, or database applications.
+\end{todolist}
+
+
+\section{Storage Architecture Diagram}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		box/.style={draw, rounded corners, minimum width=2.5cm, minimum height=0.8cm, align=center, font=\footnotesize},
+		arrow/.style={->, thick, >=stealth}
+		]
+		
+		% Top layer: Bootloader
+		\node[box, fill=blue!30] (boot) at (0,0) {Bootloader \newline EEPROM};
+		
+		% Middle layer: Storage options (spaced horizontally more)
+		\node[box, fill=green!30] (sd) at (-6,-2.2) {microSD Card \newline Primary Boot};
+		\node[box, fill=orange!30] (usb) at (0,-2.2) {USB 3.0 Storage \newline SSD/Flash Drive};
+		\node[box, fill=purple!30] (nvme) at (6,-2.2) {NVMe SSD \newline PCIe Interface};
+		
+		% Bottom layer: File System
+		\node[box, fill=cyan!30] (fs) at (0,-4.5) {File System \newline Ext4 (Root), FAT32 (Boot), Optional NTFS/ExFAT};
+		
+		% Arrows: Bootloader to Storage
+		\draw[arrow] (boot.south) -- (sd.north);
+		\draw[arrow] (boot.south) -- (usb.north);
+		\draw[arrow] (boot.south) -- (nvme.north);
+		
+		% Arrows: Storage to File System
+		\draw[arrow] (sd.south) -- (fs.north);
+		\draw[arrow] (usb.south) -- (fs.north);
+		\draw[arrow] (nvme.south) -- (fs.north);
+		
+	\end{tikzpicture}
+	\caption{Raspberry Pi 5 Storage and Boot Architecture Overview (expanded middle row for better spacing)}
+\end{figure}

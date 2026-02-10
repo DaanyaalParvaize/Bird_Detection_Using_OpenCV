@@ -1,0 +1,44 @@
+\chapter{Manufacturing Hints for Raspberry Pi 5}
+
+This chapter provides essential guidance for the manufacturing, handling, and quality assurance of Raspberry Pi 5 boards. Adhering to these guidelines ensures long-term reliability, prevents damage, and supports consistent production quality.
+
+\section{Electrostatic Discharge (ESD) Safety}
+
+\begin{todolist}
+	\item Work in ESD-safe areas with grounded wrist straps, anti-static mats, and ionizers.
+	\item Store boards in anti-static bags when not in use.
+	\item Avoid direct hand contact with the SoC, RAM, PMIC, or other sensitive components.
+\end{todolist}
+
+\section{Component Verification and Handling}
+
+\begin{todolist}
+	\item Verify authenticity and ratings of all integrated components.
+	\item Inspect the PCB for scratches, solder splashes, or contamination.
+	\item Ensure connectors (USB, HDMI, CSI/DSI, GPIO) are mechanically intact.
+\end{todolist}
+
+\section{Soldering and PCB Handling}
+
+\begin{todolist}
+	\item Use controlled reflow ovens for surface-mount components.
+	\item Avoid excessive hand soldering heat; maintain proper tip temperature.
+	\item Check for bridging, cold joints, or misaligned components after soldering.
+\end{todolist}
+
+\section{Thermal and Mechanical Considerations}
+
+\begin{todolist}
+	\item Pre-install thermal pads on CPU/GPU/PMIC as required.
+	\item Ensure heatsinks and fans are mounted without applying mechanical stress to the PCB.
+	\item Plan airflow paths to prevent hotspots during high-load operation.
+\end{todolist}
+
+\section{Quality Assurance and Functional Testing}
+
+\begin{todolist}
+	\item Inspect the board visually for warping or misaligned components.
+	\item Perform boot tests: verify HDMI, USB, GPIO, Ethernet, and CSI/DSI functionality.
+	\item Measure voltage rails and system temperatures to ensure proper operation.
+	\item Conduct stress tests on CPU/GPU and peripheral interfaces to detect potential failure points.
+\end{todolist}

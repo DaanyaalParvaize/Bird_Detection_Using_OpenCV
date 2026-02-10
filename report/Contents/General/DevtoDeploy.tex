@@ -1,0 +1,99 @@
+\chapter{From Development to Deployment}
+
+This chapter describes the transition of the bird recognition system from the development environment to its final deployment on embedded hardware. The focus is placed on the underlying data structures, the software tools used across environments, and the mechanisms for saving and loading models, metadata, and inference results. The objective of this chapter is to demonstrate how a trained machine learning model is transformed into a reproducible, lightweight, and operational system suitable for real-time execution on a Raspberry Pi–based platform.
+
+The chapter is structured in accordance with the Knowledge Discovery in Databases (KDD) paradigm, emphasizing the continuity between development and deployment phases. Such structured transitions are essential in applied machine learning systems to ensure traceability, consistency, and long-term maintainability \cite{ShuYeKnowledgeDiscovery}.
+
+\section{Data Structure}
+
+A clearly defined and minimal data structure is employed to support the complete lifecycle of the system, from model training to embedded deployment. During development, the training dataset is organized using a directory-based hierarchy, where each bird species corresponds to a dedicated folder. This structure enables automatic label inference during training and ensures deterministic class-index mapping.
+
+
+
+For deployment, only a reduced set of artifacts is retained to minimize storage requirements and system complexity. The runtime data structure consists of:
+\begin{itemize}
+	\item A trained and optimized TensorFlow Lite model file (\texttt{model.tflite})
+	\item A label mapping file (\texttt{labels.txt}) containing human-readable class names
+	\item A directory for storing captured image frames
+	\item A persistent log file recording inference results
+\end{itemize}
+
+This separation between training data and deployment artifacts reflects best practices in embedded machine learning systems, where unnecessary dependencies are removed to improve reliability and reduce operational overhead \cite{Jolles:2021,Droissart2021}.
+
+\section{Tools}
+
+The development-to-deployment workflow relies on a carefully selected toolchain that balances model expressiveness with embedded system constraints. Model development and training are conducted using TensorFlow and Keras in a desktop-based environment, enabling rapid experimentation, staged fine-tuning, and performance evaluation.
+
+After training, the model is converted into TensorFlow Lite format to enable efficient inference on resource-constrained hardware. TensorFlow Lite is specifically designed for embedded and edge devices, providing reduced binary size, lower memory usage, and faster inference compared to full TensorFlow deployments.
+
+At deployment time, the TensorFlow Lite runtime is used to execute inference on the Raspberry Pi platform. Image acquisition is performed using the PiCamera2 interface, while OpenCV is employed for image resizing, visualization, and persistent image storage. NumPy is used for tensor reshaping and numerical operations during preprocessing and inference.
+
+Such lightweight software stacks are widely adopted in embedded wildlife monitoring and smart camera systems due to their efficiency, flexibility, and robustness in long-term autonomous deployments \cite{Pestell2025,Droissart2021}.
+
+\section{Saving Mechanisms}
+
+Multiple saving mechanisms are implemented to ensure traceability, reproducibility, and post-hoc analysis of inference results. During deployment, camera frames that satisfy the confidence threshold are stored locally using timestamp-based filenames. This approach prevents file overwriting and enables chronological reconstruction of detected events.
+
+In addition to image storage, all inference outcomes are appended to a persistent log file. Each log entry records the system timestamp, predicted confidence score, predicted class label, classification status, and the associated image filename when applicable. This structured logging mechanism supports downstream evaluation, debugging, and long-term ecological analysis.
+
+The trained model and label mapping files are generated once during development and remain unchanged during deployment. This immutability ensures that inference behavior remains consistent with the validated training configuration and supports reproducible experimentation \cite{ShuYeKnowledgeDiscovery}.
+
+\section{Loading Mechanisms}
+
+At system initialization, the TensorFlow Lite interpreter loads the trained model file into memory and allocates the required tensors for inference. The label mapping file is read into memory to establish a deterministic correspondence between output indices and bird species names.
+
+During runtime, each captured camera frame is loaded dynamically into memory, resized to the required input dimensions, and passed to the inference engine as a single input tensor. This frame-by-frame loading strategy avoids batch buffering and supports continuous real-time operation with minimal latency.
+
+Persistent logs and stored images remain accessible throughout system execution without interrupting the inference loop. This explicit and deterministic loading process ensures stable long-term operation and aligns with best practices for embedded machine learning deployments in ecological monitoring systems \cite{Jolles:2021,Pestell2025}.
+
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		node distance=2.4cm,
+		every node/.style={font=\small},
+		dev/.style={rectangle, rounded corners, draw=blue!70, fill=blue!15, thick, minimum width=4.5cm, minimum height=1.2cm, align=center},
+		dep/.style={rectangle, rounded corners, draw=green!60!black, fill=green!15, thick, minimum width=4.8cm, minimum height=1.2cm, align=center},
+		data/.style={rectangle, rounded corners, draw=orange!80!black, fill=orange!20, thick, minimum width=4.5cm, minimum height=1.2cm, align=center},
+		tool/.style={rectangle, rounded corners, draw=purple!70!black, fill=purple!20, thick, minimum width=4.5cm, minimum height=1.2cm, align=center},
+		arrow/.style={->, thick}
+		]
+		
+		% DEVELOPMENT SIDE
+		\node[dev] (dataset) {Training Dataset\\Directory-Based Structure};
+		\node[dev, below of=dataset] (training) {Model Training\\TensorFlow + Keras};
+		\node[dev, below of=training] (export) {Model Export\\\texttt{model.tflite} + \texttt{labels.txt}};
+		
+		% TOOLS
+		\node[tool, right=1.8cm of training] (tools) {Development Tools\\TensorFlow, Keras, NumPy};
+		
+		% DEPLOYMENT SIDE
+		\node[dep, right=7.5cm of dataset] (runtime) {Embedded Runtime\\Raspberry Pi};
+		\node[dep, below of=runtime] (inference) {TFLite Inference\\Frame-by-Frame Processing};
+		\node[dep, below of=inference] (output) {System Outputs\\Visualization \& Logging};
+		
+		% DATA STRUCTURE
+		\node[data, below=2.5cm of tools] (storage) {Runtime Data Structure\\Images Folder + Log File};
+		
+		% ARROWS (Development flow)
+		\draw[arrow] (dataset) -- (training);
+		\draw[arrow] (training) -- (export);
+		
+		% ARROWS (Deployment flow)
+		\draw[arrow] (export.east) -- (runtime.west);
+		\draw[arrow] (runtime) -- (inference);
+		\draw[arrow] (inference) -- (output);
+		
+		% TOOLS CONNECTION
+		\draw[arrow] (tools) -- (training);
+		\draw[arrow] (tools) -- (inference);
+		
+		% DATA STORAGE CONNECTIONS
+		\draw[arrow] (inference) -- (storage);
+		\draw[arrow] (storage) -- (output);
+		
+	\end{tikzpicture}
+	\caption{Transition from Development to Deployment in the Bird Recognition System, illustrating data structures, tools, and saving/loading mechanisms.}
+	\label{fig:dev_to_deploy}
+\end{figure}
+

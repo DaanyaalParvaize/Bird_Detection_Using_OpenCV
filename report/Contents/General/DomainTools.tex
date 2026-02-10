@@ -1,0 +1,102 @@
+\chapter{Domain Tools and System-Level Automation}
+
+This chapter presents the primary domain tool developed as part of this project. The emphasis is placed on the design of the algorithmic workflow, system-level integration on embedded hardware, automation of runtime execution, testing methodology, and mechanisms for user feedback. All essential functionality is implemented through executable program code and embedded using the \texttt{listings} package, thereby ensuring reproducibility and verifiability during evaluation.
+
+\section{Domain Tool Overview}
+
+The core domain tool implemented in this project is an embedded bird recognition system designed for autonomous execution on a Raspberry Pi platform. The system integrates real-time camera input, on-device inference using a TensorFlow Lite model, confidence-based decision logic, persistent result logging, and hardware-based user feedback through an LED indicator.
+
+Once deployed, the system is intended to operate continuously after startup with minimal user interaction. Visual feedback and structured logs provide clear and interpretable information about the system state and recognition outcomes. Similar embedded vision systems have been successfully applied in ecological monitoring and wildlife observation contexts using low-cost hardware platforms \cite{Jolles:2021,Droissart2021,Pestell2025}.
+
+\section{Algorithm Description}
+
+The implemented algorithm follows a deterministic and sequential execution pipeline suitable for resource-constrained embedded hardware:
+\begin{enumerate}
+	\item A real-time RGB image frame is captured from the Raspberry Pi camera.
+	\item The image is resized to match the fixed input dimensions expected by the trained classification model.
+	\item Inference is performed using a TensorFlow Lite model executed locally on the device.
+	\item A confidence threshold is applied to determine whether a valid bird recognition has occurred.
+	\item Hardware feedback is triggered and inference results are persisted through structured logging.
+\end{enumerate}
+
+This deterministic design ensures predictable runtime behavior, low latency, and stable performance, which are essential characteristics for embedded and edge-AI systems. Comparable inference pipelines are commonly employed in TensorFlow Lite and TinyML-based deployments \cite{Warden2021TinyML,Kashyap2024ObjectDetectionTFLite}.
+
+\section{Applications}
+
+The developed domain tool is applicable in ecological monitoring, biodiversity observation, and autonomous environmental sensing scenarios. By performing classification locally on the device, the system enables continuous bird species recognition without reliance on cloud connectivity. This makes the tool suitable for deployment in semi-natural or remote environments where network access may be limited or unavailable \cite{Wilkinson2021,Jolles:2021,Brook2025}.
+
+\section{Relevance}
+
+The relevance of the implemented tool lies in its combination of machine learning inference with embedded automation and hardware feedback. Local execution avoids the transmission of image data to external servers, thereby supporting data privacy and reducing inference latency. Additionally, independence from network connectivity increases robustness and reliability in long-term deployments. These properties are widely recognised as key advantages of edge-based and embedded AI systems \cite{Hosny:2023,Warden2021TinyML}.
+
+\section{Hyperparameters}
+
+Several hyperparameters influence the runtime behavior of the system:
+\begin{itemize}
+	\item The confidence threshold used to validate recognition results
+	\item The input image resolution required by the trained model
+	\item The frequency at which inference is executed during continuous operation
+\end{itemize}
+
+These parameters were selected to balance recognition reliability, computational efficiency, and stable long-term operation on embedded hardware. Confidence-based thresholding is commonly applied in real-time classification systems to suppress uncertain predictions and improve practical deployment robustness \cite{Wah2019bird,vanhorn2015building}.
+
+\section{System Requirements}
+
+The domain tool requires the following system components:
+\begin{itemize}
+	\item A Raspberry Pi running a Linux-based operating system
+	\item A compatible camera module for real-time image acquisition
+	\item A TensorFlow Lite runtime environment for on-device inference
+	\item General-purpose input/output (GPIO) access for LED-based hardware feedback
+\end{itemize}
+
+Raspberry Pi platforms are widely adopted in embedded computer vision due to their balance between computational capability, energy efficiency, and cost \cite{Ghael:2021,Mathe:2024}.
+
+\section{Input}
+
+The primary input to the system consists of real-time RGB image frames captured by the Raspberry Pi camera. Additional configuration parameters, including file paths and confidence thresholds, are provided during system initialization and remain constant during runtime execution.
+
+\section{Output}
+
+System outputs include predicted class labels, associated confidence scores, timestamped log entries, stored image frames for detected events, and visual feedback via an LED indicator to signal successful recognition.
+
+\section{Low-Level Hardware Testing}
+
+Testing begins at the hardware level to ensure correct electrical connections and interface behavior. LED blinking is used to verify GPIO wiring and power availability, while camera initialization confirms proper sensor detection and configuration.
+
+These low-level tests provide immediate visual confirmation that the hardware subsystem is operational before higher-level software components are executed. Such staged validation is a recommended practice in embedded system development to isolate hardware-related faults early in the testing process \cite{Ghael:2021,Hosny:2023}.
+
+\section{Automation and User Feedback}
+
+Automation enables the system to start and operate continuously without manual intervention. User feedback is provided through LED indicators and persistent log messages. Common error conditions, such as missing camera input, unavailable storage, or insufficient power supply, are detected and recorded to support transparent system behavior and simplified troubleshooting.
+
+Persistent logging and hardware-based feedback mechanisms are particularly important in unattended or long-running embedded deployments, as they improve maintainability and system transparency \cite{GamessEvaluation:2025,UsingNAS:2025}.
+
+\section{Progressive Testing Strategy}
+
+Testing follows a bottom-up strategy:
+\begin{enumerate}
+	\item Hardware validation, including LED and camera functionality
+	\item Software component testing, such as model loading and inference execution
+	\item Integrated system testing, covering automation, logging, and user feedback
+\end{enumerate}
+
+This progressive approach simplifies fault isolation and contributes to improved system reliability. Bottom-up testing strategies are widely applied in embedded systems and IoT development contexts \cite{Hosny:2023,Schroeer2020CRISPDMSLR}.
+
+\section{Example Program: Deployed Inference Application}
+
+Listing~\ref{lst:main} presents the deployed inference application used during runtime on the Raspberry Pi platform.
+
+\lstinputlisting[
+caption={Deployed inference application (main.py)},
+label={lst:main}
+]{../../../Code/BirdDetectionVizyCam/ApplicationPython/main.py}
+
+\section{Example Program: Model Training and Export}
+
+Listing~\ref{lst:training} illustrates the model training and TensorFlow Lite export process executed during the development phase of the project.
+
+\lstinputlisting[
+caption={Model training and TensorFlow Lite export script},
+label={lst:training}
+]{../../../Code/BirdDetectionVizyCam/ModelTrainingPython/bird_project_model.py}

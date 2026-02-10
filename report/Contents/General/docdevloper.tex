@@ -1,0 +1,591 @@
+\chapter{Developer Documentation}
+
+This chapter provides the complete developer documentation of the bird recognition system. It formally defines the system structure, core design idea, development and deployment flow, notation standards, documentation completeness, and the end-to-end machine learning pipeline. The documentation is written for engineering-oriented machine learning developers and is intended to support maintenance, extension, verification, and redeployment of the system.
+
+All flow charts presented in this section describe logical system processes at different levels of abstraction and intentionally omit implementation-specific code details.
+
+\section{System Structure}
+
+The bird recognition system is structured as a modular pipeline with a clear separation between development-time components and deployment-time components.
+
+At development time, the system consists of:
+\begin{itemize}
+	\item A directory-structured image dataset organized by class labels
+	\item A preprocessing and augmentation stage
+	\item A convolutional neural network training and fine-tuning stage
+	\item A model export stage producing deployment-ready artifacts
+\end{itemize}
+
+At deployment time, the system consists of:
+\begin{itemize}
+	\item An embedded runtime environment on a Raspberry Pi platform
+	\item A TensorFlow Lite inference engine
+	\item A camera input interface
+	\item A decision logic and output handling module
+\end{itemize}
+
+This structural separation ensures that model training and inference are decoupled, enabling stable deployment without dependency on the original training environment.
+
+\section{Core Design Idea}
+
+The system is designed to transform an offline-trained bird species classification model into a lightweight, real-time embedded application. The core idea is to minimize runtime complexity while preserving classification reliability.
+
+Key design decisions include:
+\begin{itemize}
+	\item Offline, manually triggered model training
+	\item Use of a single validated final model for deployment
+	\item Frame-by-frame inference without batching
+	\item Deterministic confidence-based decision making
+\end{itemize}
+
+The design prioritizes reproducibility, interpretability, and operational robustness over architectural complexity or dynamic model adaptation.
+
+\section{Development and Deployment Flow}
+
+The system flow is defined across multiple levels of abstraction to support both high-level understanding and detailed analysis.
+The development and deployment process of the system followed a phased and iterative workflow. In the initial prototype phase, individual components such as camera access, image preprocessing, and model inference were implemented and validated independently. This phase focused on functional correctness and exploratory testing.
+
+In the stabilization phase, these components were integrated into a unified pipeline. Emphasis was placed on consistent data flow, parameter handling, and controlled execution behavior. Intermediate refinements were applied to improve runtime stability, inference confidence handling, and logging consistency.
+
+The final automation phase transitioned the stabilized system into a deployment-ready configuration. Execution was decoupled from manual user interaction and integrated with system-level services. This ensured autonomous startup, continuous operation, and reproducible behavior under deployment conditions.
+
+
+\subsection{High-Level Flow}
+
+The high-level system flow consists of the following sequential stages:
+\begin{enumerate}
+	\item Dataset preparation and organization
+	\item Data preprocessing and augmentation
+	\item Model training and fine-tuning
+	\item Model export and artifact generation
+	\item Embedded deployment and runtime inference
+\end{enumerate}
+
+\subsection{Intermediate-Level Flow}
+
+At an intermediate level, the development and deployment processes are defined as:
+
+\begin{itemize}
+	\item Image resizing and normalization
+	\item Feature extraction using a pretrained convolutional backbone
+	\item Classification via a softmax output layer
+	\item Model conversion to TensorFlow Lite format
+	\item Initialization of the embedded inference runtime
+\end{itemize}
+
+\subsection{Fine-Grained Runtime Flow}
+
+At runtime, the system operates according to the following deterministic sequence:
+\begin{enumerate}
+	\item Camera frame acquisition
+	\item Frame resizing to model input resolution
+	\item Tensor preparation and inference execution
+	\item Confidence evaluation and class selection
+	\item Visualization, logging, and optional image storage
+\end{enumerate}
+
+These flow definitions are independent of programming language and are intended to support future reimplementation or optimization.
+
+\section{Notation and Representation}
+
+A consistent notation is used throughout the documentation to ensure clarity and unambiguous interpretation.
+
+The following conventions are applied:
+\begin{itemize}
+	\item Rectangular blocks represent processing stages
+	\item Directed arrows indicate data or execution flow
+	\item Layered boundaries distinguish development and deployment environments
+	\item File names and system artifacts are represented using monospaced text
+\end{itemize}
+
+All flow charts, tables, and textual descriptions follow the same notation rules to maintain internal consistency.
+
+\section{Documentation Completeness}
+
+The documentation is complete with respect to all system components required for development, deployment, and evaluation.
+
+The following elements are fully specified:
+\begin{itemize}
+	\item Data structures and assumptions
+	\item Model training strategy and constraints
+	\item Deployment artifacts and runtime initialization
+	\item Inference behavior and decision logic
+	\item Output generation, logging, and storage
+\end{itemize}
+
+System assumptions are explicitly defined, including fixed input resolution, static class labels, single-camera input, and offline training. These constraints ensure predictable system behavior and controlled extensibility.
+
+\section{Machine Learning Pipeline}
+
+The machine learning pipeline is defined as a fixed sequence of stages transforming raw image input into interpretable classification output.
+
+The pipeline consists of:
+\begin{enumerate}
+	\item Image acquisition from the camera interface
+	\item Image resizing and normalization
+	\item Feature extraction and classification using a TensorFlow Lite model
+	\item Confidence-based decision logic
+	\item Output visualization and persistent result storage
+\end{enumerate}
+
+Each stage has a well-defined input and output, enabling isolated testing and targeted optimization. The pipeline remains unchanged during deployment, ensuring that inference behavior directly reflects the validated training configuration.
+
+This explicit pipeline definition allows developers to trace system behavior across all stages and supports long-term maintainability and reproducibility.
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		font=\small,
+		node distance=1.6cm,
+		>=stealth,
+		block/.style={
+			rectangle,
+			rounded corners,
+			draw=blue!70!black,
+			fill=blue!15,
+			thick,
+			minimum width=5cm,
+			minimum height=1.1cm,
+			align=center
+		},
+		runtime/.style={
+			rectangle,
+			rounded corners,
+			draw=green!60!black,
+			fill=green!15,
+			thick,
+			minimum width=5cm,
+			minimum height=1.1cm,
+			align=center
+		},
+		decision/.style={
+			rectangle,
+			rounded corners,
+			draw=orange!70!black,
+			fill=orange!20,
+			thick,
+			minimum width=5cm,
+			minimum height=1.1cm,
+			align=center
+		},
+		output/.style={
+			rectangle,
+			rounded corners,
+			draw=purple!70!black,
+			fill=purple!20,
+			thick,
+			minimum width=5cm,
+			minimum height=1.1cm,
+			align=center
+		},
+		arrow/.style={
+			->,
+			thick
+		}
+		]
+		
+		% -------- DEVELOPMENT PHASE --------
+		\node[block] (dataset) {Dataset Structure\\Class-wise Image Directories};
+		\node[block, below=of dataset] (preprocess) {Preprocessing \& Augmentation\\Resize, Normalize, Augment};
+		\node[block, below=of preprocess] (training) {Model Training\\CNN Fine-Tuning};
+		\node[block, below=of training] (export) {Model Export\\\texttt{model.tflite} + \texttt{labels.txt}};
+		
+		% -------- DEPLOYMENT PHASE --------
+		\node[runtime, right=5.4cm of dataset] (init) {Runtime Initialization\\Load Model and Labels};
+		\node[runtime, below=of init] (capture) {Frame Acquisition\\Camera Interface};
+		\node[runtime, below=of capture] (inference) {Model Inference\\TensorFlow Lite Runtime};
+		\node[decision, below=of inference] (decision) {Decision Logic\\Confidence Thresholding};
+		\node[output, below=of decision] (output) {Outputs\\Visualization, Logs, Stored Images};
+		
+		% -------- FLOW CONNECTIONS --------
+		\draw[arrow] (dataset) -- (preprocess);
+		\draw[arrow] (preprocess) -- (training);
+		\draw[arrow] (training) -- (export);
+		
+		\draw[arrow] (export.east) -- (init.west);
+		
+		\draw[arrow] (init) -- (capture);
+		\draw[arrow] (capture) -- (inference);
+		\draw[arrow] (inference) -- (decision);
+		\draw[arrow] (decision) -- (output);
+		
+		% -------- LABELS --------
+		\node[align=center, above=0.6cm of dataset] {\textbf{Development Phase}};
+		\node[align=center, above=0.6cm of init] {\textbf{Deployment Phase}};
+		
+	\end{tikzpicture}
+	\caption{Flowchart of the development and deployment pipeline for the bird recognition system.}
+	\label{fig:pipeline}
+
+
+\end{figure}
+\section{Evaluation and Verification}
+
+This chapter presents the evaluation and verification of the bird recognition system. Evaluation focuses on measuring the performance and reliability of the trained model, while verification ensures that the implemented system behaves correctly with respect to its documented design, assumptions, and constraints. Together, these processes confirm that the system is both functionally correct and technically sound for deployment in an embedded environment.
+
+The evaluation and verification procedures are designed to align with the Knowledge Discovery in Databases (KDD) paradigm, ensuring that the extracted knowledge is valid, reproducible, and operationally meaningful.
+Evaluation and verification were performed incrementally throughout development and deployment. Intermediate system versions were tested to validate functional behavior, inference correctness, and integration between software and hardware components. This continuous verification strategy reduced the risk of late-stage integration issues and supported a smooth transition to deployment.
+
+
+\section{Evaluation Objectives}
+
+The primary objectives of system evaluation are:
+\begin{itemize}
+	\item To assess the classification performance of the trained model
+	\item To verify robustness under real-world camera input conditions
+	\item To confirm consistency between training and deployment behavior
+	\item To evaluate suitability for real-time embedded execution
+\end{itemize}
+
+The evaluation is conducted with the understanding that the system performs fine-grained image classification under environmental variability rather than controlled laboratory conditions.
+
+\section{Model Performance Evaluation}
+
+Model performance is evaluated during the development phase using a held-out validation dataset. The dataset is split into training and validation subsets using a fixed ratio, ensuring that evaluation samples are not seen during training.
+
+The primary evaluation metric is classification accuracy, which measures the proportion of correctly predicted bird species across all validation samples. Accuracy is selected due to the balanced nature of the dataset and the single-label classification objective.
+
+In addition to overall accuracy, training and validation loss curves are monitored across epochs to assess convergence behavior and detect overfitting. Early stopping and learning rate scheduling are applied to stabilize training and improve generalization.
+
+The final trained model represents the best-performing configuration observed during validation and is selected as the sole deployment candidate.
+
+\section{Runtime Verification}
+
+Runtime verification focuses on confirming that the deployed system behaves as specified in the developer documentation. Verification is conducted by observing system behavior during live camera operation on the embedded platform.
+
+The following aspects are verified:
+\begin{itemize}
+	\item Correct initialization of the inference runtime
+	\item Successful loading of the trained model and label mappings
+	\item Continuous frame acquisition from the camera interface
+	\item Correct execution of frame-by-frame inference
+	\item Deterministic application of confidence-based decision logic
+\end{itemize}
+
+System logs and visual outputs are used to verify that each stage of the runtime pipeline executes in the correct order and produces the expected intermediate and final results.
+
+\section{Consistency Between Development and Deployment}
+
+An essential verification criterion is consistency between development-time evaluation and deployment-time inference. This includes verifying that:
+\begin{itemize}
+	\item Input preprocessing during deployment matches training preprocessing
+	\item Output class indices correspond correctly to label definitions
+	\item Confidence scores behave consistently across environments
+\end{itemize}
+
+The use of a single immutable trained model and static label mapping ensures that discrepancies between development and deployment are minimized.
+Consistency between development and deployment was ensured by preserving the same core inference logic, decision thresholds, and data handling mechanisms across both environments. While execution modes and resource management strategies differed, the fundamental program structure and decision logic remained unchanged.
+
+This approach guarantees that behaviors observed during development accurately reflect those encountered during deployment, thereby improving reproducibility and reducing the likelihood of environment-specific discrepancies.
+
+\section{Robustness Assessment}
+
+Robustness is assessed qualitatively by observing system behavior under varying real-world conditions, including changes in lighting, background clutter, and partial occlusion of subjects.
+
+The confidence threshold mechanism plays a key role in robustness by suppressing low-confidence predictions. Frames that do not meet the confidence requirement are classified as ``No bird'', reducing the likelihood of false positive detections.
+
+This behavior confirms that the system prioritizes reliability over aggressive classification in ambiguous scenarios.
+Robustness was assessed by operating the system under varying environmental and runtime conditions, including changes in lighting, background complexity, and execution duration. The system demonstrated stable behavior under continuous operation, with controlled handling of uncertain predictions through confidence thresholds and structured logging of inference outcomes.
+
+\section{Verification of Output Generation}
+
+Output verification ensures that all system outputs are generated correctly and consistently. This includes:
+\begin{itemize}
+	\item Correct visualization of predicted class labels and confidence scores
+	\item Proper storage of detected frames using timestamp-based filenames
+	\item Accurate and complete logging of inference results
+\end{itemize}
+
+Log files are manually inspected to verify that each entry contains valid timestamps, confidence values, predicted labels, and associated image references when applicable.
+The evaluation is subject to certain limitations inherent to embedded and real-world deployments. Long-term field testing under diverse weather conditions and seasonal variations was beyond the scope of this project. Additionally, evaluation focused on functional reliability and practical performance rather than exhaustive statistical benchmarking across large-scale datasets.
+
+These limitations are acknowledged as opportunities for future work and extended system validation.
+
+\section{Limitations of Evaluation}
+
+The evaluation is subject to several limitations. Quantitative metrics beyond classification accuracy, such as precision and recall, are not emphasized due to the real-time and exploratory nature of the deployment environment. Additionally, robustness assessment relies primarily on qualitative observation rather than exhaustive controlled testing.
+
+These limitations are acknowledged and addressed further in the discussion of future work.
+
+\section{In Nutshell}
+
+The evaluation and verification results confirm that the bird recognition system meets its design objectives. The trained model demonstrates stable classification performance, and the deployed system behaves deterministically and consistently under real-world operating conditions. Together, these findings validate the suitability of the system for embedded, real-time bird species recognition.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		font=\small,
+		node distance=1.6cm,
+		eval/.style={rectangle, rounded corners, draw=blue!70!black, fill=blue!15, thick, minimum width=5.2cm, minimum height=1.1cm, align=center},
+		verify/.style={rectangle, rounded corners, draw=green!60!black, fill=green!15, thick, minimum width=5.2cm, minimum height=1.1cm, align=center},
+		decision/.style={rectangle, rounded corners, draw=orange!70!black, fill=orange!20, thick, minimum width=5.2cm, minimum height=1.1cm, align=center},
+		arrow/.style={->, thick}
+		]
+		
+		% Evaluation
+		\node[eval] (dataset) {Validation Dataset\\Held-Out Samples};
+		\node[eval, below of=dataset] (metrics) {Performance Metrics\\Accuracy, Loss Curves};
+		\node[eval, below of=metrics] (selection) {Final Model Selection};
+		
+		% Verification
+		\node[verify, right=5.4cm of dataset] (load) {Model and Label Loading};
+		\node[verify, below of=load] (runtime) {Live Runtime Inference};
+		\node[verify, below of=runtime] (outputs) {Outputs Verification\\Logs, Images, Display};
+		
+		% Robustness
+		\node[decision, below=1.6cm of selection] (robust) {Robustness Assessment\\Varying Conditions};
+		
+		% Arrows
+		\draw[arrow] (dataset) -- (metrics);
+		\draw[arrow] (metrics) -- (selection);
+		
+		\draw[arrow] (selection.east) -- (load.west);
+		\draw[arrow] (load) -- (runtime);
+		\draw[arrow] (runtime) -- (outputs);
+		
+		\draw[arrow] (runtime) -- (robust);
+		
+		% Labels
+		\node[align=center, above=0.5cm of dataset] {\textbf{Evaluation Phase}};
+		\node[align=center, above=0.5cm of load] {\textbf{Verification Phase}};
+		
+	\end{tikzpicture}
+	\caption{Evaluation and verification workflow illustrating model performance assessment, runtime verification, and robustness analysis for the bird recognition system.}
+	\label{fig:evaluation_verification}
+\end{figure}
+\section{Program Design and Implementation}
+
+This section documents the program used for deploying the bird recognition system. The deployment-time logic is implemented in the file
+\texttt{ApplicationPython/main.py}, which contains the complete runtime workflow including model loading, camera initialization, inference execution, decision logic, and output handling.
+
+The following code blocks are selected excerpts from the main deployment program body (\texttt{main.py}) and are presented to illustrate key implementation aspects without reproducing the full source file.
+
+\subsection{Program Readability}
+
+The program follows a linear, top-down execution structure that mirrors the real-time inference pipeline. Initialization, inference, and termination phases are clearly separated, allowing the program to be read sequentially without requiring cross-referencing between distant code sections.
+
+Readability is achieved through centralized configuration, descriptive variable names, limited nesting depth, and inline comments for non-obvious operations.
+
+\subsection{Program Structure and Modules}
+
+The implementation is organized into two top-level directories that enforce a strict separation between development-time model training and deployment-time inference execution.
+
+The \texttt{ApplicationPython} directory contains all files required for deployment and real-time operation:
+\begin{itemize}
+	\item \texttt{main.py}: deployment-time program implementing model loading, camera initialization, inference execution, decision logic, and output handling
+	\item \texttt{model.tflite}: optimized TensorFlow Lite model used for embedded inference
+	\item \texttt{labels.txt}: text file mapping model output indices to human-readable class labels
+\end{itemize}
+
+The \texttt{ModelTrainingPython} directory contains development-time scripts used exclusively during offline model creation:
+\begin{itemize}
+	\item \texttt{bird\_project\_model.py}: training script responsible for dataset loading, preprocessing, model training, validation, and conversion to TensorFlow Lite format
+\end{itemize}
+
+Training-related logic is intentionally excluded from the deployment program to keep the runtime system lightweight, stable, and free from unnecessary dependencies.
+
+The deployment program is responsible for loading the trained model, capturing camera frames, running inference, making confidence-based decisions, and storing results.
+
+\subsection{Parameter Handling}
+
+All configurable parameters are defined at the beginning of the deployment program to ensure centralized control and easy modification.
+
+\begin{lstlisting}[caption={Centralized runtime parameter definitions in main.py}]
+	MODEL_PATH = "model.tflite"
+	LABEL_PATH = "labels.txt"
+	THRESHOLD = 0.6
+	IMAGES_DIR = "captured_images"
+\end{lstlisting}
+
+\textbf{Explanation:}  
+This block defines all important settings in one place.  
+\texttt{MODEL\_PATH} tells the program which trained model to use.  
+\texttt{LABEL\_PATH} points to the file that contains class names.  
+\texttt{THRESHOLD} defines the minimum confidence required to accept a prediction.  
+\texttt{IMAGES\_DIR} specifies where detected images are saved.  
+Keeping these values at the top makes the program easy to configure without changing the main logic.
+
+\subsection{Model and Resource Initialization}
+
+The trained model and related resources are loaded once when the program starts.
+
+\begin{lstlisting}[caption={TensorFlow Lite model loading and interpreter initialization}]
+	interpreter = tflite.Interpreter(model_path=MODEL_PATH)
+	interpreter.allocate_tensors()
+	input_details = interpreter.get_input_details()
+	output_details = interpreter.get_output_details()
+\end{lstlisting}
+
+\textbf{Explanation:}  
+Here, the TensorFlow Lite interpreter is created using the trained model file.  
+\texttt{allocate\_tensors()} prepares memory for model inputs and outputs.  
+The input and output details are stored so the program knows the expected data shape and format.  
+This setup step is done once to avoid repeating heavy operations during runtime.
+
+\subsection{Runtime Inference and Decision Logic}
+
+Each camera frame is processed independently to support real-time operation.
+
+\begin{lstlisting}[caption={Frame preprocessing, inference execution, and prediction selection}]
+	img = cv2.resize(frame, (width, height))
+	input_data = np.expand_dims(img, axis=0).astype(
+	input_details[0]["dtype"]
+	)
+	
+	interpreter.set_tensor(input_details[0]['index'], input_data)
+	interpreter.invoke()
+	output_data = interpreter.get_tensor(
+	output_details[0]['index']
+	)[0]
+	
+	top_idx = int(np.argmax(output_data))
+	top_conf = float(output_data[top_idx])
+\end{lstlisting}
+
+\textbf{Explanation:}  
+First, the captured image is resized to match the model’s expected input size.  
+The image is then converted into a tensor format suitable for the model.  
+The interpreter runs inference using \texttt{invoke()}, which produces prediction scores.  
+The class with the highest score is selected as the predicted label, and its confidence value is stored for further decision making.
+
+\subsection{Message Handling and Output Generation}
+
+The system records inference results for later inspection and analysis.
+
+\begin{lstlisting}[caption={Logging of inference results}]
+	with open("results.log", "a") as f:
+	f.write(
+	f"{time.time()},"
+	f"{top_conf:.4f},"
+	f"{top_label},"
+	f"{display_text},"
+	f"{image_filename}\n"
+	)
+\end{lstlisting}
+
+\textbf{Explanation:}  
+This block writes inference results to a log file.  
+Each line contains the timestamp, confidence score, predicted label, display message, and saved image name.  
+Using a log file allows developers to review system behavior later without stopping real-time execution.
+
+\subsection{Error Handling and Resource Management}
+
+The program applies defensive resource management to ensure stable execution on embedded hardware.  
+Hardware resources such as the camera interface are explicitly initialized and released, and the runtime loop can be terminated gracefully by user input.
+
+\textbf{Explanation:}  
+Proper resource cleanup prevents system crashes and ensures the camera and memory are safely released after execution.  
+This allows the program to be restarted multiple times without errors.
+
+\subsection{Naming Conventions}
+
+Consistent naming conventions are used throughout the codebase to improve readability and maintainability.
+
+\subsubsection{Folder Names}
+
+Folder names are descriptive and reflect execution context.  
+\texttt{ApplicationPython} contains deployment files, while \texttt{ModelTrainingPython} is reserved for training scripts.
+
+\subsubsection{File Names}
+
+File names clearly indicate their purpose.  
+\texttt{main.py} is the deployment entry point, while \texttt{bird\_project\_model.py} is used only during training.  
+Model artifacts such as \texttt{model.tflite} and \texttt{labels.txt} remain unchanged during deployment.
+
+\subsubsection{Module Names}
+
+Imported modules are used according to their functional roles, such as machine learning inference, image processing, numerical computation, and hardware interaction.
+
+\subsubsection{Variable Names}
+
+Variable names are descriptive and context-aware.  
+Constants are written in uppercase to distinguish them from mutable variables, and temporary variables are kept limited in scope to enhance clarity.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		font=\small,
+		node distance=1.4cm,
+		>=stealth,
+		startstop/.style={
+			rectangle,
+			rounded corners,
+			draw=black,
+			fill=gray!20,
+			thick,
+			minimum width=5cm,
+			minimum height=1cm,
+			align=center
+		},
+		process/.style={
+			rectangle,
+			rounded corners,
+			draw=blue!70!black,
+			fill=blue!15,
+			thick,
+			minimum width=6cm,
+			minimum height=1.1cm,
+			align=center
+		},
+		decision/.style={
+			diamond,
+			draw=orange!70!black,
+			fill=orange!20,
+			thick,
+			aspect=2,
+			align=center,
+			inner sep=1pt
+		},
+		output/.style={
+			rectangle,
+			rounded corners,
+			draw=purple!70!black,
+			fill=purple!20,
+			thick,
+			minimum width=6cm,
+			minimum height=1.1cm,
+			align=center
+		},
+		arrow/.style={->, thick}
+		]
+		
+		% --- MAIN VERTICAL FLOW ---
+		\node[startstop] (start) {Program Start\\Launch \texttt{main.py}};
+		\node[process,  below=of start]   (params)   {Load Configuration Parameters\\Paths, Thresholds};
+		\node[process,  below=of params]  (model)    {Load Model and Labels\\TensorFlow Lite Interpreter};
+		\node[process,  below=of model]   (camera)   {Initialize Camera Interface};
+		\node[process,  below=of camera]  (capture)  {Capture Camera Frame};
+		\node[process,  below=of capture] (preproc)  {Preprocess Frame\\Resize and Tensor Conversion};
+		\node[process,  below=of preproc] (infer)    {Run Model Inference};
+		\node[decision, below=1.6cm of infer] (conf) {Confidence\\Above Threshold?};
+		
+		% --- BRANCHES ---
+		\node[output, below left=0.3cm and 1.8cm of conf]  (nobird) {Display ``No Bird''\\Continue Loop};
+		\node[output, below right=0.3cm and 1.8cm of conf] (bird)   {Display Prediction\\Save Image and Log};
+		
+		% --- STOP (SHUTDOWN) ---
+		\node[startstop, below=3.2cm of conf] (stop) {Graceful Shutdown\\Release Resources};
+		
+		% --- ARROWS: MAIN FLOW ---
+		\draw[arrow] (start)  -- (params);
+		\draw[arrow] (params) -- (model);
+		\draw[arrow] (model)  -- (camera);
+		\draw[arrow] (camera) -- (capture);
+		\draw[arrow] (capture) -- (preproc);
+		\draw[arrow] (preproc) -- (infer);
+		\draw[arrow] (infer) -- (conf);
+		
+		% --- ARROWS: DECISION BRANCHES ---
+		\draw[arrow] (conf.west)  -- node[above,pos=0.2]{No}  (nobird.east);
+		\draw[arrow] (conf.east)  -- node[above,pos=0.2]{Yes} (bird.west);
+		
+		% --- LOOP BACK TO CAPTURE ---
+		\draw[arrow] (nobird.north) |- (capture.west);
+		\draw[arrow] (bird.north)   |- (capture.east);
+		
+		% --- OPTIONAL: PATH TO SHUTDOWN (e.g. on interrupt) ---
+		\draw[arrow] (conf.south) -- ++(0,-1.0) -| node[right,pos=0.2]{Exit} (stop.north);
+		
+	\end{tikzpicture}
+	\caption{Logical flowchart of the deployment-time program execution for the bird recognition system. The diagram illustrates runtime behavior without implementation-specific code details.}
+	\label{fig:program_flow}
+\end{figure}

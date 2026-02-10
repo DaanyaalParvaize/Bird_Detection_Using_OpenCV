@@ -1,0 +1,109 @@
+\chapter{Accessing the Python Environment on Vizy-CAM}
+
+Vizy-CAM provides a full Python environment for writing, training, and deploying machine learning models directly on the device. Follow these steps for proper access and usage.
+
+\section{Step 1: Connect Vizy-CAM to Network}
+\begin{todolist}
+	\item Power up the Vizy-CAM device using the USB-C 5V/5A supply.
+	\item Connect to a local network via Ethernet or Wi-Fi.
+	\item Obtain the device IP address from your router or using network scanning tools.
+\end{todolist}
+
+\section{Step 2: Access via SSH}
+\begin{todolist}
+	\item Open an SSH client (Terminal on macOS/Linux, PuTTY on Windows).
+	\item Connect to the Vizy-CAM using its IP address:
+	\begin{alltt}
+		ssh pi@\textless Vizy\_IP\_Address\textgreater
+	\end{alltt}
+	\item Default credentials:
+	\begin{itemize}
+		\item Username: \texttt{pi} (or as provided)
+		\item Password: see device documentation
+	\end{itemize}
+\end{todolist}
+
+\section{Step 3: Use Python from Command Line}
+\begin{todolist}
+	\item Once logged in, start Python interactively:
+	\begin{alltt}
+		python3
+	\end{alltt}
+	\item Run scripts or experiment with Python code directly on Vizy-CAM.
+\end{todolist}
+
+\section{Step 4: Upload and Manage Python Scripts}
+\begin{todolist}
+	\item Write scripts locally and upload via SCP or SFTP:
+	\begin{alltt}
+		scp my\_script.py pi@\textless Vizy\_IP\_Address\textgreater:/home/pi/
+	\end{alltt}
+	\item Alternatively, edit scripts directly on the device using terminal editors:
+	\begin{itemize}
+		\item \texttt{nano my\_script.py}
+		\item \texttt{vim my\_script.py}
+	\end{itemize}
+\end{todolist}
+
+\section{Step 5: Run and Deploy ML Models}
+\begin{todolist}
+	\item Use pre-installed frameworks such as TensorFlow or PyTorch.
+	\item Train models externally and deploy them by copying model files and inference scripts.
+	\item If computationally feasible, training can also be performed directly on Vizy-CAM.
+\end{todolist}
+
+\section{Step 6: Optional Web Interface}
+\begin{todolist}
+	\item Some versions provide a browser-based interface for:
+	\begin{itemize}
+		\item Accessing the command line
+		\item Editing Python scripts
+		\item Managing files
+	\end{itemize}
+\end{todolist}
+
+\section{Notes}
+\begin{itemize}
+	\item Always refer to Vizy-CAM official documentation for default credentials and SSH setup.
+	\item Ensure network security when enabling remote access.
+\end{itemize}
+
+This setup allows full control to write, test, and deploy machine learning and computer vision applications directly on Vizy-CAM hardware.
+
+
+\section{Python Environment Access Workflow}
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		box/.style={draw, rounded corners, minimum width=2.2cm, minimum height=1cm, align=center, fill=#1!20},
+		arrow/.style={->, thick, >=stealth},
+		node distance=1.8cm
+		]
+		
+		% Central device
+		\node[box=blue] (vizy) {Vizy-CAM \\ Raspberry Pi 5};
+		
+		% Top column: Network and SSH
+		\node[box=green, above=of vizy] (network) {Connect to Network \\ Ethernet / Wi-Fi \\ Obtain IP Address};
+		\node[box=orange, above=of network] (ssh) {SSH Access \\ ssh pi@<Vizy\_IP\_Address>};
+		
+		% Bottom column: Python, Upload, ML, Web
+		\node[box=purple, below=of vizy] (python) {Python CLI \\ python3 \\ Run scripts interactively};
+		\node[box=red, below=of python] (upload) {Upload / Manage Scripts \\ SCP / SFTP \\ Edit via nano / vim};
+		\node[box=cyan, below=of upload] (ml) {Run / Deploy ML Models \\ TensorFlow / PyTorch \\ Train externally or on-device};
+		\node[box=yellow, below=of ml] (web) {Optional Web Interface \\ Edit / Manage Scripts \\ Browser-based};
+		
+		% Vertical arrows to central device
+		\draw[arrow] (network.south) -- (vizy.north);
+		\draw[arrow] (ssh.south) -- (network.north);
+		\draw[arrow] (vizy.south) -- (python.north);
+		\draw[arrow] (python.south) -- (upload.north);
+		\draw[arrow] (upload.south) -- (ml.north);
+		\draw[arrow] (ml.south) -- (web.north);
+		
+		% Optional horizontal arrow from Vizy to Python CLI
+		\draw[arrow,dashed] (vizy.east) -- ++(1.5,0) |- (python.east);
+		
+	\end{tikzpicture}
+	\caption{Vizy-CAM Python Environment Access Workflow with Logical Vertical Flow}
+\end{figure}

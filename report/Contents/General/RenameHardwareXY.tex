@@ -1,0 +1,173 @@
+%%%
+%
+% $Autor: Wings $
+% $Date: 2024-10-31 11:15:45Z $
+% $File: file.tex $
+% $Version: 1 $
+%
+% Project: 
+%
+%%%
+
+
+
+\chapter{Hardware: Raspberry Pi 3 \& Raspi CAM}
+
+\section{Description}
+The \textbf{Raspberry Pi 3 Model B} is a compact, single-board computer optimized for embedded systems, electronics prototyping, and real-time object detection applications. Key features include:
+\begin{itemize}
+	\item \textbf{CPU:} Quad-core 64-bit ARM Cortex-A53 at 1.2\,GHz, capable of parallel execution for lightweight real-time tasks~\cite{Dhake:2025}.
+	\item \textbf{Memory:} 1\,GB LPDDR2 SDRAM for temporary buffering and moderate workloads.
+	\item \textbf{Connectivity:} Wireless LAN (802.11n), Bluetooth 4.2/BLE, 4× USB 2.0 ports, and Gigabit Ethernet (limited to 300\,Mbps throughput).
+	\item \textbf{GPIO and Expansion:} 40-pin GPIO header for connecting sensors, actuators, or custom modules. Supports SPI, I2C, UART, and PWM protocols.
+	\item \textbf{Display and Camera Interfaces:} HDMI for display, MIPI DSI for additional displays, and MIPI CSI for camera modules.
+	\item \textbf{Storage and OS:} Bootable from microSD cards supporting Raspbian (PIXEL) or other Linux distributions.
+	\item \textbf{Power Requirements:} 5\,V/2.5\,A DC supply, designed for low-power, continuous operation.
+	\item \textbf{Dimensions:} 85 mm × 56 mm × 17 mm, suitable for embedded enclosures.
+\end{itemize}
+
+% Raspberry Pi 3 Image
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.6\textwidth]{D:/ML_Project/ML26-06-Vizy-CAM/report/Images/RaspberryPi/raspberrypi.jpg}
+	\caption{Raspberry Pi 3 Model B}
+	\label{fig:raspberrypi3}
+\end{figure}
+
+The \textbf{Raspberry Pi High Quality Camera (RASP CAM HQ)} is designed for high-fidelity imaging with Raspberry Pi platforms. Key specifications include:
+\begin{itemize}
+	\item \textbf{Sensor:} 12.3\,MP Sony IMX477R with RAW12 and COMP8 output formats for high-quality image capture.
+	\item \textbf{Optics:} Interchangeable C- and CS-mount lenses, adjustable focus, and built-in IR filter for low-light applications.
+	\item \textbf{Connectivity:} 200\,mm flexible FPC cable compatible with all Raspberry Pi models.
+	\item \textbf{Applications:} Supports consumer, industrial, and research imaging; ideal for edge-computing object detection workflows.
+	\item \textbf{Mounting:} Tripod-compatible for stable and reproducible imaging setups.
+\end{itemize}
+
+% Raspberry Pi HQ Camera Image
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.6\textwidth]{D:/ML_Project/ML26-06-Vizy-CAM/report/Images/RaspCam/RpizCam6mmWW4.png}
+	\caption{Raspberry Pi High Quality Camera (RASP CAM HQ)}
+	\label{fig:raspicam}
+\end{figure}
+
+\section{Interfaces}
+The Raspberry Pi 3 provides multiple hardware interfaces supporting sensors and peripherals:
+\begin{itemize}
+	\item \textbf{GPIO Pins:} 40 pins, supporting I2C, SPI, UART, PWM.
+	\item \textbf{USB Ports:} 4× USB 2.0 for keyboards, storage, or cameras.
+	\item \textbf{Ethernet:} RJ45 Gigabit Ethernet (limited to 300\,Mbps).
+	\item \textbf{Wireless:} Wi-Fi 802.11n and Bluetooth 4.2/BLE.
+	\item \textbf{Camera Interface:} MIPI CSI for RASP CAM HQ.
+	\item \textbf{Display Interface:} HDMI and MIPI DSI.
+\end{itemize}
+
+\section{Data}
+\subsection{Quantity}
+The Raspberry Pi 3 can handle multiple data streams from sensors and cameras simultaneously, supporting up to 1080p video at 30 fps for the HQ camera and additional GPIO-based sensor inputs.
+
+\subsection{Quality}
+High-fidelity imaging is possible with the RASP CAM HQ, delivering low-noise RAW12 data. GPIO-connected sensors provide accurate analog/digital readings depending on the sensor specification.
+
+\section{Constraints}
+\begin{itemize}
+	\item Limited RAM (1 GB) restricts heavy parallel computation.
+	\item USB 2.0 and network throughput limit data transfer speeds.
+	\item Edge deployment imposes thermal and power constraints; cooling may be required for sustained workloads.
+	\item Physical size constrains enclosure design for integrated systems.
+\end{itemize}
+
+\section{Dimensions}
+\begin{itemize}
+	\item Raspberry Pi 3: 85 mm × 56 mm × 17 mm.
+	\item RASP CAM HQ: 38 mm × 38 mm × 29 mm (excluding lens) with tripod mount support.
+\end{itemize}
+
+\section{Conclusions}
+The Raspberry Pi 3, paired with the RASP CAM HQ, provides a compact, flexible, and cost-effective platform for real-time edge AI and computer vision applications. Despite memory and throughput limitations, it supports high-quality imaging and multiple sensor integrations, making it ideal for prototyping embedded wildlife detection systems~\cite{Dhake:2025, Wings2025VizyVisionAI}.
+
+
+% TikZ diagram showing Raspberry Pi 3 + RASP CAM HQ + Data flow
+\begin{figure}[h!]
+	\centering
+	\begin{tikzpicture}[
+		node distance=2cm,
+		every node/.style={rectangle, draw, rounded corners, align=center, minimum width=3cm, minimum height=1cm}
+		]
+		% Nodes
+		\node (pi) {Raspberry Pi 3 \\ (CPU + RAM + GPIO)};
+		\node (camera) [above left=of pi, xshift=-1.2cm] {RASP CAM HQ \\ (12.3 MP Sensor)};
+		\node (sensors) [above right=of pi, xshift=1.2cm] {Additional Sensors \\ (Temperature, Motion, etc.)};
+		\node (processing) [below=of pi] {Edge Processing \\ (Local Inference)};
+		\node (output) [below=of processing] {Results / Output \\ (Detected Bird Species, Bounding Box)};
+		
+		% Connections
+		\draw[->, thick] (camera.south east) -- ++(0,-0.3) -| (pi.north west);
+		\draw[->, thick] (sensors.south west) -- ++(0,-0.3) -| (pi.north east);
+		\draw[->, thick] (pi.south) -- (processing.north);
+		\draw[->, thick] (processing.south) -- (output.north);
+	\end{tikzpicture}
+	\caption{Overview of Raspberry Pi 3 and RASP CAM HQ Data Flow}
+	\label{fig:hardware_overview}
+\end{figure}
+
+\section{Constraints}
+
+\begin{itemize}
+	\item The Raspberry Pi 3 Model B must only be connected to a regulated 5\,V/2.5\,A DC external power supply. Using other supplies can result in malfunction or permanent damage. All peripherals and cables must comply with regulatory safety standards for the target country.
+	
+	\item Both the Pi and camera must be operated in a well-ventilated, dry, and stable environment on a non-conductive surface. Avoid moisture, excessive heat, and conductive surfaces during operation.
+	
+	\item Always handle the mainboard and camera modules by the edges or designated mounting points to minimize the risk of electrostatic discharge (ESD) or physical damage to the PCB and connectors.
+	
+	\item Attach or detach camera ribbon cables only when power is disconnected. Do not over-bend, twist, or strain the cable; use the standardized cable lengths when possible. Avoid excessive force when working with ZIF or camera connectors.
+	
+	\item When mounting lenses to the Raspi CAM HQ, avoid cross-threading and excessive tightening. Use only C- or CS-mount compatible lenses and adapters.
+	
+	\item Both devices must not be subjected to rapid temperature shifts, high-intensity light exposure during operation, or direct mechanical shock. Store hardware in cool, dry conditions.
+	
+	\item The hardware video and photo output is limited by the Pi's 2-lane CSI-2 interface and hardware encoding; HQ CAM operation is confined to 1920$\times$1080 for video and 2592$\times$1944 for stills.
+	
+	\item Only connect peripherals (e.g., keyboard, monitor, mouse, tripod, lenses) that meet relevant compliance standards. Uncertified accessories may cause electrical damage and void compliance certification.
+	
+	\item Hardware must meet local, FCC, CE, RoHS, and WEEE standards for safety and recycling/disposal requirements.
+	
+	\item Avoid mechanical shock or stress, especially when large lenses are mounted; use care when attaching tripods and lenses to minimize PCB stress.
+	
+	\item Modifying the hardware, damaging connectors, or removing the camera’s IR filter will void warranty and support.
+	
+	\item The Pi 3 board is supported until at least January 2023; HQ CAM modules until at least January 2026.
+	
+	\item Firmware and driver compatibility must be maintained. Kernel or camera driver mismatches can prevent CSI communication or degrade frame rates. Regular updates from Raspberry Pi OS ensure security and camera stack stability.
+	
+	\item Excessive current draw from USB devices (e.g., unpowered external drives) may trigger power instability. Powered USB hubs or direct 5\,V GPIO feeds must adhere to current safety limits.
+	
+	\item The CSI camera ribbon cable length is limited to $\leq$30\,cm for reliable data transmission. Longer cables introduce signal degradation due to impedance mismatch and EMI.
+\end{itemize}
+
+\begin{figure}[h!]
+	\centering
+	\begin{tikzpicture}[
+		node distance=1.8cm,
+		box/.style={rectangle, rounded corners, draw, align=center, minimum width=3cm, minimum height=1cm, fill=gray!10},
+		arrow/.style={->, thick}
+		]
+		% Nodes
+		\node[box] (power) {Power \\ (5V / 2.5A Regulation)};
+		\node[box, below=of power] (env) {Environment \\ (Ventilation, Dry Surface)};
+		\node[box, below=of env] (handling) {Handling \\ (ESD, Cable, Lens Care)};
+		\node[box, below=of handling] (connectivity) {Connectivity \\ (CSI, USB, Driver Limits)};
+		\node[box, below=of connectivity] (compliance) {Compliance \\ (FCC, CE, RoHS, WEEE)};
+		
+		% Arrows
+		\draw[arrow] (power) -- (env);
+		\draw[arrow] (env) -- (handling);
+		\draw[arrow] (handling) -- (connectivity);
+		\draw[arrow] (connectivity) -- (compliance);
+		
+		% Title
+		\node[above=0.7cm of power, font=\bfseries] {Hardware Safety and Reliability Flow};
+	\end{tikzpicture}
+	\caption{Overview of Raspberry Pi 3 and RASP CAM HQ Constraint Domains}
+	\label{fig:hardware_constraints}
+\end{figure}

@@ -1,0 +1,227 @@
+\chapter{Development Environment -- Python and Visual Studio Code}
+
+The development environment defines the tools used to write, test, and manage 
+the source code of the Bird Detection System. This environment consists of the 
+Python programming language and the Visual Studio Code (VS Code) editor.
+
+Python is used to write all program logic, image processing steps, and machine 
+learning interactions. Visual Studio Code is used to write, edit, and run Python 
+code in an organized and user-friendly manner.
+
+Python provides strong support for numerical computation and image processing 
+through well-established libraries such as NumPy and OpenCV, which are widely 
+used in scientific and machine learning workflows \cite{harris2020array,bradski2000opencv}.
+
+\section{Python}
+
+\subsection{Version}
+
+The Bird Detection System was developed using \textbf{Python 3.9.7}. This version 
+was selected because it provides stable and tested compatibility with TensorFlow 
+Lite Runtime, OpenCV, and NumPy.
+
+Selecting an exact Python version is important because machine learning libraries 
+depend on specific Python features. An incompatible version can cause installation 
+failures or runtime errors.
+
+Python 3.9.7 was selected because:
+\begin{itemize}
+	\item TensorFlow Lite Runtime supports this version reliably
+	\item OpenCV provides official Python bindings for this version
+	\item NumPy is fully compatible and stable
+\end{itemize}
+
+Compatibility limitations of Python versions are commonly observed in TensorFlow 
+Lite–based object detection systems \cite{Kashyap2024ObjectDetectionTFLite}.
+
+\subsection{Description}
+
+Python is a high-level, interpreted programming language. This means Python code 
+is executed step by step, making it easy to understand and debug.
+
+In this project, Python acts as the main controller of the system. In simple terms, 
+Python decides:
+\begin{itemize}
+	\item when an image is read
+	\item how the image is prepared
+	\item when the machine learning model is executed
+	\item how results are displayed or stored
+\end{itemize}
+
+NumPy is used to store and process image data as multidimensional arrays 
+\cite{harris2020array}. OpenCV is used to perform image preprocessing tasks such 
+as resizing and color conversion \cite{bradski2000opencv}.
+
+\subsection{Installation}
+
+Python must be installed on the development computer before any code can be written 
+or executed. The official Python distribution is available from the Python Software 
+Foundation website at \url{https://www.python.org/}. This website provides verified 
+installers for different operating systems along with documentation and release 
+information.
+
+Downloading Python from the official website ensures that the installed version is 
+authentic, up to date, and compatible with commonly used libraries.
+
+
+\subsubsection{Verification}
+
+To check if Python is already installed on a Windows system:
+\begin{enumerate}
+	\item Press the \textbf{Windows key}
+	\item Type \texttt{cmd}
+	\item Press \textbf{Enter}
+\end{enumerate}
+
+In the Command Prompt, type:
+\begin{verbatim}
+	python --version
+\end{verbatim}
+
+If the version number is displayed, Python is installed.
+
+\subsubsection{Installation Procedure}
+
+If Python is not installed:
+\begin{enumerate}
+	\item Open a web browser and visit the official Python website
+	\item Download the Windows installer for \textbf{Python 3.9.7}
+	\item Run the installer
+	\item Select \textbf{Add Python to PATH}
+	\item Click \textbf{Install Now}
+\end{enumerate}
+
+After installation, the version check command is executed again to confirm success.
+
+\subsection{Configuration}
+
+Additional libraries are required for image processing and machine learning.
+
+The required libraries are:
+\begin{itemize}
+	\item NumPy
+	\item OpenCV
+	\item TensorFlow Lite Runtime
+\end{itemize}
+
+They are installed using:
+\begin{verbatim}
+	pip install numpy opencv-python tensorflow-lite-runtime
+\end{verbatim}
+
+\subsubsection{Configuration Verification}
+
+To verify correct installation:
+\begin{enumerate}
+	\item Press the \textbf{Windows key}
+	\item Type \texttt{python}
+	\item Press \textbf{Enter}
+\end{enumerate}
+
+Then type:
+\begin{verbatim}
+	import numpy
+	import cv2
+	import tflite_runtime.interpreter as tflite
+\end{verbatim}
+
+If no errors appear, the configuration is successful.
+
+\section{Visual Studio Code}
+
+\subsection{Version}
+
+Visual Studio Code version \textbf{1.86} was used as the code editor for developing 
+the Bird Detection System.
+
+This version provides stable Python support and compatibility with required 
+extensions.
+
+\subsection{Description}
+
+Visual Studio Code is a lightweight source code editor developed by Microsoft. 
+It provides a graphical interface for writing and managing code.
+
+In simple terms, Visual Studio Code is the place where:
+\begin{itemize}
+	\item Python files are created
+	\item Code is written and edited
+	\item Errors are highlighted
+	\item Programs are executed
+\end{itemize}
+
+\subsection{Installation}
+
+To install Visual Studio Code:
+\begin{enumerate}
+	\item Press the \textbf{Windows key}
+	\item Open a web browser
+	\item Visit the official Visual Studio Code website
+	\item Download the Windows installer
+	\item Run the installer and accept default options
+\end{enumerate}
+
+\subsection{Configuration}
+
+After installation, the following extensions are installed inside Visual Studio Code:
+\begin{itemize}
+	\item Python Extension (by Microsoft)
+\end{itemize}
+
+These extensions enable syntax highlighting, code execution, and debugging.
+
+\subsection{First Steps}
+
+To run a Python program in Visual Studio Code:
+\begin{enumerate}
+	\item Open Visual Studio Code
+	\item Create a new file named \texttt{hello.py}
+	\item Write Python code inside the file
+	\item Right-click and select \textbf{Run Python File in Terminal}
+\end{enumerate}
+
+\subsection{Program: ``Hello World''}
+
+The following program is used to test Visual Studio Code and Python together:
+\begin{verbatim}
+	print("Hello World -- Development Environment Ready")
+\end{verbatim}
+
+\subsection{Purpose}
+
+This program confirms that:
+\begin{itemize}
+	\item Visual Studio Code can run Python programs
+	\item Python is correctly linked with the editor
+	\item The development environment is ready for further coding
+\end{itemize}
+
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		node distance=2.5cm,
+		every node/.style={
+			draw,
+			rectangle,
+			rounded corners,
+			align=center,
+			minimum width=3.2cm,
+			minimum height=1cm
+		}
+		]
+		
+		% Nodes
+		\node (vscode) {Visual Studio Code\\(Code Editor)};
+		\node (python) [below of=vscode] {Python 3.9.7\\(Programming Language)};
+		\node (libs) [below of=python] {Libraries\\NumPy\\OpenCV\\TensorFlow Lite};
+		\node (output) [below of=libs] {Program Output\\Console / Logs};
+		
+		% Arrows
+		\draw[->] (vscode) -- (python);
+		\draw[->] (python) -- (libs);
+		\draw[->] (libs) -- (output);
+		
+	\end{tikzpicture}
+	\caption{Overview of the Python Development Environment using Visual Studio Code}
+\end{figure}

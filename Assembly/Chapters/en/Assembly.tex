@@ -1,0 +1,100 @@
+\chapter{Assembly Description for Raspberry Pi 5}
+
+This chapter provides a detailed step-by-step assembly workflow for Raspberry Pi 5 boards, including connector installation, thermal setup, power verification, and end-to-end functional testing.  
+
+\section{Step 1: Board Preparation}
+
+\begin{todolist}
+	\item Place the PCB on an anti-static, clean, flat workspace.
+	\item Inspect the board for scratches, bent pins, or soldering defects.
+	\item Confirm all surface-mount and through-hole components are securely soldered.
+\end{todolist}
+
+\section{Step 2: Connector Installation}
+
+\begin{todolist}
+	\item Attach GPIO headers if they are not pre-installed. Verify pin alignment.
+	\item Connect CSI ribbon cable for the camera module and DSI ribbon cable for the display:
+	\begin{itemize}
+		\item Ensure the metallic contacts face the GPU.
+		\item Lock connectors gently to avoid ribbon damage.
+	\end{itemize}
+	\item Connect USB, HDMI, and Ethernet connectors carefully to prevent stress on PCB solder joints.
+\end{todolist}
+
+\section{Step 3: Thermal Management}
+
+\begin{todolist}
+	\item Apply thermal pads or thermal paste to the CPU, GPU, and PMIC as required.
+	\item Mount heatsinks securely without bending the PCB or connectors.
+	\item If using active cooling, ensure fans are oriented to optimize airflow over high-temperature zones.
+\end{todolist}
+
+\section{Step 4: Power Verification}
+
+\begin{todolist}
+	\item Connect a USB-C 5V/5A supply to the board.
+	\item Verify voltage rails:
+	\begin{itemize}
+		\item 3.3V for CPU core
+		\item 5V for USB and peripherals
+	\end{itemize}
+	\item Confirm PMIC, voltage regulators, and power sequencing operate correctly.
+\end{todolist}
+
+\section{Step 5: Functional Testing and Validation}
+
+\begin{todolist}
+	\item Boot the board and check for activity LEDs.
+	\item Verify output via HDMI or DSI display.
+	\item Test peripheral connectivity: USB devices, Ethernet, Wi-Fi, and Bluetooth.
+	\item Check GPIO, I2C, SPI, and UART interfaces for correct operation.
+	\item Monitor CPU/GPU and peripheral temperatures under load to detect potential thermal throttling.
+\end{todolist}
+
+\section{Step 6: Optional Enhancements}
+
+\begin{todolist}
+	\item Mount additional modules such as the Raspberry Pi AI Kit or storage expansions.
+	\item Implement vibration-damping mounts for mobile or robotic applications.
+	\item Integrate monitoring scripts to alert for voltage or thermal anomalies.
+\end{todolist}
+
+\section{Raspberry Pi 5 Assembly Workflow}
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		box/.style={draw, rounded corners, minimum width=5cm, minimum height=1cm, align=center, fill=#1!20, font=\footnotesize},
+		arrow/.style={->, thick, >=stealth},
+		node distance=1.8cm
+		]
+		
+		% Step 1: Board Preparation
+		\node[box=blue] (prep) {Step 1: Board Preparation \\ Inspect PCB, verify solder joints, anti-static workspace};
+		
+		% Step 2: Connector Installation
+		\node[box=green, below=of prep] (conn) {Step 2: Connector Installation \\ GPIO headers, CSI/DSI ribbons, USB/HDMI/Ethernet};
+		
+		% Step 3: Thermal Management
+		\node[box=orange, below=of conn] (thermal) {Step 3: Thermal Management \\ Apply thermal pads/paste, mount heatsinks, install fans};
+		
+		% Step 4: Power Verification
+		\node[box=purple, below=of thermal] (power) {Step 4: Power Verification \\ Connect 5V/5A supply, verify voltage rails, PMIC operation};
+		
+		% Step 5: Functional Testing
+		\node[box=red, below=of power] (test) {Step 5: Functional Testing \\ Boot board, test HDMI, USB, Ethernet, Wi-Fi, GPIO, I2C/SPI/UART};
+		
+		% Step 6: Optional Enhancements
+		\node[box=cyan, below=of test] (optional) {Step 6: Optional Enhancements \\ Add AI Kit, storage modules, vibration-damping mounts, monitoring scripts};
+		
+		% Arrows
+		\draw[arrow] (prep.south) -- (conn.north);
+		\draw[arrow] (conn.south) -- (thermal.north);
+		\draw[arrow] (thermal.south) -- (power.north);
+		\draw[arrow] (power.south) -- (test.north);
+		\draw[arrow] (test.south) -- (optional.north);
+		
+	\end{tikzpicture}
+	\caption{Logical Workflow for Raspberry Pi 5 Assembly}
+\end{figure}
+

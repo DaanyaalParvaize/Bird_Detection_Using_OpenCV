@@ -1,0 +1,191 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Wings $
+% $Datum: 2020-07-24 09:05:07Z $
+% $Pfad: GDV/Vortraege/latex - Report/Contents/Python.tex $
+% $Version: 4732 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Representation of Python Programs}
+
+
+It is possible to integrate a part into the document, see \ref{Code:Python:File:HelloWorld}. This is the most elegant method and is also preferable. Individual lines and line ranges can also be selected in the list of options. If a file is integrated, it is always as up-to-date as the document.
+
+
+\begin{code}
+  \lstinputlisting[language=python]{../Code/HelloWorld/Blink.py}    
+    
+  \caption[\glqq Hello World\grqq{} in Python -- Variant 1]{The program ``Hello World'' in Python for microcontroller boards is inserted from the file \FILE{Blink.py}.}\label{Code:Python:File:HelloWorld}    
+\end{code}    
+
+It may also be useful to integrate program lines, see \ref{Code:Python:HelloWorld}.
+
+
+
+
+\begin{code}
+  \begin{lstlisting}[language=python]
+# Hello World for microcontroller boards
+import pyb
+
+redLED = pyb.LED(1) # built-in red LED
+greenLED = pyb.LED(2) # built-in green LED
+blueLED = pyb.LED(3) # built-in blue LED
+while True:
+    # Turns on the red LED
+    redLED.on()
+    # Makes the script wait for 1 second (1000 miliseconds)
+    pyb.delay(1000)
+    # Turns off the red LED
+    redLED.off()
+    pyb.delay(1000)
+    greenLED.on()
+    pyb.delay(1000)
+    greenLED.off()
+    pyb.delay(1000)
+    blueLED.on()
+    pyb.delay(1000)
+    blueLED.off()
+    pyb.delay(1000)
+\end{lstlisting}      
+
+  \caption[\glqq Hello World\grqq{} in Python -- Variant 2]{The program ``Hello World'' in Python for microcontroller boards has been inserted directly into the \LaTeX{} file..}\label{Code:Python:HelloWorld}    
+\end{code}    
+
+The integration of programs with the help of images is pointless.
+
+
+
+\begin{code}
+	\lstinputlisting[language=python]{../../Code/PythonCodes/TensorFlowCode\_Yolov8.py}    
+	
+	\caption[\glqq PythonCodes\grqq{} in Python -- Variant 1]{The program ``PythonCodes'' in Python for microcontroller boards is inserted from the file \FILE{TensorFlowCode\_Yolov8.py}.}\label{Code:Python:File:TensorFlowCode_Yolov8}    
+\end{code}  
+
+
+	
+\begin{lstlisting}[style=pythonstyle, caption={YOLOV8 Code Integration}, label={lst:yolov8}]
+	% Define Python code style for listings
+	\lstdefinestyle{pythonstyle}{
+		language=Python,
+		basicstyle=\ttfamily\small,             % Use small font for better readability
+		keywordstyle=\color{teal}\bfseries,     % Teal for Python keywords
+		stringstyle=\color{orange},             % Orange for strings
+		commentstyle=\color{green!50!black}\itshape, % Greenish color for comments (including DoXigen)
+		showstringspaces=false,                 % No visible spaces in strings
+		numbers=left,                           % Line numbers on the left
+		numberstyle=\scriptsize\color{gray},    % Small gray font for line numbers
+		stepnumber=1,                           % Show line numbers for each line
+		numbersep=10pt,                         % Space between line numbers and code
+		breaklines=true,                        % Allow long lines to wrap
+		frame=single,                           % Use a single-line border around the code
+		frameround=tttt,                        % Rounded corners for the frame
+		rulecolor=\color{black},                % Black frame for professionalism
+		backgroundcolor=\color{lightgray!10},   % Light gray background for contrast
+		captionpos=b,                           % Place captions below the code
+		tabsize=4,                              % Set tab width to 4 spaces
+		morekeywords={self, as, with},          % Add custom Python keywords
+		emph={True, False, None},               % Emphasize Python booleans and None
+		emphstyle=\color{purple}\bfseries       % Style for emphasized words
+	}
+	
+	
+	import tensorflow as tf
+	from ultralytics import YOLO
+	import numpy as np
+	import cv2
+	
+	# Load YOLOv8 pre-trained model
+	yolo_model = YOLO('yolov8n.pt')
+	
+	# Define a TensorFlow function for preprocessing
+	@tf.function
+	def preprocess_frame(frame):
+	"""
+	Rescale and normalize input frames to TensorFlow tensor.
+	"""
+	frame = tf.image.resize(frame, [640, 640])  # Resize frame to YOLOv8 input size
+	frame = tf.cast(frame, dtype=tf.float32) / 255.0  # Normalize pixel values
+	return tf.expand_dims(frame, axis=0)
+	
+	# TensorFlow Function for Postprocessing
+	@tf.function
+	def postprocess_detections(detections, threshold=0.5):
+	"""
+	Filter detections with a confidence score above the threshold.
+	"""
+	filtered_detections = [
+	det for det in detections if det['confidence'] > threshold
+	]
+	return filtered_detections
+	
+	# Load video for object detection
+	video_path = "Stages_of_Learning_to_Walk.mp4"
+	cap = cv2.VideoCapture(video_path)
+	
+	# Output Video Writer
+	output_path = 'output_with_tensors.mp4'
+	fps = int(cap.get(cv2.CAP_PROP_FPS))
+	frame_width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+	frame_height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+	fourcc = cv2.VideoWriter_fourcc(*'mp4v')
+	out = cv2.VideoWriter(output_path, fourcc, fps, (frame_width, frame_height))
+	
+	# Process Video Frames
+	try:
+	while cap.isOpened():
+	ret, frame = cap.read()
+	if not ret:
+	break
+	
+	# Preprocess frame with TensorFlow
+	frame_tensor = preprocess_frame(frame)
+	
+	# YOLO inference
+	yolo_results = yolo_model(frame)
+	
+	
+	# Convert YOLO results to structured detections
+	detections = [
+	{"label": yolo_model.names[int(box.cls)], 
+		"confidence": float(box.conf), 
+		"box": box.xyxy} 
+	for box in yolo_results[0].boxes
+	]
+	
+	# Filter using TensorFlow postprocessing
+	filtered_detections = postprocess_detections(detections, threshold=0.5)
+	
+	# Annotate Frame
+	for det in filtered_detections:
+	label = det['label']
+	confidence = det['confidence']
+	x1, y1, x2, y2 = map(int, det['box'][0])  # Bounding box coordinates
+	color = (0, 255, 0) if label == 'baby' else (0, 0, 255)  # Green for baby, Red for others
+	
+	# Draw bounding box and label
+	cv2.rectangle(frame, (x1, y1), (x2, y2), color, 2)
+	cv2.putText(frame, f"{label}: {confidence:.2f}", (x1, y1 - 10),
+	cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
+	
+	# Show the frame
+	cv2.imshow("YOLOv8 with TensorFlow", frame)
+	out.write(frame)
+	
+	# Press 'q' to quit
+	if cv2.waitKey(1) & 0xFF == ord('q'):
+	break
+	
+	except Exception as e:
+	print(f"Error occurred: {e}")
+	
+	finally:
+	cap.release()
+	out.release()
+	cv2.destroyAllWindows()
+	print(f"Processed video saved at: {output_path}")
+	
+	
+	\caption[\glqq PythonCode\grqq{} in Python -- Variant 2]{The program ``PythonCode'' in Python for microcontroller boards has been inserted directly into the \LaTeX{} file..}\label{Code:Python:TensorFlowCode\_Yolov8.py} 
+\end{lstlisting}

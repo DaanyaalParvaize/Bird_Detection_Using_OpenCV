@@ -1,0 +1,201 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Daanyaal Parvaize, Ayush Plawat $
+% $Datum: 2025-10-21 12:54:28Z $
+% $Pfad: D:/ML_Project/ML26-06-Vizy-CAM/AssumptionOfLiability/AssumptionOfLiability/AssumptionOfLiability.tex $
+% $Version: 4622 $
+%
+% !TeX encoding = utf8
+% !TeX root = Rename
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\documentclass[10pt,a4paper]{article}
+
+
+
+
+
+\input{General/packages}
+
+
+
+
+
+\newcommand{\SystemName}{ML26-06 Vizy-CAM}
+
+\newcommand{\StudentName}{Daanyaal Parvaize, Ayush Plawat}
+
+\newcommand{\StudentNumber}{7026795, 7026862}
+
+ \newcommand{\Date}{\today}
+
+
+
+\NewDocumentCommand{\ListOfMaterials}{O{0.9}}{%
+
+	\begin{table}[h]
+
+		\centering
+
+		\small
+
+		\setlength{\tabcolsep}{6pt}
+
+		\renewcommand{\arraystretch}{1.2}
+
+		\begin{tabularx}{\textwidth}{|c|>{\centering\arraybackslash}m{2cm}|X|r|p{3.2cm}|}
+
+			\hline
+
+			\textbf{Qty} & \textbf{Image} & \textbf{Component} & \textbf{Price (€)} & \textbf{Source / Link} \\ \hline
+
+			
+
+			1 &
+
+			\includegraphics[width=0.5\linewidth, keepaspectratio]{Images/RaspberryPi5.png} &
+
+			Raspberry Pi 5 [2,4 GHz, 8 GB RAM, WLAN/ BT] &
+
+			84,50 &
+
+			\href{https://www.reichelt.de/de/de/shop/produkt/raspberry_pi_5_b_4x_2_4_ghz_8_gb_ram_wlan_bt-359846?PROVID=2789\&msclkid=4e360674fc3e1764c6876e83ca3fca3b\&utm_source=bing\&utm_medium=cpc\&utm_campaign=(DE\%3A\%20All\%20Products)\%20Marge\%201-10\&utm_term=4575755099603098\&utm_content=Ad\%20group\%20\%231}{Reichelt Elektronic} \\ \hline
+
+			
+
+				1 &
+
+			\includegraphics[width=0.5\linewidth, keepaspectratio]{Images/IMX477.png} &
+
+			Sony IMX477 Sensor 
+			[12.3 Megapixel ; 38 mm Width ; Resolution - 1920 x 1080 @ 30 FPS] &
+
+			55,40 &
+
+			\href{https://www.reichelt.com/de/en/shop/product/raspberry_pi_-_camera_12mp_75_-276919}{Reichelt Elektronic} \\ \hline
+			
+			
+				1 &
+			
+			\includegraphics[width=0.5\linewidth, keepaspectratio]{Images/CameraLens.png} &
+			
+			Wide Angle Camera Lens [6 mm] 
+			 &
+			
+			28,60 &
+			
+			\href{https://www.reichelt.com/de/en/shop/product/raspberry_pi_-_6mm_camera_lens_wide_angle-276922}{Reichelt Elektronic} \\ \hline
+			
+
+			
+
+				1 &
+
+			\includegraphics[width=0.5\linewidth, keepaspectratio]{Images/MicroSD.png} &
+
+			SanDisk 32 GB MicroSDHC card &
+
+			6,95 &
+
+			\href{https://www.reichelt.com/de/en/shop/product/sandisk_32_gb_microsdhc_card-100189}{Reichelt Elektronic} \\ \hline
+
+			
+
+			1 &
+
+			\includegraphics[width=0.5\linewidth, keepaspectratio]{Images/adapter.png} &
+
+			Power Adapter Type-C, EU Plug [100-240V ; 50/60 Hz ; 0.8A ; Output - 27 W] &
+
+			12,40 &
+
+			\href{https://www.reichelt.com/de/en/shop/product/raspberry_pi_-_power_supply_5_1_v_5_0_a_usb_type-c_eu_plug_-360112}{Reichelt Elektronic} \\ \hline
+
+			
+
+		1 &
+
+		\includegraphics[width=0.5\linewidth, keepaspectratio]{Images/M2Hat.png} &
+
+		Raspberry Pi M2 AI Hat [Without Case] &
+
+		79,50 &
+
+		\href{https://www.reichelt.de/de/de/shop/produkt/raspberry_pi_shield_-_ai_ki_13_tops_raspberry_pi_5-390446?utm_source=display\&utm_medium=rsp-foundation\&}{Reichelt Elektronic} \\ \hline
+
+			
+
+		1 &
+
+		\includegraphics[width=0.5\linewidth, keepaspectratio]{Images/WLAN.png} &
+
+		LAN Cable 1 m &
+
+		1,40 &
+
+		\href{https://www.reichelt.de/de/de/shop/produkt/1_m_cat_5e-kabel_grau_netzwerkkabel_rj45-30364}{Reichelt Elektronic} \\ \hline
+		
+		1 &
+		
+		\includegraphics[width=0.5\linewidth, keepaspectratio]{Images/Tripod.png} &
+		
+		Camera Tripod &
+		
+		19,99 &
+		
+		\href{https://www.reichelt.com/de/en/shop/product/photo_tripod_flexible-297234}{Reichelt Elektronic} \\ \hline
+		
+		1 &
+		
+		\includegraphics[width=0.5\linewidth, keepaspectratio]{Images/CoolingKit.png} &
+		
+		Raspberry Pi Cooling Fan Kit &
+		
+		5,35 &
+		
+		\href{https://www.reichelt.com/de/en/shop/product/housing_accessories_-_cooling_for_original_rpi_4_housing-290255}{Reichelt Elektronic} \\ \hline
+		
+		1 &
+		
+		\includegraphics[width=0.5\linewidth, keepaspectratio]{Images/HousingFilament.png} &
+		
+		Filament - PolyLite PETG 1,75 mm - 1 kg - Grey &
+		
+		29,95 &
+		
+		\href{https://www.reichelt.com/de/en/shop/product/filament_-_polylite_petg_1_75_mm_-_1_kg_-_grey-323883}{Reichelt Elektronic} \\ \hline
+
+			
+
+			\multicolumn{3}{|r|}{\textbf{Total:}} & \textbf{324,04} & \\ \hline
+			
+			
+
+
+		\end{tabularx}
+
+		\caption{\textbf{Bill of Materials with Images}}
+
+	\end{table}
+
+}
+
+\begin{document}
+
+
+
+
+
+\input{Contents/TextEnglish}
+
+%\input{Contents/TextDeutsch}
+
+
+
+
+
+\end{document}
+

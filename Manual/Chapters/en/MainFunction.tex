@@ -1,0 +1,103 @@
+%%%%%%%%%%%%
+%
+% $Autor: Meenakshi Jana $
+% $Datum: \today $
+% $Pfad: MainFunction.tex $
+% $Version: 4252 $
+% !TeX spellcheck = en_GB/de_DE
+% !TeX encoding = utf8
+% !TeX root = manual 
+%
+%%%%%%%%%%%%
+
+\chapter{Main Functions}
+
+The \textbf{Bird Detection using Vizy Cam} system combines artificial intelligence, image processing, and real-time monitoring to automatically identify birds in its observation area.  
+Once powered on, the system operates entirely on its own — detecting, classifying, and recording bird activity without the need for a computer or constant supervision.  
+This chapter describes how the system functions during normal operation.
+
+\bigskip
+
+\section{Core Functionality}
+
+\begin{itemize}
+	\item \textbf{Automatic Detection:} The Vizy Cam continuously observes its surroundings using the built-in camera. Its AI model analyses each video frame to recognise birds based on shape, colour, and movement patterns.
+	\item \textbf{Real-Time Response:} When a bird is detected, the system confirms the event instantly and displays the result in the live preview window.
+	\item \textbf{Data Logging:} Each detection is saved automatically with its image, date, time, and confidence level — a numerical value between \textbf{0 and 100\%} that indicates how certain the AI model is that the object is a bird.
+	\item \textbf{Understanding Confidence Levels:}
+	\begin{itemize}
+		\item \textbf{85–100\%:} High confidence — very likely a correct bird detection.
+		\item \textbf{70–85\%:} Good confidence — generally accurate.
+		\item \textbf{50–70\%:} Moderate confidence — review if needed.
+		\item \textbf{Below 50\%:} Low confidence — likely background objects.
+	\end{itemize}
+	\item \textbf{Autonomous Operation:} All processing happens locally on the Vizy Cam, ensuring real-time performance without internet connection.
+\end{itemize}
+
+\bigskip
+
+\section{AI Workflow and Operation}
+
+The following steps show how the Vizy Cam converts what it "sees" into meaningful detection results:
+
+\begin{enumerate}
+	\item \textbf{Image Capture:} The camera records continuous video from the observation area.
+	\item \textbf{AI Analysis:} Each frame is analysed by an embedded AI model trained to recognise birds.
+	\item \textbf{Detection and Confidence:} The model determines whether a bird is present and assigns a confidence value.
+	\item \textbf{System Response:} If a bird is detected above the confidence threshold, an image is saved automatically.
+\end{enumerate}
+
+\bigskip
+
+\section{System Functions and User Interaction}
+
+\begin{itemize}
+	\item \textbf{Fully Automatic Mode:} Once powered, Vizy Cam begins analysing video and detecting birds automatically.
+	\item \textbf{Live Preview:} Camera window shows continuous video feed with detection results overlaid.
+	\item \textbf{Maintenance-Free Operation:} The system resumes automatic operation each time it is powered.
+\end{itemize}
+
+\bigskip
+
+\section{Applications in Context}
+
+The Vizy Cam's bird detection functions support both educational and environmental applications:
+
+\begin{itemize}
+	\item \textbf{Research and Ecology:} Monitoring local bird populations and feeding activity over time.
+	\item \textbf{Education and Learning:} Demonstrating artificial intelligence and image recognition.
+	\item \textbf{Smart Monitoring:} Automatic wildlife tracking in gardens or observation setups.
+\end{itemize}
+
+\bigskip
+
+\section{Functional Diagram}
+
+\begin{figure}[h!]
+	\centering
+	\begin{tikzpicture}[
+		node distance=2.2cm,
+		every node/.style={font=\sffamily, align=center},
+		block/.style={rectangle, draw=blue!70, fill=yellow!25, rounded corners, thick, minimum width=3.6cm, minimum height=1.0cm},
+		arrow/.style={->, thick, >=stealth, draw=red!70!black}
+		]
+		% Nodes
+		\node[block, fill=green!25] (input) {1. Image Capture\\(Camera Input)};
+		\node[block, below=of input] (ai) {2. AI Analysis\\(Bird Detection)};
+		\node[block, below=of ai] (decision) {3. Detection Result\\(Confidence Assigned)};
+		\node[block, below=of decision] (response) {4. System Response\\(Image Save)};
+		
+		% Arrows
+		\draw[arrow] (input) -- (ai);
+		\draw[arrow] (ai) -- (decision);
+		\draw[arrow] (decision) -- (response);
+		
+		% Data storage
+		\node[block, right=3cm of decision, fill=orange!25] (storage) {Auto-Save\\Images};
+		\draw[arrow] (decision.east) -- (storage.west);
+		
+		% Title
+		\node[above=1cm of input, font=\bfseries\large] {Main Functional Flow of Bird Detection};
+	\end{tikzpicture}
+	\caption{Functional Workflow of the Bird Detection System}
+\end{figure}

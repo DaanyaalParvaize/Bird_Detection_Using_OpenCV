@@ -1,0 +1,123 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Ayush Plawat $
+% $Datum: 2020-07-24 09:05:07Z $
+% $Pfad: GDV/Vortraege/latex - Ausarbeitung/Kapitel/Einleitung.tex $
+% $Version: 4732 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{From Development to Deployment}
+
+This chapter describes the transition of the Bird Recognition System from the development 
+environment to the deployed embedded system. While model training, experimentation, and 
+data preparation were performed on a development computer, the final application was 
+optimized, transferred, and executed on a Raspberry Pi–based Vizy Camera setup.
+
+The focus of this chapter is on explaining how data structures, software tools, and 
+persistence mechanisms were adapted to ensure reliable, efficient, and reproducible 
+operation under the constraints of embedded hardware.
+
+
+\section{Data Structure}
+
+During the development phase, data and models were organized to support experimentation, 
+training, and evaluation. This included structured directories for training images, model 
+checkpoints, and intermediate outputs. However, for deployment, the data structure was 
+simplified to minimize storage requirements and reduce runtime complexity.
+
+In the deployed system, only the essential artifacts required for inference and logging 
+are retained. The runtime data structure consists of:
+\begin{itemize}
+	\item A TensorFlow Lite model file (\texttt{model.tflite})
+	\item A label mapping file (\texttt{labels.txt})
+	\item A directory for storing captured camera images
+	\item A persistent log file for inference results
+\end{itemize}
+
+This minimal structure ensures that the deployed system remains lightweight, robust, and 
+easy to maintain. Similar minimalist data layouts are commonly used in embedded wildlife 
+monitoring systems to support long-term, unattended operation \cite{Droissart2021,Pestell2025}.
+During the development phase, the project directory contained additional files and folders required for experimentation and validation. These included training-related scripts, auxiliary test programs, intermediate outputs, and temporary artifacts generated during iterative model development and debugging.
+
+As the system transitioned to deployment, the data structure was deliberately simplified. All training and experimentation-related files were removed, and only deployment-critical components were retained. The final structure consists of the optimized TensorFlow Lite model, runtime inference scripts, configuration files, and dedicated directories for persistent logs and captured images. This structural reduction improves maintainability, minimizes storage usage, and reduces the likelihood of runtime errors caused by unused components.
+
+
+\section{Tools}
+
+Different tools were used at different stages of the system lifecycle. During development, 
+model training and evaluation were carried out using Python-based machine learning 
+frameworks on a desktop environment. TensorFlow and Keras were used for model definition 
+and training, while NumPy and OpenCV supported numerical operations and image processing 
+\cite{harris2020array,bradski2000opencv}.
+
+For deployment, the trained model was converted into the TensorFlow Lite format. 
+TensorFlow Lite provides a lightweight runtime specifically designed for embedded and 
+edge devices, enabling efficient inference with reduced memory and computational 
+requirements \cite{Kashyap2024ObjectDetectionTFLite,Warden2021TinyML}.
+
+On the Raspberry Pi, the following tools form the core runtime stack:
+\begin{itemize}
+	\item TensorFlow Lite interpreter for on-device inference
+	\item PiCamera2 interface for real-time image acquisition
+	\item OpenCV for image resizing and visualization
+	\item NumPy for tensor manipulation
+\end{itemize}
+
+This toolchain enables real-time bird species recognition while remaining compatible with 
+the hardware constraints of the embedded platform \cite{GamessEvaluation:2025}.
+The set of tools used in the project evolved significantly between development and deployment. During development, a comprehensive toolchain was employed to support rapid iteration, debugging, and inspection. This included full Python environments, development-oriented libraries, and interactive execution workflows.
+
+For deployment, the toolchain was intentionally reduced to a minimal and stable subset required for reliable runtime operation on the embedded platform. Only essential libraries for camera access, TensorFlow Lite inference, hardware interaction, and system services were retained. This reduction in tooling complexity improves system robustness and ensures predictable behavior during long-term autonomous operation.
+
+
+\section{Saving Mechanisms}
+
+Persistent storage is essential for ecological monitoring systems, as it enables later 
+analysis, validation, and reproducibility. The deployed system implements two complementary 
+saving mechanisms.
+
+First, when a bird is recognized with confidence above the defined threshold, the 
+corresponding camera frame is saved locally. Filenames are timestamped to ensure uniqueness 
+and to preserve the temporal order of observations.
+
+Second, every inference result—regardless of detection outcome—is appended to a structured 
+log file. Each log entry contains:
+\begin{itemize}
+	\item Timestamp of inference
+	\item Predicted species label
+	\item Confidence score
+	\item Detection status
+	\item Associated image filename (if applicable)
+\end{itemize}
+
+This approach supports offline evaluation and long-term monitoring while avoiding reliance 
+on network connectivity. Local data persistence is a common design choice in remote and 
+edge-based monitoring systems \cite{Wilkinson2021,UsingNAS:2025}.
+Saving mechanisms were adapted to reflect the different objectives of development and deployment. In the development phase, outputs were primarily observed through console logs and temporary files generated for debugging and functional validation.
+
+In the deployment phase, all relevant outputs are stored persistently. Inference results, timestamps, confidence scores, predicted labels, and references to saved image files are written to structured log files. This persistent storage strategy enables long-term monitoring, traceability of system behavior, and post-deployment analysis without requiring continuous user interaction.
+
+
+\section{Loading Mechanisms}
+
+At system startup, all required resources are loaded explicitly to ensure deterministic 
+runtime behavior. The TensorFlow Lite interpreter initializes by loading the 
+\texttt{model.tflite} file into memory and allocating tensors for inference.
+
+The label file (\texttt{labels.txt}) is loaded during initialization to establish a fixed 
+mapping between model output indices and bird species names. This ensures consistency 
+between training and deployment.
+
+During operation, each camera frame is captured, resized to the model’s expected input 
+dimensions, and passed individually to the inference engine. Processing frames one at a 
+time minimizes latency and enables continuous real-time operation without buffering delays.
+
+Saved images and log files remain accessible throughout execution without interrupting the 
+inference loop. This explicit and lightweight loading strategy ensures stable performance 
+on resource-constrained hardware and aligns with best practices for embedded machine 
+learning deployment \cite{Schroeer2020CRISPDMSLR,ShuYeKnowledgeDiscovery}.
+Resource loading strategies were refined as part of the transition from development to deployment. During development, models were loaded in their original TensorFlow training format, allowing flexibility for experimentation and iterative modification.
+
+For deployment, the finalized model was converted into TensorFlow Lite format and loaded using the lightweight runtime interface optimized for embedded systems. This approach reduces memory consumption, improves initialization speed, and ensures consistent inference behavior during autonomous system execution on the Raspberry Pi platform.
+

@@ -1,0 +1,98 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Jana Meenakshi $
+% $Datum: 2019-07-09 09:26:07Z $
+% $Pfad: Vorlesungen/WS_19_20/Projekte/KandaNeuralnetwork/latex - Ausarbeitung/Kapitel/Hardware.tex $
+% $Version: 4440 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+
+\section{Raspberry Pi}
+
+
+The Raspberry Pi 5 is a compact computer with dimensions of 85.6mm x 56.5mm x 19.7mm, equipped with a significant upgrade in processing power compared to its predecessors. It features a 64-bit quad-core Arm Cortex-A76 processor, running at 2.4 GHz, offering a substantial boost in computation speed. The Raspberry Pi 5 includes dual-band Wi-Fi 6E for enhanced wireless performance, enabling faster and more reliable network connections. 	
+bigskip
+
+This model supports the Raspbian operating system, along with additional distributions optimized for performance, making it highly versatile. Similar to earlier models, the Raspberry Pi 5 incorporates a Mobile Industry Processor Interface (MIPI) Camera Serial Interface Type 2 (CSI-2), which enables seamless integration of camera modules with the main Broadcom BCM2712 processor. This enhanced camera port supports high-resolution cameras and advanced imaging capabilities, ideal for projects requiring visual processing.
+\bigskip
+
+
+The USB 3.0 ports on the Raspberry Pi 5 allow for high-speed data transfer and are compatible with peripherals like the Coral USB accelerator for machine learning applications. Additionally, the device retains the versatile 40-pin GPIO header, which supports an array of hardware interfacing and connectivity options. 
+
+\autoref{fig:pinDiagram} for each individual pin's usage area. \href{https://www.raspberrypi.com/products/raspberry-pi-5//}{\color{blue}raspberrypi.org}
+\clearpage
+\textbf{Raspberry Pi 5 Specifications} \href{https://www.raspberrypi.com/products/raspberry-pi-5/}{raspberry pi5.org}
+%\centering
+
+
+\begin{table}[h!]
+	\centering
+	\caption{Raspberry Pi 5 Specifications}
+	\label{tab:rpi5specs}
+	\renewcommand{\arraystretch}{1.2} % Adjust row height
+	\begin{tabular}{|l|l|}
+		\hline
+		\textbf{Specifications}     & \textbf{Raspberry Pi 5}                                \\ \hline
+		\textbf{CPU type/speed}     & Quad-core Arm Cortex-A76, 2.4 GHz                      \\ \hline
+		\textbf{RAM size}           & 4GB or 8GB LPDDR4X-4267 SDRAM                         \\ \hline
+		\textbf{GPIO}               & 40-pin header, populated                              \\ \hline
+		\textbf{Networking}         & 10/100/1000 Ethernet, 2.4GHz/5GHz Wi-Fi 6 (802.11ax)  \\ \hline
+		\textbf{Storage}            & microSD, PCIe 2.0 interface for external storage      \\ \hline
+		\textbf{USB Ports}          & 2x USB 3.0, 2x USB 2.0                                \\ \hline
+		\textbf{Bluetooth}          & Bluetooth 5.0 + Bluetooth Low Energy (BLE)            \\ \hline
+		\textbf{Video Output}       & 2x HDMI (4Kp60 dual display support)                  \\ \hline
+		\textbf{Camera Interface}   & 2x MIPI CSI-2 camera connectors                       \\ \hline
+		\textbf{Power Supply}       & USB-C, 5V/5A                                           \\ \hline
+		\textbf{Size}               & 85.6mm x 56.5mm x 19.7mm                              \\ \hline
+	\end{tabular}
+\end{table}
+
+
+\section*{Raspberry Pi 5 Board}
+
+\begin{center}
+	\includegraphics[width=0.8\textwidth]{RaspberryPi/RaspberryPi5Board.png}
+	\captionof{figure}{RaspberryPi5Board} 
+\end{center} 
+
+%\includegraphics[width=0.8\textwidth]{RaspberryPi/pindiagramrpi}
+%\caption{Pindiagram; source: \href {https://www.mobilefish.com/images/developer/raspberry\_pi3\_model\_b\_pin\_diagram.jpg}{raspberry pi\_3b}}
+\label{fig:pinDiagram}
+
+\clearpage
+
+
+\begin{itemize}
+	\item Improved Features and Updates:
+	\begin{enumerate}
+		\item Includes updated versions of software packages and libraries.
+		\item Enhanced performance and support for newer hardware.
+		\item Integration of more modern features from the Debian Bookworm base.
+	\end{enumerate}
+	
+	\item Desktop and Command-Line Versions:
+	\begin{enumerate}
+		\item Offers a graphical desktop environment with tools and utilities for beginners and advanced users.
+		\item Also provides a "lite" version for command-line use, optimized for headless or resource-constrained setups.
+	\end{enumerate}
+	
+	\item Compatibility:
+	\begin{enumerate}
+		\item Backward-compatible with earlier Raspberry Pi boards but optimized for the newer models like Raspberry Pi 4 and Raspberry Pi 5.
+	\end{enumerate}
+	
+	\item Applications and Tools:
+	\begin{enumerate}
+		\item Comes pre-installed with tools like Python, Scratch, Thonny IDE, and utilities for GPIO programming, making it ideal for education, IoT, and robotics projects.
+	\end{enumerate}
+	\item Security and Stability:
+	\begin{enumerate}
+		\item 
+		Debian Bookworm brings improved system security features and long-term stability to the Raspberry Pi OS.
+	\end{enumerate}
+	
+\end{itemize}

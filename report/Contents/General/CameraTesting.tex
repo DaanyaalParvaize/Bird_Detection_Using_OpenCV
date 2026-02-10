@@ -1,0 +1,23 @@
+\chapter{Camera Testing and Python Environment Setup}
+
+This chapter explains how to test the camera and prepare the Python environment.
+
+\section{Testing the Camera}
+Camera functionality was verified using the modern Raspberry Pi camera utilities based on the libcamera stack:
+\begin{verbatim}
+	rpicam-hello
+	rpicam-still -o test.jpg
+\end{verbatim}
+
+These commands confirm correct camera detection, preview functionality, and still image capture before integrating the camera into the Python-based inference pipeline.
+
+\section{Installing Python Libraries}
+The Python environment was prepared using system packages and a virtual environment to isolate dependencies:
+\begin{verbatim}
+	sudo apt update
+	sudo apt install -y python3-pip python3-venv libcamera-apps
+	
+	python3 -m venv ~/envs/vizy
+	source ~/envs/vizy/bin/activate
+	pip install numpy opencv-python-headless picamera2
+\end{verbatim}

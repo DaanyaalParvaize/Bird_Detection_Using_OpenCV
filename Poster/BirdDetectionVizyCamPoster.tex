@@ -1,0 +1,221 @@
+\documentclass[35pt,a0paper,portrait]{tikzposter}
+
+% ================= Packages =================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{multicol}
+\usepackage{adjustbox}
+\usepackage{booktabs}
+\usepackage{comment}
+
+\setlength{\itemsep}{2pt}
+
+% ================= Title Formatting =================
+\makeatletter
+\def\TP@titlegraphictotitledistance{-6cm}
+\settitle{%
+	\centering
+	\vbox{%
+		\@titlegraphic\\[\TP@titlegraphictotitledistance]
+		\centering\color{titlefgcolor}%
+		{\bfseries\Huge\scshape \@title\par}%
+		\vspace*{1em}%
+		{\huge \@author\par}%
+	}%
+}
+\makeatother
+
+\setlength{\columnsep}{2cm}
+
+% ================= Metadata =================
+\title{Bird Species Detection Using Vizy Cam}
+\author{Ayush Plawat, Daanyaal Parvaize}
+
+\titlegraphic{
+	\hfill
+	\includegraphics[height=5.5cm]{images/HochschuleLogo}
+	%\includegraphics[height=6.5cm]{images/VizyCamLogo}%
+}
+
+\usetheme{Desert}
+
+% ================= Document =================
+\begin{document}
+	\maketitle
+	
+	\begin{columns}
+		
+		% ================= LEFT COLUMN =================
+		\column{0.5}
+		\colorlet{blocktitlebgcolor}{blue}
+		
+		% -------- Problem Description --------
+		\block{Problem Description}{
+			\textbf{Ecological Monitoring Challenge:}  
+			Monitoring bird populations is essential for biodiversity conservation, ecosystem health assessment, and long-term environmental research. Traditional monitoring methods rely heavily on manual observation, which is time-consuming, costly, and prone to human error.
+			
+			\textbf{Need for Automation:}  
+			Continuous and large-scale monitoring is difficult to achieve with human observers alone, especially in remote outdoor environments. An automated, real-time bird species detection system can significantly improve scalability and data consistency.
+			
+			\textbf{Embedded Deployment Requirement:}  
+			The solution must operate on low-cost, low-power embedded hardware without reliance on cloud infrastructure, ensuring privacy, reliability, and real-time performance in field conditions.
+		}
+		
+		
+		
+		% -------- Application Overview --------
+		\block{Application Overview}{
+			\textbf{System Purpose:}
+			The developed application is an embedded vision system designed to automatically detect and classify bird species in real time.
+			
+			\textbf{Core Functionality:}
+			\begin{itemize}
+				\item Continuous image capture using Raspberry Pi HQ Camera
+				\item Real-time bird species classification
+				\item Saving images for each detected bird
+				\item Logging of results with timestamp, detected species, and confidence score
+			\end{itemize}
+			
+			\begin{center}
+				\includegraphics[width=0.45\linewidth]{images/VizySketch}
+			\end{center}
+			
+		}
+		
+		% -------- Dataset --------
+		\block{Dataset}{
+			\textbf{Data Source:}
+			\begin{itemize}
+				\item Kaggle Bird Species Classification Dataset
+				\item Originally over 200 bird species
+			\end{itemize}
+			
+			\textbf{Project Subset:}
+			\begin{itemize}
+				\item 13 selected bird species
+				\item Realistic class imbalance
+				\item Natural background and lighting variations
+			\end{itemize}
+			
+			\textbf{Preprocessing:}
+			All images were resized to $224 \times 224$ pixels and normalized to match the MobileNetV2 input requirements.
+		}
+		
+		% -------- Challenges --------
+		\block{Challenges}{
+			\textbf{Hardware Constraints:}
+			\begin{itemize}
+				\item Limited CPU performance and memory on Raspberry Pi
+				\item Power and thermal limitations for continuous operation
+			\end{itemize}
+			
+			\textbf{Environmental Challenges:}
+			\begin{itemize}
+				\item Varying lighting conditions
+				\item Motion blur from bird movement
+				\item Background clutter and occlusion
+			\end{itemize}
+			
+			\textbf{Data Challenges:}
+			\begin{itemize}
+				\item Limited number of labeled samples
+				\item Fine-grained visual similarity between species
+			\end{itemize}
+		}
+		
+		% -------- Solutions --------
+		\block{Solutions}{
+			\textbf{Model and System Design:}
+			\begin{itemize}
+				\item Lightweight MobileNetV2 architecture
+				\item TensorFlow Lite for efficient on-device inference
+				\item Classification-only approach to reduce complexity
+			\end{itemize}
+			
+			\textbf{Reliability Improvements:}
+			\begin{itemize}
+				\item Confidence thresholding (prediction accepted only if $\geq 0.6$)
+				\item Image preprocessing to improve robustness
+			\end{itemize}
+		}
+		
+		% ================= RIGHT COLUMN =================
+		\column{0.5}
+		\colorlet{blocktitlebgcolor}{blue}
+		
+		% -------- Results --------
+		\block{Results}{
+			\textbf{System Performance:}
+			The system successfully performs real-time bird species classification on embedded hardware with stable operation.
+			\begin{center}
+				\includegraphics[width=0.5\linewidth]{images/Result}
+			\end{center}
+			
+			
+			\textbf{Key Outcomes:}
+			\begin{itemize}
+				\item Real-time inference using Raspberry Pi CPU
+				\item Saving detected bird images for each confident classification
+				\item Structured logging with timestamp, species label, and confidence score
+			\end{itemize}
+			
+			\begin{center}
+				% IMAGE PLACEHOLDER
+				%\includegraphics[width=0.75\linewidth]{images/DetectionResults}
+			\end{center}
+		}
+		
+		% -------- System Implementation --------
+		\block{System Implementation}{
+			\textbf{Hardware Components:}
+			\begin{itemize}
+				\item Raspberry Pi 5
+				\item Sony IMX477 HQ Camera
+			\end{itemize}
+			
+			\textbf{Software Stack:}
+			\begin{itemize}
+				\item Python-based inference pipeline
+				\item TensorFlow Lite
+				\item OpenCV for image preprocessing
+			\end{itemize}
+		}
+		
+		% -------- Applications & Impact --------
+		\block{Applications \& Impact}{
+			\textbf{Practical Applications:}
+			\begin{itemize}
+				\item Automated ecological monitoring
+				\item Biodiversity research support
+				\item Long-term wildlife observation
+			\end{itemize}
+			
+			\textbf{Academic Value:}
+			\begin{itemize}
+				\item Demonstrates edge AI deployment
+				\item Practical example of embedded machine learning
+			\end{itemize}
+		}
+		
+		% -------- Future Work --------
+		\block{Future Work}{
+			\begin{itemize}
+				\item Integration of hardware acceleration (TPU)
+				\item Expansion to more bird species
+				\item Improved dataset diversity
+				\item Multi-sensor integration (audio + vision)
+			\end{itemize}
+		}
+		
+		% -------- QR / Links --------
+		\block{Project Resources}{
+			\begin{center}
+				\includegraphics[width=0.4\linewidth]{images/DatasetQR}
+			\end{center}
+		}
+		
+	\end{columns}
+\end{document}

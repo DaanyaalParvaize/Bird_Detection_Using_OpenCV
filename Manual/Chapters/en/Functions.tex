@@ -1,0 +1,104 @@
+%%%%%%%%%%%%
+%
+% $Autor: Meenakshi Jana $
+% $Datum: \today $
+% $Pfad: Functions.tex $
+% $Version: 4252 $
+% !TeX spellcheck = en_GB/de_DE
+% !TeX encoding = utf8
+% !TeX root = manual 
+%
+%%%%%%%%%%%%
+
+\chapter{Functions}
+
+This chapter explains how the Bird Detection System works in everyday use with the Vizy Cam.  
+It shows what happens when you turn it on and how it helps you watch birds easily.
+
+\bigskip
+
+\section{What the System Does}
+
+The Vizy Cam watches for birds using smart AI built right into the camera.  
+Everything runs on its own without needing phones, computers, or internet.
+
+\begin{itemize}
+	\item \textbf{Finds Birds Automatically:} Keeps looking at video to spot birds as they appear.
+	\item \textbf{Knows What's a Bird:} Ignores leaves, bugs, or other things that aren't birds.
+	\item \textbf{Saves Pictures:} Takes a photo each time it sees a bird, with the date and time.
+	\item \textbf{Works Alone:} Does everything by itself, just plug it in and it starts working.
+\end{itemize}
+
+\bigskip
+
+\section{How It Works Every Day}
+
+The system has simple ways to use it:
+
+\begin{itemize}
+	\item \textbf{Auto Mode:} Turn it on and it starts watching for birds right away.
+	\item \textbf{Live View:} See what's happening through the camera screen with birds marked.
+	\item \textbf{Save Mode:} Keeps all bird photos safe for you to look at later.
+\end{itemize}
+
+\bigskip
+
+\section{Step by Step Detection}
+
+Here's what happens when a bird visits:
+
+\begin{enumerate}
+	\item \textbf{Watching:} Camera looks at your bird feeder or garden area.
+	\item \textbf{Thinking:} AI checks each picture to see if a bird is there.
+	\item \textbf{Saving:} When it finds a bird, it saves the photo automatically.
+\end{enumerate}
+
+\bigskip
+
+\section{What You Can Do With It}
+
+People use the Vizy Cam for fun projects:
+
+\begin{itemize}
+	\item \textbf{Watch Your Garden Birds:} See which birds visit and when.
+	\item \textbf{Learn About AI:} Great for school projects about smart cameras.
+	\item \textbf{Track Nature:} Keep records of birds in your yard over time.
+\end{itemize}
+
+\bigskip
+
+\section{Simple System Picture}
+
+\begin{figure}[h!]
+	\centering
+	\begin{tikzpicture}[
+		every node/.style={font=\sffamily, align=center},
+		main/.style={circle, draw=blue!80, fill=orange!25, thick, text width=3cm},
+		box/.style={rectangle, draw=blue!70, fill=green!20, thick, rounded corners, text width=2.5cm},
+		arrow/.style={->, thick, >=stealth, draw=red!70!black},
+		node distance=2.8cm
+		]
+		\node[main] (center) {Vizy Cam};
+		
+		\node[box, left=of center] (camera) {Camera\\Watching};
+		\node[box, above=of center] (ai) {Finds\\Birds};
+		\node[box, right=of center] (save) {Saves\\Photos};
+		\node[box, below=of center] (screen) {Shows\\Results};
+		
+		\draw[arrow] (camera) -- (center);
+		\draw[arrow] (center) -- (ai);
+		\draw[arrow] (center) -- (save);
+		\draw[arrow] (center) -- (screen);
+		
+		\node[above=0.8cm of ai, font=\bfseries\large] {How It Works};
+	\end{tikzpicture}
+	\caption{Bird Detection System Overview}
+\end{figure}
+
+\bigskip
+
+\begin{tcolorbox}[colback=green!10,colframe=green!60,title=Two Chapters Explained]
+	\textbf{Main Functions} = How the AI thinks and finds birds inside the camera.  
+	
+	\textbf{Functions} = What you see and use every day when watching birds.
+\end{tcolorbox}

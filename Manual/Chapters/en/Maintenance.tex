@@ -1,0 +1,110 @@
+%%%%%%%%%%%%
+%
+% $Autor: Wings $
+% $Datum: 2019-03-05 08:03:15Z $
+% $Pfad: Maintenance.tex $
+% $Version: 4250 $
+% !TeX spellcheck = en_GB/de_DE
+% !TeX encoding = utf8
+% !TeX root = manual 
+% !TeX TXS-program:bibliography = txs:///biber
+%
+%%%%%%%%%%%%
+
+\chapter{Maintenance}
+
+Keeping your Vizy Cam clean and well maintained helps it watch birds accurately and last longer.  
+Simple and regular care keeps the system reliable in daily use.
+
+\bigskip
+
+\section{Why Clean Your Camera}
+
+Regular care ensures that:
+\begin{itemize}
+	\item Images remain clear for accurate bird detection.
+	\item The camera stays cool and runs smoothly.
+	\item Bird detection continues without interruption.
+\end{itemize}
+
+\bigskip
+
+\section{Easy Weekly Care}
+
+\begin{itemize}
+	\item \textbf{Clean the Lens:} Use a soft microfiber cloth to gently remove dust or fingerprints.
+	\item \textbf{Check Air Vents:} Remove dust from cooling vents using compressed air.
+	\item \textbf{Review Images:} Ensure captured bird photos are clear and properly focused.
+\end{itemize}
+
+\bigskip
+
+\section{Monthly Checkup}
+
+\begin{itemize}
+	\item Clean external ports where cables are connected.
+	\item Verify that the camera remains correctly focused on the target area.
+	\item Check for unusual heat during operation.
+\end{itemize}
+
+\bigskip
+
+\section{Yearly Deep Clean}
+
+\begin{itemize}
+	\item Carefully remove internal dust using appropriate tools.
+	\item Check that all mounts and screws are securely fastened.
+	\item Replace any worn or damaged components if required.
+\end{itemize}
+
+\bigskip
+
+\section{Simple Care Schedule}
+
+\begin{tcolorbox}[colback=green!10,colframe=green!60,title=Easy Maintenance Plan]
+	\begin{enumerate}
+		\item \textbf{Weekly:} Clean the lens and check air vents.
+		\item \textbf{Monthly:} Clean ports and verify focus.
+		\item \textbf{Quarterly:} Perform a thorough dust cleaning.
+		\item \textbf{Yearly:} Conduct a complete system inspection.
+	\end{enumerate}
+\end{tcolorbox}
+
+\bigskip
+
+\section{Safety First}
+
+\begin{itemize}
+	\item Always disconnect power before cleaning.
+	\item Use soft cloths only; avoid abrasive materials.
+	\item Keep the device away from water and moisture.
+\end{itemize}
+
+\bigskip
+
+\section{How to Care for Your Camera}
+
+\begin{figure}[h!]
+	\centering
+	\begin{tikzpicture}[
+		node distance=1.5cm,
+		box/.style={rectangle, draw=blue!70, fill=green!20, rounded corners,
+			minimum width=8cm, minimum height=0.9cm, align=center,
+			font=\small\sffamily},
+		arrow/.style={->, thick, >=stealth, draw=red!70!black}
+		]
+		
+		\node[box] (week) {Week 1: Wipe the lens clean};
+		\node[box, below=of week] (month) {Month 1: Check ports and focus};
+		\node[box, below=of month] (quart) {After 3 Months: Deep dust cleaning};
+		\node[box, below=of quart] (year) {After 1 Year: Full system checkup};
+		
+		\draw[arrow] (week) -- (month);
+		\draw[arrow] (month) -- (quart);
+		\draw[arrow] (quart) -- (year);
+		
+		\node[above=1cm of week, font=\bfseries\large, align=center] {Care Schedule};
+		
+	\end{tikzpicture}
+	\caption{Simple Maintenance Timeline}
+\end{figure}

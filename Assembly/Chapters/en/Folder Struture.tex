@@ -1,0 +1,43 @@
+%%%%%%%%%%%%
+%
+% $Autor: Jana Meenakshi $
+% $Datum: 2019-03-05 08:03:15Z $
+% $Pfad: ListOfParts.tex $
+% $Version: 4250 $
+% !TeX spellcheck = en_GB/de_DE
+% !TeX encoding = utf8
+% !TeX root = manual 
+% !TeX TXS-program:bibliography = txs:///biber
+%
+%%%%%%%%%%%%
+
+\chapter{folderstructure}
+
+\begin{lstlisting}
+	Project Root/
+	│
+	├── src/                    # Source code
+	│   ├── main.py             # Main Python script
+	│   ├── yolo_model.py       # YOLOv8 model integration
+	│   ├── image_processing.py  # Image processing functions
+	│   ├── camera_setup.py     # Camera initialization and configuration
+	│   └── utils.py            # Utility functions (e.g., logging, alerting)
+	│
+	├── data/                   # Data related files
+	│   ├── images/             # Sample images for testing
+	│   ├── models/             # Pretrained YOLOv8 model files
+	│   └── labels/             # Label files for object detection
+	│
+	├── docs/                   # Documentation
+	│   ├── assembly_guide.md    # Assembly and setup instructions
+	│   ├── testing_protocol.md   # Testing procedures and results
+	│   └── project_overview.md   # Overview of the project
+	│
+	├── tests/                  # Testing scripts
+	│   ├── test_camera.py      # Tests for camera functionality
+	│   ├── test_detection.py    # Tests for object detection accuracy
+	│   └── test_performance.py   # Performance testing scripts
+	│
+	└── README.md               # Project description and setup instructions
+\end{lstlisting}
+

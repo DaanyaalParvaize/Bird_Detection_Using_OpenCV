@@ -1,0 +1,81 @@
+\chapter{INSTALLATION}
+
+This chapter guides users through setting up the \textbf{Vizy Cam} for the first time 
+and explains how to start the bird detection application using the \textbf{production-ready systemd auto-start}.
+
+\begin{tcolorbox}[colback=green!10,colframe=green!50,title=Production Ready]
+	The Vizy Cam now \textbf{AUTOMATICALLY starts bird detection on boot} via systemd service.
+	No manual intervention required after power-on!
+\end{tcolorbox}
+
+\bigskip
+
+\section{Hardware Setup}
+
+\begin{enumerate}
+	\item \textbf{Unboxing:}  
+	Remove the Vizy Cam from its packaging and verify components:
+	\begin{itemize}
+		\item Raspberry Pi 5 + Raspberry Pi AI Kit
+		\item RASP CAM HQ / RPIZ CAM 16MM
+		\item Power adapter (5.1\,V / 5.0\,A, USB Type-C)
+		\item Ethernet cable (Cat~5)
+	\end{itemize}
+	
+	\item \textbf{Positioning:}  
+	Place camera facing bird observation area with unobstructed view.
+	
+	\item \textbf{Power Connection:}  
+	Connect USB Type-C power. System boots \textbf{automatically with bird detection}.
+\end{enumerate}
+
+\bigskip
+
+\section{Automatic First Boot (Production Mode)}
+
+After powering on:
+\begin{itemize}
+	\item \textbf{25--30 seconds}: Raspberry Pi OS boots
+	\item \textbf{28 seconds}: \texttt{birdcam.service} auto-starts
+	\item \textbf{30 seconds}: Camera window opens + \textbf{bird detection ACTIVE}
+\end{itemize}
+
+\textbf{Green LED (GPIO18)} lights on bird detection. Images auto-saved to \texttt{captured\_images/}.
+
+\bigskip
+
+\section{Production Service Control}
+
+\subsection{Automatic Operation (Default)}
+\begin{tcolorbox}[colback=blue!5,colframe=blue!50,title=Auto-Start Enabled]
+	Power on → 30 seconds → \textbf{Camera + AI detection running automatically!}
+\end{tcolorbox}
+
+\subsection{Service Management Commands}
+\begin{verbatim}
+	# START service (camera opens)
+	sudo systemctl start birdcam.service
+	
+	# STOP service (no restart)
+	sudo systemctl stop birdcam.service
+	
+	# RESTART service
+	sudo systemctl restart birdcam.service
+	
+	# LIVE MONITORING
+	sudo journalctl -u birdcam.service -f
+	
+	# STATUS CHECK
+	sudo systemctl status birdcam.service
+\end{verbatim}
+
+\bigskip
+
+\section{Accessing Results}
+
+\subsection{Auto-Saved Data}
+\begin{itemize}
+	\item \texttt{captured\_images/}: Bird photos (timestamped)
+	\item \texttt{results.log}: Detection log (confidence, species, timestamp)
+\end{itemize}
+

@@ -1,0 +1,83 @@
+\chapter{Independence of Internals}
+
+The \textbf{Vizy Cam Bird Detection System} works on its own without needing extra help.  
+Each part inside runs separately so the system keeps working even if something stops.  
+This makes it very reliable for watching birds day after day.
+
+\bigskip
+
+\section{How Parts Work Separately}
+
+Each piece inside the Vizy Cam does its own job without depending on others:
+
+\begin{itemize}
+	\item \textbf{Camera:} Keeps taking pictures as long as it has power.
+	\item \textbf{Lens:} Stays focused on its own, easy to clean or adjust.
+	\item \textbf{Connections:} USB or network cables are optional — detection works without them.
+	\item \textbf{Cooling:} Fan keeps the camera cool automatically.
+	\item \textbf{Power:} Each part has its own power so one problem doesn't stop everything.
+\end{itemize}
+
+\bigskip
+
+\section{Smart Software Works Alone}
+
+\begin{itemize}
+	\item \textbf{AI Brain:} Finds birds right inside the camera, no internet needed.
+	\item \textbf{Extra Parts:} Screens or drives can be added or removed anytime.
+	\item \textbf{Updates:} Can improve the AI without stopping bird watching.
+\end{itemize}
+
+\bigskip
+
+\section{Why This Matters}
+
+\begin{itemize}
+	\item \textbf{Always Works:} Keeps finding birds even if connections fail.
+	\item \textbf{Easy to Fix:} Change one part without breaking everything.
+	\item \textbf{Ready for More:} Can add new features later.
+	\item \textbf{Use Anywhere:} Works in gardens, forests, or classrooms.
+\end{itemize}
+
+\bigskip
+
+\section{Parts Working Together}
+
+\begin{figure}[h!]
+	\centering
+\begin{tikzpicture}[
+	node distance=1.2cm,
+	box/.style={rectangle, draw=blue!70, fill=green!20, rounded corners,
+		minimum width=2.5cm, minimum height=0.7cm, align=center,
+		font=\tiny\sffamily},
+	core/.style={rectangle, draw=orange!80, fill=orange!30, rounded corners,
+		minimum width=3cm, minimum height=0.9cm, font=\bfseries\tiny, align=center},
+	arrow/.style={->, thick, >=stealth, draw=red!70!black}
+	]
+	
+	\node[core] (core) {Vizy Cam\\Core};
+	
+	\node[box, above=of core] (camera) {Camera};
+	\node[box, below=of core] (ai) {AI Brain};
+	\node[box, left=of core] (lens) {Lens};
+	\node[box, right=of core] (power) {Power};
+	\node[box, above left=0.8cm and -0.8cm of core] (cool) {Cooling};
+	\node[box, above right=0.8cm and 0.8cm of core] (ports) {Ports};
+	
+	\draw[arrow] (camera) -- (core);
+	\draw[arrow] (ai) -- (core);
+	\draw[arrow] (lens) -- (core);
+	\draw[arrow] (power) -- (core);
+	\draw[arrow] (cool) -- (core);
+	\draw[arrow] (ports) -- (core);
+	
+	\node[above=1cm of camera, font=\bfseries\large, align=center]
+	{All Parts Work\\On Their Own};
+	
+	
+\end{tikzpicture}
+
+	\caption{Independent Parts of Vizy Cam}
+\end{figure}
+
+\bigskip

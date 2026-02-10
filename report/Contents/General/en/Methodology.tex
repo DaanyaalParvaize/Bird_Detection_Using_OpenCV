@@ -1,0 +1,84 @@
+%%%%%%
+%
+% $Autor: Jana Meenakshi $
+% $Datum: Today $
+% $Pfad: WuSt/Skript/Produktspezifikation/powerpoint/ImageProcessing.tex $
+% $Version: 4620 $
+%
+%%%%%%
+
+\chapter{Methodology}
+\label{chap:method}
+
+
+In this baby monitoring project, we adopt a structured, iterative methodology to develop and deploy a motion-tracking system capable of detecting potential dangers for babies. Leveraging the Raspberry Pi 5, a high-resolution sensor camera, and the YOLOv8 algorithm, the system focuses on identifying when a baby is nearing sharp objects or hazardous zones. Below are the key phases of our methodology:
+
+\begin{itemize}
+	\item  Requirement Analysis and Use Case Definition:
+	The project begins with a detailed analysis of the requirements to define the scope of baby monitoring. We identify key objectives, such as detecting baby proximity to sharp objects and providing timely alerts. This phase involves selecting the appropriate hardware (Raspberry Pi 5 and sensor camera) and pretrained YOLOv8 model to achieve the use case efficiently.
+	
+	\item Data Collection and Preprocessing
+	A dataset is created or curated to represent the environment where the monitoring will be deployed. This includes images and videos of babies and common household hazards. The preprocessing phase involves:
+	\begin{enumerate}
+		\item Labeling: Annotating images with bounding boxes for objects like "baby," "knife," or "sharp edge."
+		\item Augmentation: Generating variations of the dataset (e.g., rotations, flips, brightness adjustments) to increase model robustness.
+		\item Normalization: Ensuring uniform scale and format of images for effective model training.
+	\end{enumerate}
+	
+	\item YOLOv8 Model Adaptation
+	We leverage a pretrained YOLOv8 model and fine-tune it for our specific use case:
+	\begin{enumerate}
+		\item Modification: Retraining the model to detect "baby" instead of "person" and adding additional classes for hazardous objects.
+		\item Validation: Assessing model performance using metrics like Precision, Recall, and mAP (mean Average Precision).
+	\end{enumerate}
+	
+	\item Conversion to TensorFlow Lite
+	To optimize the model for Raspberry Pi 5 deployment, we convert the YOLOv8 model to TensorFlow Lite:
+	\begin{enumerate}
+		\item Export the YOLOv8 model to ONNX format.
+		\item Convert the ONNX model to TensorFlow format.
+		\item Generate the TensorFlow Lite (TFLite) model optimized for edge devices.
+	\end{enumerate}
+	
+	\item Development of Motion Detection and Alert System
+	We integrate the TFLite model into a Python-based application on Raspberry Pi 5. This phase includes:
+	\begin{enumerate}
+		\item Real-time Object Detection: Processing frames from the sensor camera to identify babies and hazardous objects.
+		\item Alert Mechanism: Triggering notifications (e.g., sound alarms or visual alerts) when a baby approaches a danger zone.
+	\end{enumerate}
+	
+	\item  Deployment and Environment Setup
+	The Raspberry Pi 5 environment is configured to support the deployed application:
+	\begin{enumerate}
+		\item Installing required dependencies, such as TensorFlow Lite runtime and OpenCV.
+		\item Connecting the sensor camera for real-time video capture.
+		\item Ensuring stable power and network connectivity for uninterrupted monitoring.
+	\end{enumerate}
+	
+	\item Testing and Validation
+	Extensive testing is conducted in various environmental settings to validate system performance:
+	\begin{enumerate}
+		\item Functional Testing: Ensuring accurate detection of babies and hazards.
+		\item Stress Testing: Evaluating the system under continuous usage and varying lighting conditions.
+		\item Accuracy Assessment: Measuring detection precision and response time.
+	\end{enumerate}
+	
+	\item  Optimization and Iteration
+	Based on testing results, the system undergoes iterative improvements:
+	
+	\begin{enumerate}
+		\item Refining the model for better detection accuracy.
+		\item Optimizing the code for faster inference on the Raspberry Pi.
+		\item Adding features like configurable alert thresholds or cloud integration for remote monitoring.
+	\end{enumerate}
+	
+	\item Deployment and Monitoring
+	The final system is deployed in real-world scenarios, such as nurseries or homes. Continuous monitoring and feedback collection help refine the system for long-term usage.
+	
+	\item Reporting and Documentation
+	The project concludes with comprehensive documentation of the development process, findings, and insights. A detailed report highlights the system’s impact, limitations, and potential for future enhancements in baby monitoring and safety systems.
+\end{itemize}
+
+\bigskip
+Through this systematic methodology, we ensure a robust and reliable baby monitoring solution that effectively combines advanced AI with user-friendly deployment.
+

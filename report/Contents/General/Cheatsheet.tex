@@ -1,0 +1,27 @@
+\chapter{Useful System Commands}
+
+This chapter summarizes frequently used system commands that were applied during setup, testing, and maintenance of the Raspberry Pi–based bird recognition system.
+
+\begin{verbatim}
+	# System update and maintenance
+	sudo apt update && sudo apt full-upgrade -y
+	
+	# Raspberry Pi configuration utility
+	sudo raspi-config
+	
+	# Remote access via SSH
+	ssh pi@192.168.0.105
+	
+	# Camera testing and validation
+	rpicam-hello
+	rpicam-still -o image.jpg
+\end{verbatim}
+
+The following diagnostic commands are relevant when verifying optional hardware components such as the M.2 AI Hat, 
+but were not required for the final deployed inference pipeline:
+
+\begin{verbatim}
+	# Optional diagnostics for AI Hat detection
+	lsusb | grep -i google
+	dmesg | grep -i edgetpu
+\end{verbatim}

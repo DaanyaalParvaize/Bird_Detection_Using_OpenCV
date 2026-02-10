@@ -1,0 +1,126 @@
+\chapter{Edge AI versus Cloud-Based AI: System Design Trade-Offs}
+
+Modern computer vision systems increasingly rely on artificial intelligence for
+real-time analysis and decision-making. A central architectural choice in such
+systems is whether inference should be performed locally on edge devices or remotely
+on cloud infrastructure. This chapter analyzes the trade-offs between edge-based and
+cloud-based AI approaches and explains why an edge-centric design was selected for the
+VizyCam embedded bird recognition system, consistent with comparative studies on
+performance, latency, and scalability in edge and cloud AI architectures
+\cite{PamadiSingh2023EdgeVsCloud}.
+
+% ============================================================
+\section{Latency and Real-Time Constraints}
+
+Edge-based AI systems perform inference directly on the device where data is generated.
+As a result, image frames captured by the camera can be processed immediately without
+network transmission delays. In contrast, cloud-based systems require image data to be
+transmitted over a network to remote servers before inference can occur, introducing
+latency that depends on bandwidth, congestion, and server availability.
+
+For real-time wildlife monitoring, predictable and low-latency processing is critical.
+Birds may appear only briefly in the camera’s field of view, and delayed inference can
+result in missed detections or incomplete observations. By performing inference
+locally, the VizyCam system ensures deterministic timing behavior and immediate
+response, which is a key advantage of edge-based AI systems highlighted in comparative
+performance studies \cite{PamadiSingh2023EdgeVsCloud}.
+
+% ============================================================
+\section{Privacy and Data Protection}
+
+Cloud-based AI solutions typically rely on transmitting raw image data to external
+servers for processing and storage. In ecological monitoring contexts, this raises
+concerns related to data ownership, long-term data retention, and unintended exposure
+of visual information beyond the control of the system operator.
+
+The VizyCam system adopts an edge-based approach in which all image processing and
+inference are performed locally on the embedded device. Only image frames that exceed
+a predefined confidence threshold are stored, and no automatic data transmission to
+external services occurs. This design follows privacy-by-design principles and
+minimizes the risk of data misuse while maintaining full control over collected
+observations.
+
+% ============================================================
+\section{Reliability and Offline Operation}
+
+Edge AI systems can operate independently of network connectivity, which is a major
+advantage in outdoor and remote deployment scenarios. Wildlife monitoring sites often
+lack reliable internet access, making cloud-based solutions impractical or unreliable.
+
+By executing all inference locally, the VizyCam system remains fully functional in
+offline conditions. This enables uninterrupted monitoring and ensures that data
+collection continues even when network connectivity is unavailable. Cloud-based
+systems, by contrast, may experience partial or complete failure when connectivity is
+lost, directly impacting system reliability.
+
+% ============================================================
+\section{Computational Cost and Energy Efficiency}
+
+Cloud-based AI solutions introduce ongoing operational costs related to data transfer,
+remote computation, and subscription-based services. While cloud platforms offer high
+scalability, they incur recurring financial and energy overheads that can accumulate
+over long-term deployments.
+
+Edge-based inference shifts computational effort to the local device, resulting in a
+fixed hardware cost and predictable energy consumption profile. When combined with
+lightweight architectures such as MobileNetV2 and dedicated hardware acceleration,
+edge AI systems can achieve efficient inference while avoiding continuous cloud-related
+expenses. Comparative studies emphasize that this cost-efficiency is a key motivator
+for adopting edge-based AI in latency-sensitive applications
+\cite{PamadiSingh2023EdgeVsCloud}.
+
+% ============================================================
+\section{Scalability and Deployment Considerations}
+
+Cloud-based systems are inherently scalable, allowing compute resources to be adjusted
+dynamically in response to changing workloads. However, this centralized scalability
+comes at the cost of increased architectural complexity and strong dependence on
+external infrastructure.
+
+Edge AI systems scale in a decentralized manner, where each device operates
+independently with its own computational resources. While this limits centralized
+resource pooling, it simplifies deployment, maintenance, and fault isolation. Prior
+comparative analyses show that such device-centric scalability is often more suitable
+for latency- and privacy-sensitive applications than cloud-centric approaches
+\cite{PamadiSingh2023EdgeVsCloud}.
+
+% ============================================================
+\section{Comparative Summary}
+
+Table~\ref{tab:edge_vs_cloud} summarizes the key differences between edge-based and
+cloud-based AI approaches in the context of the presented system.
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{|l|c|c|}
+		\hline
+		\textbf{Aspect} & \textbf{Edge AI (VizyCam)} & \textbf{Cloud AI} \\
+		\hline
+		Latency & Low and predictable & Variable, network-dependent \\
+		Privacy & High (local processing) & Lower (data transmission required) \\
+		Offline operation & Fully supported & Not supported \\
+		Operational cost & Fixed hardware cost & Recurring service cost \\
+		Energy efficiency & Optimized for embedded use & Network and server overhead \\
+		Scalability & Device-centric & Centralized \\
+		\hline
+	\end{tabular}
+	\caption{Comparison of edge-based and cloud-based AI approaches}
+	\label{tab:edge_vs_cloud}
+\end{table}
+
+The comparison aligns with published evaluations of edge and cloud AI systems that
+identify latency, scalability, privacy, and operational cost as primary differentiating
+factors \cite{PamadiSingh2023EdgeVsCloud}.
+
+% ============================================================
+\section{Conclusion}
+
+The analysis demonstrates that edge-based AI offers clear advantages for the target
+application domain of real-time wildlife monitoring. The VizyCam system’s edge-centric
+architecture prioritizes low latency, privacy, reliability, and autonomous operation.
+While cloud-based AI remains suitable for large-scale centralized processing, the
+design requirements of this project strongly favor on-device inference.
+
+Consequently, the choice of edge AI represents a well-justified architectural decision
+that aligns with the technical, ethical, and operational goals of the proposed embedded
+bird recognition system.

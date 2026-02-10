@@ -1,0 +1,97 @@
+\chapter{Data Version Control}
+
+This chapter describes the data version control strategy adopted for the bird
+recognition project. Unlike traditional software version control, which focuses
+on tracking changes in source code, data version control addresses the challenge
+of managing evolving datasets, trained models, and derived artifacts in a
+reproducible and traceable manner.
+
+In machine learning systems, even minor changes to training data or preprocessing
+pipelines can lead to significantly different model behavior. Therefore,
+controlling data evolution is essential for ensuring reproducibility, validation,
+and long-term maintainability of the system.
+
+\section{Concept and Motivation}
+
+Data version control refers to the systematic management of datasets, model
+artifacts, and experiment outputs across different stages of a project. Instead
+of storing large data files directly in source code repositories, data version
+control systems track lightweight metadata that describes the location, version,
+and provenance of data artifacts.
+
+Recent research highlights that reproducibility in data-driven systems requires
+machine-actionable mechanisms that allow datasets and processing workflows to be
+reconstructed automatically. In particular, work on research data version
+management emphasizes the importance of associating computational results with
+precise data versions to enable transparent validation and repeatability
+\cite{Knupfer2025DataVersionMgmt}.
+
+In the context of this project, data version control provides a conceptual
+framework to ensure that trained models can always be traced back to the exact
+dataset and configuration used during development.
+
+\section{Versioning Plan}
+
+The data versioning plan for the bird recognition system prioritizes simplicity,
+clarity, and reproducibility. Rather than maintaining continuous online tracking,
+the plan focuses on explicit versioning at key milestones of the project.
+
+The following artifacts are considered version-controlled:
+\begin{itemize}
+	\item Raw training image datasets
+	\item Cleaned and preprocessed datasets used for training
+	\item Trained model files (\texttt{model.tflite})
+	\item Class label mappings (\texttt{labels.txt})
+\end{itemize}
+
+Each significant change to the dataset or model results in a new data version.
+Such changes include adding or removing bird species, correcting mislabeled
+images, or retraining the model with modified preprocessing or hyperparameters.
+
+By associating each trained model with a specific data version, the system
+ensures that inference results can be interpreted and reproduced reliably.
+This approach aligns with research on machine-actionable reproducibility, which
+advocates explicit linkage between data, computation, and results
+\cite{Knupfer2025DataVersionMgmt}.
+
+\section{Installation Strategy}
+
+The project adopts a local-only installation strategy for data version control.
+This approach avoids reliance on cloud infrastructure or external repositories
+while still supporting reproducibility and traceability.
+
+A typical installation setup for data version control involves:
+\begin{itemize}
+	\item Installing a data version control tool (e.g., DVC) on the development machine
+	\item Initializing data version tracking within the project directory
+	\item Configuring a local storage location for datasets and model artifacts
+\end{itemize}
+
+Large data files and trained models are stored outside the main source code
+repository, while lightweight metadata files remain within the project structure.
+This separation prevents unnecessary duplication of large files and ensures that
+version history remains manageable.
+
+Importantly, while the deployment system itself operates on a fixed validated
+model, the data version control strategy is applied during development and
+experimentation to ensure that the final deployed model can be traced back to a
+well-defined data version.
+
+\section{Role in the Project}
+
+Although full automation of data version control is not required for deployment,
+its conceptual integration significantly strengthens the engineering rigor of
+the project. Data version control ensures that:
+\begin{itemize}
+	\item Each trained model corresponds to a known dataset version
+	\item Experimental results can be audited and reproduced
+	\item Future retraining or extension of the system can be performed systematically
+\end{itemize}
+
+By separating data versioning concerns from runtime inference logic, the project
+maintains a lightweight and stable deployment pipeline while still adhering to
+best practices in reproducible machine learning research.
+
+This strategy reflects current research recommendations that emphasize explicit
+data provenance and machine-actionable reproducibility as foundational principles
+for reliable data-driven systems \cite{Knupfer2025DataVersionMgmt}.

@@ -1,0 +1,272 @@
+%%%
+%
+% $Autor: Wings $
+% $Date: 2024-10-31 11:15:45Z $
+% $File: file.tex $
+% $Version: 1 $
+%
+% Project: 
+%
+%%%
+
+
+\chapter{Application}
+
+\section{Bird Recognition}
+
+The Bird Species Classification (200 Categories) dataset is used in this project as the label space for a real-time bird species recognition system deployed on a Raspberry Pi–based Vizy Cam setup. The task falls under fine-grained visual categorization (FGVC), a computer vision problem that focuses on distinguishing visually similar categories such as closely related bird species \cite{berg2014birdsnap}. The dataset contains 200 bird species, with each class represented by a unique textual label stored in a dedicated labels.txt file.
+
+The dataset originates from the Caltech-UCSD Birds-200-2011 (CUB-200-2011) benchmark, which is widely used in research on fine-grained species recognition and biodiversity-focused visual analysis \cite{wah2019bird}. In this system, predicted class indices produced by the trained model are mapped directly to these labels, enabling interpretable species identification during inference.
+
+Within the Vizy Cam pipeline, a trained TensorFlow Lite (TFLite) classification model (model.tflite) is used for on-device inference. Images are captured in real time using the PiCamera2 interface and resized to match the input dimensions expected by the model. Each frame is processed independently, and the model outputs a confidence distribution over all supported bird species.
+
+A confidence-based decision mechanism is applied to the model output. For each frame, the class with the highest predicted confidence score is selected. If this confidence value falls below a predefined threshold (
+0.6
+0.6), the system classifies the frame as “No bird”, indicating that no reliable species recognition was achieved. Otherwise, the predicted species label and confidence score are considered valid recognition results.
+
+Based on this decision logic, the system drives a visual signaling mechanism using an LED connected to the Raspberry Pi:
+\begin{itemize}
+	\item Green light (LED on): bird species recognized with sufficient confidence
+	\item LED off: no bird recognized
+\end{itemize}
+
+This form of lightweight, real-time feedback is commonly used in embedded ecological monitoring systems, where immediate and interpretable responses are preferred over complex user interfaces \cite{vanhorn2015building}. The signaling mechanism is designed as a configurable interface and can be extended as additional hardware components or decision rules are introduced.
+
+When a bird is successfully recognized, the corresponding camera frame is saved locally with a timestamped filename. In addition, all inference results—including timestamp, confidence score, predicted label, recognition status, and saved image name—are appended to a persistent log file. This enables structured tracking of observations over time and supports later ecological analysis or system evaluation \cite{wah2019bird}.
+
+Although the system does not perform explicit object detection, a fixed central bounding box is overlaid on the camera feed to provide a simple visual localization cue. This design choice maintains low computational complexity while enabling real-time performance on embedded hardware.
+
+Overall, the dataset provides the semantic foundation for species classification, while the implemented inference pipeline translates model predictions into interpretable outputs, visual indicators, and structured logs suitable for long-term biodiversity monitoring applications \cite{berg2014birdsnap}.
+
+
+
+
+
+\section{Problem Statement }
+
+Automated biodiversity monitoring has become an important area within ecological informatics, where computer vision--based species recognition can support large-scale ecological observation and conservation efforts. Traditional methods such as field surveys, manual photography, and acoustic monitoring are often limited by restricted spatial coverage, observer bias, and infrequent sampling intervals. As a result, these approaches struggle to provide continuous and consistent data suitable for long-term ecological analysis and decision-making.
+
+This project addresses the problem of developing an \textbf{embedded, real-time bird recognition system} using a Vizy Cam setup built around the Raspberry Pi~5 and a camera module. The primary objective is to enable automated bird species recognition in natural and semi-urban environments with minimal human intervention, while maintaining real-time responsiveness and operational simplicity.
+
+From a computational perspective, the task lies at the intersection of \textit{fine-grained visual categorization (FGVC)} and \textit{edge AI}. Fine-grained bird recognition is inherently challenging due to subtle inter-class visual differences, variations in pose and illumination, and motion artifacts caused by free-moving subjects \cite{berg2014birdsnap, wah2019bird}. These challenges are further amplified in embedded systems, where limited processing power and memory resources necessitate efficient inference pipelines and lightweight deployment strategies \cite{Dhake:2025}.
+
+From an environmental systems viewpoint, field-deployed vision-based recognition units must operate reliably under varying lighting conditions, background clutter, and weather-induced variability, while preserving the integrity of collected observations for downstream analysis. Recent research has demonstrated that low-cost, Raspberry Pi--based smart camera systems can effectively support automated wildlife monitoring and long-term ecological observation when designed with robustness and simplicity in mind \cite{Pestell2025, Jolles:2021}.
+
+Within this context, the core research problem addressed in this project involves achieving a balanced integration of:
+\begin{itemize}
+	\item \textbf{Recognition reliability and computational efficiency} for fine-grained bird classification on resource-constrained embedded hardware.
+	\item \textbf{Operational robustness} under uncontrolled, real-world environmental conditions.
+	\item \textbf{Deployability and scalability} for continuous biodiversity monitoring with minimal maintenance and human supervision.
+\end{itemize}
+
+To address these challenges, the project focuses on implementing a streamlined computer vision pipeline that performs real-time image capture, on-device inference, confidence-based decision-making, and structured result logging. This approach aligns the computational constraints of the Raspberry Pi platform with the practical requirements of automated ecological monitoring systems.
+
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[node distance=1.2cm]
+		
+		% Nodes using predefined styles
+		\node[startstop, align=center] (input) {Camera Image};
+		\node[process, below=of input, align=center] (pre) {Preprocessing\\(Resize to Model Input)};
+		\node[process, below=of pre, align=center] (model) {TFLite Classification Model};
+		\node[decision, below=of model, align=center] (decision) {Decision Logic\\Confidence Threshold \\ LED Indicator};
+		\node[process, right=of model, xshift=4cm, align=center] (log) {Logging \& Image Storage};
+		
+		% Arrows
+		\draw[arrow] (input) -- (pre);
+		\draw[arrow] (pre) -- (model);
+		\draw[arrow] (model) -- (decision);
+		\draw[arrow] (model.east) -- ++(2,0) -- (log.west);
+	\end{tikzpicture}
+	\caption{Compact workflow of real-time bird species recognition using the Vizy Cam system.}
+	\label{fig:vizycam_workflow}
+\end{figure}
+
+
+
+
+
+\section{Dataset Acquisition Procedure}
+Although general design ideas were informed by existing Vizy-based workflows, the dataset acquisition process in this project was carried out independently to ensure a clear, reproducible, and from-scratch pipeline. The dataset was sourced from a publicly available Kaggle repository titled \textit{Bird Species Classification}, which contains images of multiple bird species organized for multi-class image classification. The dataset is accessible at \url{https://www.kaggle.com/datasets/kedarsai/bird-species-classification-220-categories}. The data were downloaded in bulk and verified for file integrity prior to extraction.
+
+Due to storage and deployment constraints on the embedded hardware platform, a subset of the dataset was selected for model training. Specifically, \textbf{13 bird species classes} were chosen from the full dataset and retained for experimentation. Images corresponding to these selected classes were organized into a structured directory layout, where each class is represented by a dedicated folder, ensuring direct compatibility with standard image classification workflows.
+
+Class labels were maintained through an external label file to preserve a consistent mapping between model outputs and species names. Directory structure and label consistency were manually validated to prevent class mismatches and missing data during downstream training and inference stages \cite{Brook2025}.
+
+
+
+\section{Preprocessing and Storage Format}
+All images were resized to a uniform input resolution of \(224 \times 224\) pixels to match the input requirements of the classification model used during training. The dataset was loaded directly from a directory-based class structure using TensorFlow utilities, which automatically infer class labels from folder names and generate training and validation splits.
+
+During model training, lightweight data augmentation techniques—including random horizontal flipping, small rotations, and zoom transformations—were applied to improve generalization across variations in pose and viewpoint. In addition, input images were processed using the standard MobileNetV2 preprocessing function to ensure compatibility with the feature extractor used in the training pipeline. These augmentation and preprocessing steps were applied only during training and validation, and were not required during real-time inference on the embedded system.
+
+The preprocessing strategy emphasizes reproducibility and consistency between training and deployment. Images are stored in a simple folder-based format without additional annotation files, enabling efficient loading, batching, and prefetching during training, as well as streamlined integration with the TensorFlow Lite inference pipeline used on the Raspberry Pi platform \cite{Wilkinson2021, Pestell2025}.
+
+\subsection{Data Acquisition Layout}
+\begin{tikzpicture}[node distance=1.8cm, every node/.style={font=\footnotesize, text centered}]
+	
+	\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=3cm, minimum height=0.8cm, draw=black, fill=red!30]
+	\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=0.8cm, draw=black, fill=blue!20]
+	\tikzstyle{arrow} = [thick,->,>=stealth]
+	
+	% Nodes
+	\node (start) [startstop] {Dataset Acquisition \\ Kaggle Bird Dataset \\ (Subset of 13 Classes)};
+	\node (pre) [process, below of=start] {Preprocessing \\ Resize to $224 \times 224$};
+	\node (quality) [process, below of=pre] {Data Quality \\ Folder Structure \& Label Mapping};
+	\node (outliers) [process, below of=quality] {Outliers \\ Ambiguous or Low-Quality Images};
+	\node (anomalies) [process, below of=outliers] {Anomalies \\ Missing or Corrupt Files};
+	\node (end) [startstop, below of=anomalies] {Ready for Training \& Deployment};
+	
+	\node (relevance) [process, right=3cm of quality] {Data Relevance \\ Consistency with Camera-Captured Images};
+	
+	% Arrows
+	\draw [arrow] (start) -- (pre);
+	\draw [arrow] (pre) -- (quality);
+	\draw [arrow] (quality) -- (outliers);
+	\draw [arrow] (outliers) -- (anomalies);
+	\draw [arrow] (anomalies) -- (end);
+	\draw [arrow] (quality.east) -- (relevance.west);
+	\draw [arrow] (relevance.south) -- ++(0,-1.3) -| (anomalies.east);
+	
+\end{tikzpicture}
+
+ 
+
+
+\section{Data Quantity}
+
+\subsection{Dataset Size and Class Distribution}
+The original Kaggle dataset contains images spanning 200 hundred bird species; however, due to storage and deployment constraints on the embedded platform, a curated subset was used in this project. Specifically, \textbf{13 bird species classes} were selected for model training and deployment. Each class contains a variable number of images, reflecting realistic data availability rather than artificially balanced distributions.
+
+The selected subset results in a moderate-sized dataset suitable for fine-grained image classification on resource-constrained hardware. Images are organized in a folder-based structure, where each folder corresponds to a single bird species, enabling automatic label inference during training. This non-uniform class distribution mirrors real-world ecological data collection scenarios, where some species are more frequently observed than others \cite{vanhorn2015building}.
+
+\subsection{Dataset Size and Class Distribution}
+
+\begin{table}[H]
+	\centering
+	\caption{Bird Species Dataset: Images per Class Distribution (13-Class Subset)}
+\begin{tabular}{|c|c|}
+	\hline
+	\textbf{Number of Images per Class} & \textbf{Number of Classes} \\
+	\hline
+	 
+	21 -- 25 & 6  \\
+	26 -- 30 & 7  \\
+	\hline
+\end{tabular}
+
+	\label{tab:dataset_distribution}
+\end{table}
+
+Overall, the curated dataset subset provides sufficient visual diversity across the selected bird species to support supervised training and validation of an image classification model. The resulting class distribution supports realistic experimentation under constraints typically encountered in embedded and edge-AI deployments \cite{vanhorn2015building}.
+
+\section{Implications for Model Training}
+The dataset volume and class diversity are appropriate for training a lightweight convolutional neural network intended for deployment on a Raspberry Pi platform. The use of a limited number of classes allows the model to converge reliably while maintaining low inference latency and memory usage.
+
+Images in the dataset exhibit natural variation in resolution, lighting conditions, and background complexity, closely resembling the visual characteristics of frames captured by the on-device camera. This variability improves generalisation performance and supports robust inference in real-world deployment scenarios \cite{Brook2025}.
+
+\section{Data Quality}
+
+\subsection{Annotation Accuracy}
+The dataset follows a folder-based labeling scheme, where class labels are derived directly from directory names. This approach eliminates the need for manual annotation files and reduces the risk of label inconsistency. During dataset preparation, folder names were cross-checked against the generated label file used during model training to ensure a consistent mapping between image data and class indices.
+
+Random sampling checks were performed across multiple classes to verify that images were correctly assigned to their respective species folders. This validation step helps prevent label noise that could negatively affect classification performance during training and inference.
+
+\subsection{Image Integrity}
+All images were systematically inspected to remove corrupt, incomplete, or unreadable files prior to training. Images with unsupported formats or severe visual artifacts were excluded to maintain dataset integrity.
+
+Resolution diversity was preserved across the dataset to reflect realistic camera capture conditions. This design choice ensures that the trained model remains robust to variations in input quality encountered during real-time inference on the Vizy Cam system.
+
+\subsection{Preprocessing Consistency}
+All images were resized to a uniform resolution of \(224 \times 224\) pixels during data loading to ensure consistent input dimensions for the classification model. During training, lightweight data augmentation techniques were applied programmatically to improve generalisation, while real-time inference relied solely on resizing without augmentation to maintain consistency with deployment conditions.
+
+This preprocessing pipeline ensures alignment between the training environment and the inference logic implemented on the embedded system, supporting reproducible and reliable performance \cite{Wilkinson2021}.
+
+\subsection{Quality Control Metrics}
+A set of qualitative and quantitative checks was applied to monitor dataset readiness:
+\begin{itemize}
+	\item \textbf{Label Consistency:} All images are assigned labels through verified folder-to-class mappings.
+	\item \textbf{Image Validity:} All retained images are readable and compatible with the training pipeline.
+	\item \textbf{Resolution Compliance:} All images are successfully resized to the model input dimensions during preprocessing.
+	\item \textbf{Class Representation:} Each selected class contains sufficient samples to support supervised training.
+\end{itemize}
+These checks provide confidence that the curated dataset subset is suitable for training and deploying a real-time bird species classification system on embedded hardware.
+
+
+\section{Data Relevance}
+
+\subsection{Alignment with Project Goals}
+The selected dataset directly supports the project’s objective of achieving real-time bird species recognition using a Raspberry Pi–based camera system. The dataset provides species-level image labels suitable for supervised image classification, which aligns with the implemented inference pipeline based on TensorFlow Lite.
+
+Rather than focusing on object detection or localisation, the dataset is used to train a lightweight classification model capable of identifying bird species present in camera frames. This design choice matches the project’s emphasis on embedded inference, low latency, and operational simplicity, ensuring that the trained model integrates seamlessly with the Vizy Cam runtime environment \cite{Brook2025}.
+
+\subsection{Environmental and Contextual Diversity}
+The dataset contains images captured under diverse environmental conditions, including varying backgrounds, lighting levels, and bird postures. This diversity helps the trained model generalize beyond controlled or studio-like conditions and improves robustness when deployed in natural and semi-urban environments.
+
+Variations in viewpoint, scale, and partial occlusion reflect the unpredictability of real-world camera placements. As a result, the dataset supports realistic evaluation of classification performance under conditions similar to those encountered during live camera inference.
+
+\subsection{Device-Specific Considerations}
+Dataset selection and preprocessing were guided by the constraints of the target deployment platform. Images were resized to match the model input dimensions and selected to resemble the framing characteristics of the Raspberry Pi camera used in the Vizy Cam setup.
+
+To validate the suitability of the selected dataset for the target deployment environment, sample images captured directly from the Raspberry Pi camera were compared against the training dataset in terms of framing, resolution, lighting conditions, and background complexity. This comparison confirmed that the dataset images exhibit visual characteristics consistent with real-world frames produced by the Vizy Cam setup.
+
+In particular, variations in bird scale within the image, natural background clutter, and non-uniform lighting conditions observed in the dataset closely resemble those encountered during live camera operation. This validation step ensured that the trained classification model operates on input data that is representative of the deployment environment, reducing the risk of performance degradation due to domain mismatch between training and inference data.
+
+
+Rather than relying on tightly cropped subjects, the dataset includes images where birds appear at varying scales within the frame. This design supports reliable classification when the bird occupies only a portion of the image, which is typical in real-time camera feeds captured by embedded devices \cite{Wilkinson2021, Pestell2025}. The resulting data representation is compatible with low-latency inference and limited computational resources.
+
+\subsection{Relevance Validation Metrics}
+\begin{itemize}
+	\item \textbf{Goal Alignment:} All samples are labeled at the species level and directly support image classification tasks.
+	\item \textbf{Context Diversity:} Images span a wide range of outdoor environments and visual conditions.
+	\item \textbf{Device Compatibility:} All samples can be resized and processed efficiently within the constraints of the Raspberry Pi inference pipeline.
+\end{itemize}
+These factors collectively demonstrate strong alignment between the dataset characteristics and the operational goals of the deployed bird recognition system.
+
+\section{Outliers}
+
+\subsection{Identification of Outliers}
+Outliers were identified as images exhibiting characteristics that could negatively affect model training or inference reliability. These include extreme motion blur, severe underexposure or overexposure, heavy occlusion, and frames where the bird subject is barely distinguishable from the background.
+
+Outlier identification was performed through a combination of manual inspection and basic automated checks, such as failed image loading, abnormal image dimensions, and visually ambiguous samples. This approach ensured that clearly unusable data were identified without discarding potentially informative real-world examples \cite{Brook2025}.
+
+\subsection{Handling and Retention Policy}
+Outlier handling followed a selective retention strategy:
+\begin{itemize}
+	\item \textbf{Removed:} Corrupted, unreadable, or visually unusable images.
+	\item \textbf{Retained:} Challenging but interpretable samples (e.g., partial occlusion or moderate blur) to improve robustness under real-world conditions.
+\end{itemize}
+Retaining a limited number of difficult samples helps the model remain resilient to imperfect capture conditions commonly encountered in live camera deployments \cite{Droissart2021}. All data filtering decisions were documented to preserve reproducibility across training iterations.
+
+\subsection{Quality Impact Overview}
+\begin{itemize}
+	\item \textbf{Outlier Presence:} A small subset of images exhibits challenging visual conditions.
+	\item \textbf{Post-Cleaning Dataset:} All retained images are readable and compatible with the training pipeline.
+	\item \textbf{Robustness Contribution:} Retained challenging samples improve tolerance to noise, blur, and background complexity.
+\end{itemize}
+This balance between data cleaning and retention supports reliable generalization while maintaining dataset integrity.
+
+\section{Anomalies}
+
+\subsection{Types of Anomalies}
+Anomalies primarily included mislabeled images, duplicate files, and inconsistent directory entries. As the dataset relies on a folder-based labeling scheme, incorrect folder placement or duplicated images could introduce label noise if left unaddressed.
+
+Such anomalies can negatively influence feature learning and classification accuracy, particularly in small-sample training scenarios.
+
+\subsection{Detection and Correction Methods}
+\begin{itemize}
+	\item \textbf{Mislabeled samples:} Identified through manual inspection and corrected by verifying folder assignments.
+	\item \textbf{Duplicate images:} Detected using file size and visual similarity checks and removed to prevent training bias.
+	\item \textbf{Corrupt files:} Automatically excluded when image loading failed during dataset preparation.
+\end{itemize}
+This lightweight anomaly handling process minimized manual overhead while ensuring dataset consistency and reliability for model training.
+
+\subsection{Integration with Runtime Checks}
+Dataset integrity was further validated during runtime to ensure compatibility with the deployed inference pipeline:
+\begin{itemize}
+	\item Successful image loading verified during model input preparation.
+	\item Label indexing confirmed through consistency between directory structure and exported label files.
+	\item Runtime logs generated to capture inference outcomes and detect unexpected failures.
+\end{itemize}
+These safeguards ensured stable operation of the real-time bird recognition system on embedded hardware, preventing data-related inference errors and supporting long-term deployment reliability \cite{Brook2025, Wilkinson2021, Pestell2025}.

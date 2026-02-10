@@ -1,0 +1,81 @@
+\chapter{FIRST STEPS}
+
+Now that the installation is complete, your \textbf{Vizy Cam} is ready to begin its first observation session.  
+This section explains how to start using the camera and verify that detection is working.
+
+\section{Starting the Observation}
+
+\begin{itemize}
+	\item Place the camera securely facing your bird observation area (bird feeder or window ledge).
+	\item Connect the USB Type-C power supply. 
+	\item Wait 25--30 seconds. The camera preview window opens automatically.
+\end{itemize}
+
+\section{Confirming Detection}
+
+\begin{itemize}
+	\item The preview window shows live predictions:
+	\begin{itemize}
+		\item \textcolor{green!60!black}{\texttt{American\_Crow (0.89)}} — Bird detected
+		\item \textcolor{red!70!black}{\texttt{No bird}} — No detection
+	\end{itemize}
+	\item Green LED lights when a bird is detected.
+	\item Bird images are automatically saved.
+\end{itemize}
+
+\section{Optimising Placement}
+
+\begin{itemize}
+	\item Position where birds frequently appear.
+	\item Avoid direct sunlight on the lens.
+	\item Use stable mounting to prevent vibration.
+	\item Best performance in natural daylight.
+\end{itemize}
+
+\section{Viewing Results}
+
+Saved bird images and detection records are stored automatically in the \texttt{BirdDetectionProject} folder.
+
+\begin{itemize}
+	\item Connect monitor/keyboard or use VNC to access the Raspberry Pi desktop
+	\item Open File Manager or Terminal
+	\item Navigate to \texttt{BirdDetectionProject} folder
+	\item View images and detection records directly
+\end{itemize}
+
+All detected birds, timestamps, and confidence scores are preserved for review.
+
+\section{Shutting Down the Vizy Cam}
+
+\begin{itemize}
+	\item Press \texttt{q} in the camera window, OR
+	\item Power off after confirming the preview window is closed.
+\end{itemize}
+
+\begin{tcolorbox}[colback=red!10,colframe=red!40,title=Important]
+	Never unplug power while the camera window is active.
+\end{tcolorbox}
+
+\section{Further Exploration}
+
+\begin{itemize}
+	\item Observe detection patterns over time.
+	\item Experiment with different camera angles.
+\end{itemize}
+
+\begin{figure}[h!]
+	\centering
+	\begin{tikzpicture}[every node/.style={font=\sffamily}]
+		\node[circle, draw=black, thick, minimum size=2.5cm, text width=3cm, align=center, fill=yellow!40] (power) at (0,0) {1. Power On};
+		\node[circle, draw=black, thick, minimum size=2.5cm, text width=3cm, align=center, fill=yellow!40] (window) at (8,0) {2. Camera Window Opens};
+		\node[circle, draw=black, thick, minimum size=2.5cm, text width=3cm, align=center, fill=yellow!40] (detect) at (0,-5) {3. Live Detection Starts};
+		\node[circle, draw=black, thick, minimum size=2.5cm, text width=3cm, align=center, fill=yellow!40] (results) at (8,-5) {4. Images Auto-Saved};
+		\node[circle, draw=black, thick, minimum size=2.5cm, text width=3cm, align=center, fill=yellow!50] (done) at (4,-10) {Ready for Use};
+		
+		\draw[->, thick, >=stealth, draw=red!70!black] (power) -- (window);
+		\draw[->, thick, >=stealth, draw=red!70!black] (window) -- (detect);
+		\draw[->, thick, >=stealth, draw=red!70!black] (detect) -- (results);
+		\draw[->, thick, >=stealth, draw=red!70!black] (results) -- (done);
+	\end{tikzpicture}
+	\caption{Vizy Cam First Steps Workflow}
+\end{figure}

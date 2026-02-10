@@ -1,0 +1,294 @@
+%%%%%%
+%
+% $Author: Sadegh Naderi $
+% $Datum: 2023-10-15  $
+% $Pfad: ML23-01-Keyword-Spotting-with-an-Arduino-Nano-33-BLE-Sense\Presentations\SadeghNaderi\LiteratureReview\slides\ContentLiteratureReview.tex $
+% $Version: 3.0 $
+% $Review Date: 2023-12-16 $
+%
+%
+% !TeX encoding = utf8
+% !TeX root = Rename
+%
+%%%%%%
+\Mysection{Introduction to Raspberry Pi 5}
+
+\STANDARD{Description}
+{
+	The Raspberry Pi 5 marks a significant evolution in the line of affordable single-board computers, delivering enhanced CPU and GPU performance, expanded memory bandwidth, and improved connectivity, including a PCIe 2.0 interface for fast NVMe storage support. These advancements open new possibilities for complex applications such as real-time vision processing \cite{Dhake:2025}, high-quality dual camera video streaming in remote environments \cite{Lambert:2024}, and virtualization workloads efficiently managed by Proxmox VE \cite{Gamess:2025}.
+	
+	This model further solidifies the Raspberry Pi's role in Internet of Things (IoT) ecosystems, where its integration with sensors and support for diverse communication protocols fuel innovations in smart transportation, agriculture, and healthcare monitoring \cite{Hosny:2023}. It continues to serve as both an accessible educational platform and a powerful prototyping tool for advanced embedded systems \cite{Mathe:2024}.
+	
+Although many hardware constraints have been alleviated, active research addresses ongoing challenges including optimal power management and software support to fully exploit Raspberry Pi 5’s capabilities \cite{Gamess:2025}. With ongoing community and industry contributions, the Raspberry Pi 5 is poised to expand its influence in democratizing computing across domains.
+}
+
+\Mysection{A Review Paper on Raspberry Pi and its Applications}
+
+\STANDARD{Description}
+{ 
+	The article \cite{Ghael:2021} provides a comprehensive overview of the Raspberry Pi, describing it as an efficient and powerful minicomputer roughly the size of a credit/debit card. Developed by the UK Raspberry Pi Foundation to empower learners and foster creativity, it has attracted a global open-source community contributing operating systems and applications. The article details the history, technical specifications of the latest Raspberry Pi 4 Model B, and its boot process. It outlines the advantages such as affordability, extensive peripheral and sensor support, wide language compatibility, fast processor speed, and portability as a pocket-friendly computer. Several limitations are discussed including missing internal storage, lack of a dedicated graphics processor, overheating issues, inability to natively run Windows OS, and absence of a real-time clock. Applications covered include home automation, AI assistants, motion capture security systems, and live bot control. The article concludes that Raspberry Pi is flexible and capable, though some hardware improvements are needed for broader applicability.
+	
+	\bigskip
+	
+	\textbf{Limitation:} The article acknowledges specific hardware limitations such as lacking internal memory and integrated cooling which affect performance and application scope. It does not detail advancements in newer Raspberry Pi models beyond the 4B.
+	
+	\scriptsize{\textbf{Keywords:} Raspberry Pi, Mini Computer, Open Source, GPIO, IoT, Embedded Systems, Home Automation, AI Assistant, Security Camera, Boot Process}
+}
+
+
+
+\Mysection{Broad-scale Applications of the Raspberry Pi: A Review and Guide for Biologists}
+
+\STANDARD{Description}
+{
+	The article \cite{Jolles:2021} reviews the broad applications of Raspberry Pi in biological research, highlighting its role as a low-cost, flexible computing platform increasingly adopted in the lab, field, and classroom since its 2012 release. It surveys diverse uses including wildlife monitoring via camera traps, high-throughput behavioral recordings with automated arrays, plant phenotyping with imaging setups, underwater video surveillance for marine life, and various sensor-based environmental monitoring and control systems. The paper discusses the Raspberry Pi’s capability for automated and long-term ecological data collection, integration with a range of sensors and actuators, and its use in autonomous learning experiments. It also stresses its suitability as a teaching tool in STEM education. Pros include its affordability, versatility, large user community, and extensive documentation, while limitations relate to technical constraints such as power management and hardware learning curve.
+	
+	\bigskip
+	
+	\textbf{Limitation:} Despite wide-ranging applications, the Raspberry Pi’s full potential is yet to be realized across the biological sciences, partly due to underawareness or technical hurdles. It has limitations in power management, requires some user technical skill, and lacks a built-in real-time clock.
+	
+	\scriptsize{\textbf{Keywords:} Raspberry Pi, Biological Research, Wildlife Monitoring, Plant Phenotyping, Environmental Sensing, Automated Recording, Teaching Tool, Low-cost Computing, Sensor Integration}
+}
+
+
+
+\Mysection{A Comprehensive Review on Applications of Raspberry Pi}
+
+\STANDARD{Description}
+{ 
+	The article \cite{Mathe:2024} presents an extensive review of Raspberry Pi applications across diverse scientific and engineering domains. It highlights the Raspberry Pi's role as a versatile and cost-effective prototyping tool widely adopted for automation, monitoring, healthcare, agriculture, industrial control, and advanced research. The review discusses various Raspberry Pi models, their technical specifications, advantages such as low cost, portability, rich peripheral support, and limitations including hardware constraints and software compatibility issues. The paper also covers the integration of Raspberry Pi with sensors, embedded systems, and IoT frameworks, emphasizing its impact on accelerating innovation and research productivity.
+	
+	\bigskip
+	
+	\textbf{Limitation:} While comprehensive, the review focuses mainly on current models up to Raspberry Pi 4B and general prototyping applications, with less emphasis on specific advancements in Raspberry Pi 5 and related cutting-edge technologies.
+	
+	\scriptsize{\textbf{Keywords:} Raspberry Pi, Prototyping, Automation, Monitoring, Agriculture, Healthcare, IoT, Embedded Systems, Sensors}
+}
+
+
+
+\Mysection{Assessing the Capabilities of Several Raspberry Pi Models for Virtualization with Proxmox VE}
+
+\STANDARD{Description}
+{ 
+	The article \cite{Gamess:2025} investigates the feasibility and limitations of using Raspberry Pi 4 Model B and Raspberry Pi 5 for virtualization workloads with Proxmox VE. The study evaluates performance across memory configurations and storage options (microSD, SATA SSD, NVMe SSD via PCIe) focusing on VM cloning time, startup efficiency, scalability, live migration, and network throughput. Results highlight the Raspberry Pi 5's superior performance and the influence of storage medium on virtualization tasks, offering insight into cost-effective virtual environments on SBC platforms.
+	
+	\bigskip
+	
+	\textbf{Limitation:} The study narrows its scope to virtualization via Proxmox VE and does not explore broader SBC applications or software stacks beyond this virtualization context.
+	
+	\scriptsize{\textbf{Keywords:} Raspberry Pi 4 Model B, Raspberry Pi 5, Virtualization, Proxmox VE, Single-Board Computers, Performance Evaluation, Storage Mediums}
+}
+
+
+
+\Mysection{Literature Review and Methods for Real Time Object Detection}
+
+\STANDARD{Description}
+{
+	The article \cite{Dhake:2025} presents an edge computing approach for real-time object detection on the Raspberry Pi 5, leveraging its enhanced computational power along with optimized OpenCV and YOLO algorithms. The study details system architecture, model optimization, use of compatible cameras, and software design emphasizing low latency and efficient video processing. Real-world applications include fire detection, theft prevention, accident recognition, crowd management, and more, showcasing the platform's versatility for social monitoring.
+	
+	\bigskip
+	
+	\textbf{Limitation:} The article effectively covers detection capabilities but lacks discussions on handling network failures or integration with cloud-based analytics, which could enhance scalability for wider deployments.
+	
+	\scriptsize{\textbf{Keywords:} Real-time object detection, Raspberry Pi 5, Edge computing, OpenCV, YOLO, Social monitoring, Video processing, Surveillance}
+}
+
+\Mysection{Video Streaming with the Raspberry Pi 5}
+
+\STANDARD{Description}
+{
+	The article \cite{Lambert:2024} investigates the development and deployment of a live video streaming system using the Raspberry Pi 5 with dual cameras mounted on a high-altitude balloon for the Nationwide Eclipse Ballooning Project. Design considerations for hardware mounting, camera orientation, and power management are discussed. Field tests demonstrated successful video streaming over a 24-mile range with some frame drops likely due to suboptimal settings or interference.
+	
+	\bigskip
+	
+	\textbf{Limitation:} While the system effectively streams live video under challenging conditions, the study notes the need for improved handling of dropped frames and enhanced hardware resilience, as the payload sustained irreparable damage on landing.
+	
+	\scriptsize{\textbf{Keywords:} Raspberry Pi 5, Live video streaming, High-altitude balloon, Dual cameras, Power management, Remote sensing, Edge computing}
+}
+
+\Mysection{Performance Evaluation of Different Raspberry Pi Models}
+
+\STANDARD{Description}
+{
+	The article \cite{Gamess:2025} provides a comparative experimental study evaluating the performance of five Raspberry Pi models (Zero, Zero 2 W, 3, 3+, and 4) across a spectrum of tasks representing diverse user needs. Metrics including CPU frequency, temperature, processor performance, memory speed, and network throughput were analyzed using custom and existing benchmarking tools. The Raspberry Pi 4 model consistently outperformed earlier models, indicating suitability for more demanding applications.
+	
+	\bigskip
+	
+	\textbf{Limitation:} The study focuses on previously released models up to Raspberry Pi 4, with no evaluation of the latest Raspberry Pi 5 or emerging workloads related to AI and edge computing.
+	
+	\scriptsize{\textbf{Keywords:} Raspberry Pi models, Performance benchmarking, CPU, Memory, Network throughput, Experimental evaluation}
+}
+
+\Mysection{Internet of Things Applications Using Raspberry Pi}
+
+\STANDARD{Description}
+{
+	The article \cite{Hosny:2023} reviews the deployment of Raspberry Pi in diverse Internet of Things (IoT) applications including smart transportation, healthcare monitoring, and intelligent agriculture. It highlights the Raspberry Pi's role as an affordable and versatile platform enabling sensor integration, real-time data processing, and remote monitoring. Various communication protocols and security considerations in IoT ecosystems are examined.
+	
+	\bigskip
+	
+	\textbf{Limitation:} Although comprehensive, the review primarily discusses foundational technologies and earlier Raspberry Pi versions, with limited coverage of performance benefits and challenges specific to newer models like Raspberry Pi 5.
+	
+	\scriptsize{\textbf{Keywords:} Internet of Things, Raspberry Pi, Smart transportation, Healthcare, Agriculture, Sensor integration, Remote monitoring, IoT security}
+}
+
+\Mysection{Using a Raspberry Pi as a Network Attached Storage}
+
+\STANDARD{Description}
+{
+	The article \cite{Gamess:2025}
+	 evaluates the feasibility of using various Raspberry Pi models as cost-effective network-attached storage (NAS) devices. Tests involving file sharing protocols such as SSHFS, NFS, and SMB were conducted across different storage technologies including microSD, SATA SSD, and NVMe SSDs via PCIe. The Raspberry Pi 5 demonstrated superior throughput and hardware-accelerated encryption capabilities compared to its predecessors.
+	
+	\bigskip
+	
+	\textbf{Limitation:} Network bandwidth limitations and device fragility were noted as constraints; future work suggesting exploration of additional protocols and enhanced hardware designs was recommended.
+	
+	\scriptsize{\textbf{Keywords:} Raspberry Pi, Network Attached Storage, NAS, File sharing protocols, Performance benchmarking, Hardware acceleration, Raspberry Pi 5}
+}
+
+\Mysection{Introduction to Vizy Cam}
+
+\STANDARD{Description}
+{
+	Vizy Cam is an AI-powered smart camera system built around the Raspberry Pi 4 platform, designed to simplify and democratize computer vision applications in wildlife monitoring and beyond \cite{Brook2025, Pestell2025, Kersten2024}. It integrates a powerful Raspberry Pi 4 single-board computer (available in 2GB, 4GB, or 8GB RAM variants) with a high-quality Sony IMX477 12.3-megapixel camera, the same sensor used in the official Raspberry Pi High-Quality Camera but customized for Vizy \cite{Brook2025}. The camera module supports switchable infrared filtering for day or night use and is paired with a distortion-free wide-angle lens, making it suitable for diverse environmental conditions.
+	
+	Vizy Cam leverages embedded deep learning frameworks such as TensorFlow and offers user-friendly operation through an accessible web interface, facilitating AI-driven object detection, classification, and data processing workflows \cite{Brook2025}. This capability addresses common challenges in wildlife monitoring, like the processing bottleneck of large image datasets \cite{Pestell2025}, by enabling automated data handling with reliable classification performance.
+	
+	The system also includes hardware conveniences such as integrated cooling, a tripod mount for stable deployment, GPIO access via screw terminals for sensor and actuator interfacing, and external power options \cite{Brook2025}. These features make Vizy an out-of-the-box solution well-suited for researchers and hobbyists seeking to implement machine learning-based vision projects without extensive coding or hardware integration.
+	
+	Overall, Vizy Cam epitomizes the convergence of affordability, computational power, and ease of use, empowering ecological monitoring and photogrammetric measurement approaches \cite{Kersten2024} with modern AI technologies, in alignment with emerging trends to improve biodiversity data capture and analysis \cite{Pestell2025}.
+}
+
+
+\Mysection{MEWC: A User-Friendly AI Workflow for Customised Wildlife-Image Classification}
+
+\STANDARD{Description}
+{
+	The article \cite{Brook2025} presents an open-source, scalable AI workflow named MEWC, designed to ease automated wildlife image classification. It integrates deep learning models for detection and species identification, allowing use by ecologists with minimal technical expertise. MEWC supports local and cloud deployment and compatible output for software like Camelot and AddaxAI, demonstrated via Tasmanian wildlife case studies.
+	
+	\bigskip
+	
+	\textbf{Limitation:} The system requires annotated training data and models may show bias if datasets are unbalanced.
+	
+	\scriptsize{\textbf{Keywords:} wildlife monitoring, AI workflow, deep learning, image classification, Raspberry Pi, automated detection}
+}
+
+\Mysection{Development of a Photogrammetric 3D Measurement System Using Raspberry Pi Cameras}
+
+\STANDARD{Description}
+{
+	The study \cite{Kersten2024} develops a low-cost photogrammetric 3D measurement system using 24 Raspberry Pi cameras mounted on an aluminium frame. The system captures synchronous images for digitizing small objects, with demonstrated accuracy comparable to commercial laser scanners. Use of turntables for rotational imaging improves coverage and accuracy, enabling cultural heritage digitisation and virtual exhibitions.
+	
+	\bigskip
+	
+	\textbf{Limitation:} Camera calibration stability is a challenge; additional camera setups may improve reliability.
+	
+	\scriptsize{\textbf{Keywords:} Raspberry Pi, photogrammetry, 3D measurement, camera synchronization, cultural heritage, digitisation}
+}
+
+\Mysection{Smart Camera Traps and Computer Vision Improve Detections of Small Fauna}
+
+\STANDARD{Description}
+{
+	The paper \cite{Pestell2025} evaluates smart camera traps built on Raspberry Pi (DeakinCams) employing AI-based motion detection and classification to survey small fauna including ectotherms. Compared with standard camera traps, DeakinCams detected a broader taxonomic range despite lower classification accuracy for some groups, showing promise in enhanced biodiversity monitoring.
+	
+	\bigskip
+	
+	\textbf{Limitation:} Classification performance varies across taxa and false positives, especially for small arthropods, remain problematic.
+	
+	\scriptsize{\textbf{Keywords:} smart camera traps, AI wildlife detection, Raspberry Pi, ectotherms, biodiversity monitoring, computer vision}
+}
+
+
+
+\Mysection{Development of a Photogrammetric 3D Measurement System Using Raspberry Pi Cameras}
+
+\STANDARD{Description}
+{
+	The study \cite{Kersten2024} discusses a system comprising 24 Raspberry Pi cameras for photogrammetric 3D modeling of small objects. It achieves results comparable to commercial scanners, enabling cultural heritage digitization. Emphasis is placed on multi-camera synchronization, calibration, and low-cost accessibility.
+	
+	\bigskip
+	
+	\textbf{Limitation:} Calibration consistency and image overlap remain challenges for extensive use.
+	
+	\scriptsize{\textbf{Keywords:} photogrammetry, Raspberry Pi, 3D modeling, cultural heritage, multi-camera}
+}
+
+\Mysection{Low-Cost Multispectral Sensor Using Raspberry Pi}
+
+\STANDARD{Description}
+{
+	The paper \cite{Belcore2019} details the design and implementation of a low-cost multispectral imaging sensor based on the Raspberry Pi 3, intended for remote sensing applications. The sensor integrates off-the-shelf components to capture multispectral data for environmental monitoring, focusing on agricultural and ecosystem applications. Field trials demonstrate the system's capability for accurate surface reflectance measurements and vegetation analysis in Niger.
+	
+	\bigskip
+	
+	\textbf{Limitation:} Limited spectral bands due to hardware constraints and calibration challenges require ongoing refinement.
+	
+	\scriptsize{\textbf{Keywords:} Raspberry Pi, multispectral sensor, remote sensing, environmental monitoring, agriculture, low cost}
+}
+
+\Mysection{Introduction to Synthetic Data for Video Surveillance}
+
+\STANDARD{Description}
+{
+	The paper \cite{Delussu2024} presents a comprehensive survey on the use of synthetic data in various video surveillance applications within computer vision. It emphasizes the rising importance of synthetic training data to address challenges of real datasets such as manual annotation effort, data imbalance, bias, and privacy concerns. Key surveillance tasks covered include crowd counting, object and pedestrian detection and tracking, behaviour analysis, person re-identification, and face recognition. The work categorizes synthetic data generation methods—such as generative adversarial networks (GANs), diffusion models, computer graphics engines, and image composition—and evaluates multiple synthetic datasets in terms of their effectiveness and application scope.
+	
+	\bigskip
+	
+	\textbf{Contribution:} Provides a detailed taxonomy of synthetic data techniques and an extensive review of their applicability to surveillance-related computer vision tasks, highlighting open issues and future research directions.
+	
+	\scriptsize{\textbf{Keywords:} synthetic data, computer vision, video surveillance, crowd counting, object detection, GAN, diffusion models, dataset}
+}
+\Mysection{Video Streaming with the Raspberry Pi 5}
+
+\STANDARD{Description}
+{
+	The paper \cite{Kilfoyle2025} explores the application of the Raspberry Pi 5 for video streaming purposes, highlighting its hardware-accelerated video encoding capabilities and network performance enhancements. The study evaluates the device's capacity for efficient real-time video transmission, including low latency and improved frame rates compared to previous Raspberry Pi models. Optimizations in bandwidth utilization and multimedia processing are discussed, demonstrating the Raspberry Pi 5's suitability for multimedia streaming projects.
+	
+	\bigskip
+	
+	\textbf{Limitation:} The hardware-specific optimizations require custom configuration and may vary based on the streaming environment.
+	
+	\scriptsize{\textbf{Keywords:} Raspberry Pi 5, video streaming, hardware acceleration, multimedia, network optimization}
+}
+\Mysection{Enhanced Computer Vision Capabilities with Vizy Cam on Raspberry Pi}
+
+\STANDARD{Description}
+{
+	The paper \cite{VizyCam2025} describes advanced computer vision functionalities of the Vizy Cam system built on the Raspberry Pi platform. It highlights real-time object detection, edge AI processing, and integration with diverse sensors. The study demonstrates Vizy Cam’s adaptability for ecological monitoring, security, and automation, focusing on improved accuracy, responsiveness, and ease of deployment thanks to integrated AI pipelines and hardware acceleration.
+	
+	\bigskip
+	
+	\textbf{Limitation:} Constraints include processing limitations of embedded hardware and challenges in deploying large-scale networks due to power and connectivity variability.
+	
+	\scriptsize{\textbf{Keywords:} Vizy Cam, Raspberry Pi, computer vision, edge AI, object detection, sensor integration, ecological monitoring}
+}
+
+
+\Mysection{Integrated Wildlife Monitoring and AI Analysis with Vizy Cam}
+
+\STANDARD{Description}
+{
+	The paper \cite{VizCam2025} describes the design, deployment, and evaluation of the Vizy Cam system for integrated wildlife monitoring. Vizy Cam combines high-quality imaging hardware with embedded AI capabilities on the Raspberry Pi platform to support real-time object detection and classification. The system facilitates remote monitoring with automated data processing, improving the efficiency and scale of ecological studies.
+	
+	\bigskip
+	
+	\textbf{Limitation:} Hardware constraints limit the complexity of in-device AI algorithms, and remote deployments require robust power and network solutions.
+	
+	\scriptsize{\textbf{Keywords:} wildlife monitoring, Vizy Cam, Raspberry Pi, AI deployment, real-time classification, embedded vision}
+}
+
+\Mysection{Evaluation of Low-Cost Raspberry Pi Sensors for Structure-from-Motion Reconstructions of Glacier Calving Fronts}
+
+\STANDARD{Description}
+{
+	The study \cite{Taylor2023} presents a proof-of-concept evaluation of low-cost Raspberry Pi cameras for producing 3D reconstructions of glacier calving fronts using structure-from-motion photogrammetry. Conducted at Fjallsjökull, Iceland, the research compared point clouds generated from Raspberry Pi images to reference clouds produced by an UAV. The results revealed a mean absolute error of 0.301 m with a standard deviation of 0.738 m, demonstrating that Raspberry Pi setups can generate high-resolution, accurate glacier surface models from distances up to 1.5 km. The system offers an affordable, flexible option for glacier monitoring and early warning of hazards like glacial lake outburst floods.
+	
+	\bigskip
+	
+	\textbf{Limitation:} Fixed camera positioning limits the variety of viewing angles, impacting completeness of 3D capture. Environmental factors and power supply in field conditions also pose challenges for deployment.
+	
+	\scriptsize{\textbf{Keywords:} low-cost sensors, Raspberry Pi, photogrammetry, glacier monitoring, structure-from-motion, glacier calving, early warning system}
+}

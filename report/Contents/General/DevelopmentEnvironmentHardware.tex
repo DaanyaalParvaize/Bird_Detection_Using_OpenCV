@@ -1,0 +1,355 @@
+\chapter{Development Environment -- Hardware}
+
+This chapter describes the hardware environment used to execute the Bird Detection
+System. While the source code was developed on a personal computer, the final
+application was deployed and executed on a dedicated embedded device. The hardware
+environment includes the physical device, the operating system, and the steps required
+to install, configure, and verify the system in a reproducible manner.
+
+\section{Hardware Platform}
+
+The Bird Detection System was executed on a \textbf{Raspberry Pi} device. The Raspberry
+Pi is a low-cost, single-board computer that is widely used for embedded and edge-based
+applications. Previous studies have shown that Raspberry Pi devices are suitable for
+real-time object detection and computer vision workloads due to their flexibility and
+Linux-based software support \cite{Dhake:2025,Ghael:2021}.
+
+\section{Operating System Version}
+
+The operating system installed on the Raspberry Pi was:
+\begin{itemize}
+	\item \textbf{Raspberry Pi OS (64-bit)}
+	\item \textbf{Debian Legacy version}
+\end{itemize}
+
+Selecting a stable operating system version is essential to ensure compatibility with
+device drivers, camera interfaces, and machine learning libraries. Prior research
+indicates that appropriate operating system selection improves reliability and
+long-term stability on Raspberry Pi platforms \cite{Mathe:2024}.
+
+\section{System Description}
+
+The Raspberry Pi acts as the execution environment for the Bird Detection System. After
+installation and configuration, it functions as a Linux-based computer capable of
+running Python programs and accessing connected peripherals.
+
+In practical terms, the Raspberry Pi is the device that:
+\begin{itemize}
+	\item runs the Linux operating system,
+	\item executes the bird detection application,
+	\item interfaces with the camera hardware,
+	\item processes and outputs detection results.
+\end{itemize}
+
+Raspberry Pi platforms are widely adopted in embedded computer vision systems and
+real-time detection applications, demonstrating their effectiveness in such scenarios
+\cite{Dhake:2025,Mathe:2024}.
+
+\section{Installation}
+
+The installation process involved preparing a microSD card with the required operating
+system using the official Raspberry Pi software tools. The Raspberry Pi Imager utility
+was downloaded from the official Raspberry Pi software website
+\url{https://www.raspberrypi.com/software/}. This website provides verified tools and
+operating system images for installing Raspberry Pi OS.
+
+Using official software ensures that the operating system image is authentic, up to
+date, and compatible with the Raspberry Pi hardware.
+
+The following steps were performed:
+\begin{enumerate}
+	\item Raspberry Pi Imager was downloaded and installed on the development computer.
+	\item A microSD card was inserted into the computer.
+	\item Raspberry Pi Imager was opened.
+	\item The operating system \textbf{Raspberry Pi OS (64-bit, Debian Legacy)} was selected.
+	\item The operating system was flashed onto the microSD card.
+	\item During installation, user credentials were configured for system access.
+\end{enumerate}
+
+After flashing was completed, the microSD card was inserted into the Raspberry Pi device.
+
+\section{Configuration}
+
+After installation, the Raspberry Pi was configured for first-time use.
+
+The following configuration steps were carried out:
+\begin{itemize}
+	\item Power was supplied to the Raspberry Pi to start the system.
+	\item The device was connected to a local network.
+	\item Hardware interfaces such as the camera were enabled.
+	\item Camera functionality was tested to confirm correct operation.
+\end{itemize}
+
+These steps ensured that the system was operational and that the required hardware
+components were functioning correctly.
+
+\subsection{Network Configuration and Remote Access}
+
+The Raspberry Pi was operated in a headless configuration and accessed remotely over a
+local network. During development and testing, both the Raspberry Pi and the client
+computer were connected to the same network to enable remote access via Virtual Network
+Computing (VNC).
+
+The IP address of the Raspberry Pi is dynamically assigned by the active network. As a
+result, the IP address may change after rebooting the system, reinstalling the operating
+system, or switching to a different network environment. Before establishing a remote
+connection, the current IP address must therefore be determined, for example by using
+the command \texttt{hostname -I} on the Raspberry Pi.
+
+Remote graphical access via VNC is only possible when the Raspberry Pi and the client
+device are connected to the same local network.
+
+\section{First Steps (GUI / UI)}
+
+To interact with the Raspberry Pi graphically, a remote desktop client called VNC Viewer
+was used. VNC Viewer was downloaded from the official RealVNC website at
+\url{https://www.realvnc.com/en-connect/download/viewer/}. This software allows graphical
+access to the Raspberry Pi desktop environment without requiring a directly connected
+monitor, keyboard, or mouse.
+
+The initial interaction involved:
+\begin{itemize}
+	\item Installing VNC Viewer on the client computer.
+	\item Connecting to the Raspberry Pi using its currently assigned IP address.
+	\item Accessing the Raspberry Pi desktop environment remotely.
+	\item Controlling the system using mouse and keyboard input through the VNC interface.
+\end{itemize}
+
+This approach enabled full graphical access to the Raspberry Pi while maintaining a
+headless hardware setup.
+
+
+\section{Virtual Machine inside Virtual Machine}
+
+During system setup and development, the Raspberry Pi operating system was accessed 
+and operated remotely from a Windows-based development computer using a graphical 
+remote desktop connection. Although no hardware-level virtualization was employed, 
+the setup conceptually resembles a ``virtual machine within a virtual machine'' 
+interaction, as the Raspberry Pi OS graphical desktop was rendered and controlled 
+inside a window on the host operating system.
+
+In this configuration, the Raspberry Pi runs \textbf{Raspberry Pi OS (64-bit)} natively 
+on its hardware, while the Windows system acts purely as a client that visualizes and 
+interacts with the remote Linux desktop. The graphical user interface of the Raspberry 
+Pi is transmitted over the network using the Virtual Network Computing (VNC) protocol, 
+and displayed within the VNC Viewer application on Windows.
+
+This approach enables headless operation of the Raspberry Pi, meaning that no 
+dedicated monitor, keyboard, or mouse needs to be physically connected to the device. 
+Instead, all configuration, development, and execution steps can be performed remotely 
+through the VNC session. Such remote-access setups are widely used in embedded and 
+edge-computing environments to simplify development and reduce hardware dependencies 
+\cite{Mathe:2024,Jolles:2021}.
+
+From a conceptual perspective, the Windows operating system hosts the VNC Viewer 
+application, which displays the full Raspberry Pi desktop environment as a graphical 
+window. Within this window, the Raspberry Pi OS behaves like an isolated execution 
+environment, even though it is running directly on physical hardware rather than a 
+hypervisor-based virtual machine. This layered interaction model provides many of the 
+practical benefits of virtualization—such as isolation, remote control, and ease of 
+management—without the computational overhead associated with true virtual machines 
+\cite{Gamess:2025}.
+
+Using VNC-based remote access also improves development efficiency, as it allows 
+simultaneous monitoring of the Raspberry Pi system state, execution of Python scripts, 
+and visualization of camera output from the development computer. This setup proved 
+particularly effective during iterative testing and debugging of the bird recognition 
+application, where frequent interaction with the Raspberry Pi desktop environment was 
+required.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		node distance=2.2cm,
+		every node/.style={
+			draw,
+			rectangle,
+			rounded corners,
+			align=center,
+			minimum width=4.2cm,
+			minimum height=1.1cm
+		}
+		]
+		
+		% Nodes
+		\node (windows) {Windows Operating System\\(Development Computer)};
+		\node (vncviewer) [below of=windows] {VNC Viewer Application};
+		\node (network) [below of=vncviewer] {LAN / Network Connection};
+		\node (vncserver) [below of=network] {VNC Server};
+		\node (pios) [below of=vncserver] {Raspberry Pi OS\\(Native Execution)};
+		\node (hardware) [below of=pios] {Raspberry Pi Hardware};
+		
+		% Arrows
+		\draw[->] (windows) -- (vncviewer);
+		\draw[->] (vncviewer) -- (network);
+		\draw[->] (network) -- (vncserver);
+		\draw[->] (vncserver) -- (pios);
+		\draw[->] (pios) -- (hardware);
+		
+	\end{tikzpicture}
+	\caption{Conceptual representation of Raspberry Pi OS accessed remotely via VNC, creating a virtualized interaction layer within the Windows environment}
+\end{figure}
+
+
+
+\section{Program Execution and File Transfer}
+
+For transferring project files from the development computer to the Raspberry Pi, the
+WinSCP file transfer tool was used. WinSCP was downloaded from its official website at
+\url{https://winscp.net/eng/download.php}. This tool provides a graphical interface for
+secure file transfer using standard network protocols.
+
+The following steps were performed:
+\begin{itemize}
+	\item Establishing a secure file transfer connection using WinSCP.
+	\item Creating a dedicated project directory on the Raspberry Pi.
+	\item Transferring the trained machine learning model file.
+	\item Transferring the \texttt{labels.txt} file.
+	\item Transferring the main Python application script (\texttt{main.py}).
+\end{itemize}
+
+Successful file transfer confirmed that the system was ready to execute the application.
+
+
+\section{Windows SCP}
+
+For transferring project files between the Windows-based development computer and the 
+Raspberry Pi device, the Secure Copy Protocol (SCP) was used via the \textbf{WinSCP} 
+application. SCP is a secure file transfer mechanism built on top of the Secure Shell 
+(SSH) protocol, enabling encrypted data exchange between networked systems. This approach 
+is commonly used in embedded Linux environments to ensure reliable and secure deployment 
+of application files \cite{Hosny:2023}.
+
+In the project setup, the Raspberry Pi operated as a remote Linux host running 
+Raspberry Pi OS, while the Windows system acted as the client. WinSCP provided a 
+graphical interface that simplified file transfer operations without requiring 
+command-line interaction. Once an SSH connection was established using the Raspberry 
+Pi’s IP address and login credentials, the file system of the Raspberry Pi became 
+accessible directly from the Windows environment.
+
+The SCP-based workflow was used to transfer all essential deployment artifacts, 
+including:
+\begin{itemize}
+	\item the optimized TensorFlow Lite model file (\texttt{model.tflite}),
+	\item the label mapping file (\texttt{labels.txt}),
+	\item Python source files implementing the inference and monitoring logic,
+	\item configuration and supporting resource files.
+\end{itemize}
+
+This method ensured that files created or updated during development could be 
+consistently synchronized with the embedded system. Using SCP also reduces the risk 
+of file corruption during transfer, as the protocol guarantees data integrity and 
+confidentiality through encrypted communication channels \cite{UsingNAS:2025}.
+
+From a deployment perspective, Windows SCP usage supports a clear separation between 
+development and execution environments. The development computer remains responsible 
+for code editing and model preparation, while the Raspberry Pi serves as the execution 
+platform. Such separation is a widely recommended practice in embedded and edge-AI 
+projects, as it improves reproducibility and simplifies debugging \cite{GamessEvaluation:2025}.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		node distance=2.5cm,
+		box/.style={
+			draw,
+			rectangle,
+			rounded corners,
+			align=center,
+			minimum width=3.8cm,
+			minimum height=1.1cm
+		},
+		file/.style={
+			draw,
+			rectangle,
+			dashed,
+			align=center,
+			minimum width=3.6cm,
+			minimum height=0.9cm
+		}
+		]
+		
+		% Windows side
+		\node[box] (win) {Windows PC\\Development Environment};
+		\node[file, below of=win] (files) {Model \& Code Files\\\texttt{model.tflite, main.py, labels.txt}};
+		
+		% Transfer
+		\node[box, right of=win, xshift=3.5cm] (scp) {WinSCP\\Secure Copy (SCP)};
+		\node[box, below of=scp] (ssh) {Encrypted SSH Channel};
+		
+		% Raspberry Pi side
+		\node[box, right of=scp, xshift=3.5cm] (pi) {Raspberry Pi OS\\Execution Environment};
+		\node[file, below of=pi] (deploy) {Project Directory\\Deployed Application};
+		
+		% Arrows
+		\draw[->] (files) -- (scp);
+		\draw[->] (scp) -- node[above] {SCP Transfer} (ssh);
+		\draw[->] (ssh) -- (pi);
+		\draw[->] (pi) -- (deploy);
+		
+		% Boundary
+		\draw[dashed] ($(win.north west)+(-0.5,0.6)$) rectangle ($(ssh.south east)+(0.5,-0.6)$);
+		\node at ($(scp.north)+(0,1.1)$) {\small Secure Network Boundary};
+		
+	\end{tikzpicture}
+	\caption{Windows-to-Raspberry Pi file deployment using SCP over an encrypted SSH connection}
+\end{figure}
+
+
+Overall, the use of SCP via WinSCP provided a reliable, secure, and user-friendly 
+mechanism for deploying updated models and application code to the Raspberry Pi. This 
+file transfer strategy integrates seamlessly with the headless and remote-access setup 
+used in the project and supports efficient iterative development of the bird 
+recognition system.
+
+
+\section{System Verification}
+
+To verify correct system operation, a simple command was executed in the Linux terminal:
+\begin{verbatim}
+	echo "Hello World"
+\end{verbatim}
+
+This command confirmed that:
+\begin{itemize}
+	\item the Linux operating system was running correctly,
+	\item the terminal interface was functional,
+	\item the hardware environment was ready for application execution.
+\end{itemize}
+
+After this verification step, the Raspberry Pi was considered fully prepared to run the
+Bird Detection System.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		node distance=2.3cm,
+		every node/.style={
+			draw,
+			rectangle,
+			rounded corners,
+			align=center,
+			minimum width=3.8cm,
+			minimum height=1.1cm,
+			font=\small
+		}
+		]
+		\node[fill=blue!10] (pc) {Development Computer\\(Windows)};
+		\node[fill=green!10, below of=pc] (imager) {Raspberry Pi Imager\\Flash OS to microSD};
+		\node[fill=green!15, below of=imager] (sd) {microSD Card\\Raspberry Pi OS\\64-bit (Debian Legacy)};
+		\node[fill=orange!15, below of=sd] (pi) {Raspberry Pi\\Linux Execution Device};
+		\node[fill=yellow!20, below of=pi] (network) {Network Connection\\Dynamic IP Address};
+		\node[fill=purple!10, below of=network] (vnc) {VNC Viewer\\Remote Desktop GUI};
+		\node[fill=purple!15, below of=vnc] (files) {WinSCP\\Transfer Model \& Code};
+		\node[fill=red!10, below of=files] (ready) {System Ready\\for Bird Detection};
+		
+		\draw[->] (pc) -- (imager);
+		\draw[->] (imager) -- (sd);
+		\draw[->] (sd) -- (pi);
+		\draw[->] (pi) -- (network);
+		\draw[->] (network) -- (vnc);
+		\draw[->] (vnc) -- (files);
+		\draw[->] (files) -- (ready);
+	\end{tikzpicture}
+	\caption{Workflow of the Hardware Development Environment for the Bird Detection System}
+\end{figure}

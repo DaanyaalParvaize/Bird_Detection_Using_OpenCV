@@ -1,0 +1,49 @@
+%%%
+%
+% $Autor: Wings $
+% $Date: 2024-10-31 11:15:45Z $
+% $File: file.tex $
+% $Version: 1 $
+%
+% Project: 
+%
+%%%
+
+
+\chapter{Application}
+
+\section{Bird Recognition}
+
+The NABirds dataset is designed for \textit{fine-grained visual categorization (FGVC)}, a subfield of computer vision focused on distinguishing categories with subtle inter-class differences, such as differentiating a ``Herring Gull'' from a ``Ring-billed Gull'' \cite{berg2014birdsnap}. Its high-quality annotations and hierarchical labeling make it particularly suitable for ecological monitoring, enabling automated identification of bird species in natural habitats to support population tracking, migration analysis, and conservation efforts \cite{wah2019bird}.
+
+In the context of the Vizy Cam project, the dataset facilitates real-time species recognition that drives a decision logic system:
+\begin{itemize}
+	\item Green light + beep: bird species recognized
+	\item Red light + beep: bird species not recognized
+\end{itemize}
+
+Such a system can be extended to automated bird feeders targeting specific species, research stations that log species presence autonomously, or urban biodiversity monitoring platforms that record species distribution patterns in metropolitan environments \cite{vanhorn2015building}.
+
+From a technical perspective, images captured by Vizy Cam are preprocessed to match the resolution, aspect ratio, and annotation standards of the NABirds dataset. Models trained on NABirds commonly utilize convolutional neural network architectures (e.g., ResNet50, EfficientNet-B0), data augmentation to handle environmental variability, and fine-grained loss functions such as focal loss or triplet loss to enhance discrimination among visually similar species. The recognition output is mapped to a binary signaling system and can also be logged for long-term ecological studies \cite{berg2014birdsnap}.
+
+
+\begin{figure}[h!]
+	\centering
+	\begin{tikzpicture}[node distance=1.2cm]
+		
+		% Nodes using your predefined styles
+		\node[startstop, align=center] (input) {Camera Image};
+		\node[process, below=of input, align=center] (pre) {Preprocessing\\(Resize, Normalize, Augment)};
+		\node[process, below=of pre, align=center] (model) {CNN Model\\(ResNet50 / EfficientNet)};
+		\node[decision, below=of model, align=center] (decision) {Decision Logic\\Green / Red Light};
+		\node[process, right=of model, xshift=4cm, align=center] (log) {Logging \& Monitoring};
+		
+		% Arrows
+		\draw[arrow] (input) -- (pre);
+		\draw[arrow] (pre) -- (model);
+		\draw[arrow] (model) -- (decision);
+		\draw[arrow] (model.east) -- ++(2,0) -- (log.west);
+	\end{tikzpicture}
+	\caption{Compact workflow of fine-grained bird recognition with Vizy Cam using NABirds dataset.}
+	\label{fig:vizycam_workflow}
+\end{figure}

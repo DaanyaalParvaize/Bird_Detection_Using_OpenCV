@@ -1,0 +1,112 @@
+%%%%%%%%%%%%
+%
+% $Autor: Meenakshi Jana $
+% $Datum: \today $
+% $Pfad: ListOfParts.tex $
+% $Version: 4252 $
+% !TeX spellcheck = en_GB/de_DE
+% !TeX encoding = utf8
+% !TeX root = manual 
+%
+%%%%%%%%%%%%
+
+\chapter{List of Parts and Hardware Components}
+
+This chapter provides an overview of the hardware components used in the 
+\textbf{Bird Detection System (VizyCam Project)}.  
+Each component plays a specific role in enabling image acquisition, local 
+machine learning inference, and remote operation of the system.
+
+The system is implemented as a \textbf{prototype embedded vision setup} based on 
+a Raspberry Pi platform. It requires initial configuration and assembly before 
+operation. Once configured, the system is capable of detecting birds locally 
+using a TensorFlow Lite model.
+
+\bigskip
+
+\section{Hardware Components Used}
+
+\begin{table}[h!]
+	\centering
+	\renewcommand{\arraystretch}{1.8}
+	\begin{tabular}{|p{4.2cm}|p{7.8cm}|p{1.6cm}|}
+		\hline
+		\textbf{Component} & \textbf{Description and Function} & \textbf{Quantity} \\
+		\hline
+		
+		\textbf{Raspberry Pi 5} 
+		& Serves as the main processing unit. Executes the operating system, Python code, and TensorFlow Lite inference pipeline. 
+		& 1 \\
+		\hline
+		
+		\textbf{Raspberry Pi HQ Camera (IMX477)} 
+		& Captures high-resolution images and video frames used for bird detection and classification. 
+		& 1 \\
+		\hline
+		
+		\textbf{M.2 AI HAT} 
+		& Provides optional hardware acceleration support for machine learning inference. 
+		& 1 \\
+		\hline
+		
+		\textbf{MicroSD Card (32--128 GB)} 
+		& Contains the Raspberry Pi OS, application code, and captured data. 
+		& 1 \\
+		\hline
+		
+		\textbf{Ethernet Cable (Cat 5/6)} 
+		& Enables a wired network connection for remote access using SSH and VNC. 
+		& 1 \\
+		\hline
+		
+		\textbf{USB-C Power Supply (5 V, 5 A)} 
+		& Supplies stable power to the Raspberry Pi during continuous operation. 
+		& 1 \\
+		\hline
+		
+		\textbf{Tripod or Fixed Mount} 
+		& Used to position the camera at a stable angle toward the observation area. 
+		& 1 \\
+		\hline
+	\end{tabular}
+	\caption{Hardware components used in the Bird Detection System}
+\end{table}
+
+\bigskip
+
+\section{System Composition Overview}
+
+\begin{figure}[h!]
+	\centering
+	\begin{tikzpicture}[
+		every node/.style={font=\sffamily, align=center},
+		block/.style={rectangle, draw=blue!70, fill=yellow!25, rounded corners, minimum width=3.8cm, minimum height=1.0cm},
+		node distance=2.4cm
+		]
+		% Central node
+		\node[block, fill=orange!30] (pi) {\textbf{Raspberry Pi 5}\\(Processing Unit)};
+		
+		% Surrounding components
+		\node[block, above left=of pi] (camera) {HQ Camera\\(IMX477)};
+		\node[block, above right=of pi] (power) {Power Supply\\(5 V / 5 A)};
+		\node[block, below left=of pi] (ethernet) {Ethernet\\(SSH / VNC)};
+		\node[block, below right=of pi, fill=green!20] (ai) {TensorFlow Lite\\Model};
+		
+		% Connections
+		\draw[->, thick] (camera) -- (pi);
+		\draw[->, thick] (power) -- (pi);
+		\draw[->, thick] (ethernet) -- (pi);
+		\draw[->, thick] (ai) -- (pi);
+		
+		% Title
+		\node[above=5cm of pi, font=\bfseries\large] {Bird Detection System Hardware Overview};
+	\end{tikzpicture}
+\end{figure}
+
+\bigskip
+
+The listed components together form a complete embedded vision system suitable 
+for experimental bird detection and monitoring.  
+An external computer is required only during setup and testing, primarily for 
+remote access via SSH and VNC. Once configured, the system is capable of running 
+the detection pipeline autonomously.

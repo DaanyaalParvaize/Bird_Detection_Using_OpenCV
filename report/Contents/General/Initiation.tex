@@ -1,0 +1,70 @@
+\chapter{Overview of System Setup and Operating Modes}
+
+This chapter provides a comprehensive overview of the system setup process and explains the operating modes used during configuration and deployment of the Raspberry Pi–based bird recognition system. The focus is on documenting a reproducible setup procedure and clearly distinguishing between initial system configuration and the final deployed operating mode.
+
+\section{Purpose of the System}
+The system integrates the following hardware and software components to form a complete edge-AI platform:
+\begin{itemize}
+	\item Raspberry Pi 5 as the central processing unit,
+	\item Raspberry Pi High Quality (HQ) Camera for image acquisition,
+	\item M.2 AI HAT for hardware-accelerated machine learning inference,
+	\item Raspberry Pi OS (64-bit) and essential software libraries.
+\end{itemize}
+
+The primary purpose of the system is to capture images from the attached camera, execute machine-learning inference locally on the device, and operate as a fully autonomous edge-AI unit. All processing is performed on-device, eliminating dependency on cloud services and enabling low-latency, privacy-preserving operation suitable for real-world deployment scenarios such as wildlife monitoring and automated observation systems.
+
+\section{Operating Modes}
+
+Although the final system operates in a single deployed configuration, the setup and development process can be logically divided into two operating modes based on functionality and user interaction.
+
+\subsection{Basic Mode (Initial System Setup)}
+Basic Mode refers to the initial configuration phase of the Raspberry Pi, during which the operating system and fundamental system settings are established. This mode emphasizes simplicity, reproducibility, and reliability:
+\begin{itemize}
+	\item The operating system is installed using the Raspberry Pi Imager utility,
+	\item User credentials, hostname, and network settings are configured during the flashing process,
+	\item The process requires minimal prior Linux knowledge and ensures consistent setup across devices.
+\end{itemize}
+
+This mode is primarily used once during system initialization and serves as the foundation for subsequent development. It ensures that the Raspberry Pi OS is correctly installed and that the device is accessible over the network for further configuration.
+
+\subsection{Developer Mode (Deployed Configuration)}
+Developer Mode represents the final operational state of the system and was used throughout development, testing, and deployment. In this mode, the system operates in a headless configuration without a directly connected display:
+\begin{itemize}
+	\item Access is performed remotely via Ethernet and Virtual Network Computing (VNC),
+	\item Full command-line and graphical access to the Raspberry Pi OS environment is available,
+	\item Python scripts, trained models, and configuration files can be modified directly on the device.
+\end{itemize}
+
+This mode enables advanced customization, automation, and debugging. It supports continuous execution of the image acquisition and inference pipeline, allowing the system to operate autonomously once started. Developer Mode also facilitates efficient integration of the camera, TensorFlow Lite inference, AI HAT acceleration, and GPIO-based control logic.
+
+Overall, this structured approach to system setup ensures a clear separation between initial configuration and operational deployment, improving maintainability, reproducibility, and clarity of system behavior in real-world use.
+
+\subsection{Development and Deployment Environments}
+
+The system was intentionally designed with a clear separation between development and deployment environments to support structured engineering, reproducibility, and operational stability. Each environment serves a distinct purpose within the project lifecycle and is optimized for its respective constraints.
+
+During the development phase, the system was operated in an interactive configuration that allowed rapid experimentation, debugging, and validation. In this mode, components such as camera access, inference logic, and logging mechanisms were executed manually, enabling fine-grained inspection of intermediate outputs and system behavior.
+
+In contrast, the deployment phase targets continuous and autonomous operation on the Raspberry Pi platform. The deployed configuration emphasizes reliability, minimal user intervention, and long-term stability. Execution is automated using system-level services, and all outputs are logged persistently to support monitoring and post-hoc analysis.
+
+Table~\ref{tab:dev-deploy-comparison} summarizes the key differences between development and deployment environments.
+
+\begin{table}[h]
+	\centering
+	\caption{Comparison between Development and Deployment Environments}
+	\label{tab:dev-deploy-comparison}
+	\begin{tabular}{|l|l|l|}
+		\hline
+		\textbf{Aspect} & \textbf{Development Environment} & \textbf{Deployment Environment} \\
+		\hline
+		Execution Style & Manual, interactive & Automated, service-based \\
+		Primary Goal & Experimentation and validation & Continuous operation \\
+		Model Format & TensorFlow (training-ready) & TensorFlow Lite (optimized) \\
+		Logging & Console-based, temporary & File-based, persistent \\
+		Stability Focus & Functional correctness & Long-term robustness \\
+		User Interaction & Developer-driven & Fully autonomous \\
+		\hline
+	\end{tabular}
+\end{table}
+
+

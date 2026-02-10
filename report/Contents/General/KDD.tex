@@ -1,0 +1,98 @@
+\chapter{KDD-Oriented Application Development}
+
+This part illustrates the application development phase of the bird recognition system from a Knowledge Discovery in Databases (KDD) perspective. The focus is placed on data transformation, data mining, model configuration, training methodology, runtime input handling, interpretation of results, and system outputs. The proposed pipeline is designed for real-time execution on embedded hardware while maintaining robustness, reproducibility, and scientific validity.
+
+The structure of this chapter follows the Knowledge Discovery in Databases (KDD) paradigm, which defines a systematic progression from data preparation and transformation to data mining and interpretation. Such structured workflows are widely adopted in applied machine learning and engineering systems to ensure reproducibility, robustness, and traceability of results \cite{ShuYeKnowledgeDiscovery,Llatas2021KDD,Schroeer2020CRISPDMSLR}.
+
+
+
+\section{Data Transformation}
+
+Within the KDD framework, data transformation represents the final preparation stage before model learning and inference. In this project, data transformation is designed to ensure compatibility with convolutional neural networks, robustness against environmental variability, and consistency between training and deployment environments.
+
+All image samples are transformed to a fixed spatial resolution of $224 \times 224$ pixels with three color channels (RGB). This resolution directly matches the input requirements of the MobileNetV2 architecture used as the backbone of the classification model. Enforcing a uniform input shape ensures stable tensor dimensions, predictable memory usage, and efficient batch processing.
+
+During training, data augmentation is applied within the model pipeline using TensorFlow preprocessing layers. The applied transformations include random horizontal flipping, random rotation with a factor of $0.1$, and random zoom with a factor of $0.1$. These augmentations introduce controlled variability in pose, orientation, and scale, improving the model’s ability to generalize to real-world camera conditions. Augmentation is applied exclusively during training and validation and is automatically disabled during inference.
+
+Pixel-level normalization is performed using the \texttt{mobilenet\_v2.preprocess\_input} function, ensuring that input values conform to the numerical distribution expected by the pretrained MobileNetV2 feature extractor. This normalization step accelerates convergence and stabilizes training.
+
+At deployment time, data transformation is intentionally minimal. Each camera frame is resized to the required input resolution and cast to the input tensor data type expected by the TensorFlow Lite interpreter. No augmentation or stochastic transformations are applied during inference, ensuring deterministic and low-latency runtime behavior on the embedded platform.
+
+\section{Data Mining}
+
+The data mining phase corresponds to supervised multi-class image classification applied to fine-grained bird species recognition under embedded hardware constraints. The objective is to extract discriminative visual features from camera frames and assign each frame to one of the predefined bird species classes.
+
+The mining task is formulated as a probabilistic classification problem. Each input image is processed independently and passed through a trained TensorFlow Lite model, which produces a softmax probability distribution over all supported bird species classes.
+
+The final classification decision is obtained by selecting the class with the highest predicted probability using an argmax operation. To reduce false positives in ambiguous or low-quality frames, a confidence-based decision mechanism is applied. If the maximum predicted confidence is below a threshold of $0.6$, the frame is classified as ``No bird''. This rejection mechanism improves robustness in real-world deployment scenarios where background clutter, motion blur, or lighting variations may be present.
+
+The system does not employ explicit object detection or bounding-box regression models. Instead, a fixed central region of interest is used solely as a visual reference during live display. This design choice significantly reduces computational complexity while preserving real-time performance on the Raspberry Pi platform.
+
+\section{Hyperparameters}
+
+The classification model is based on the MobileNetV2 architecture pretrained on the ImageNet dataset. The base network is extended with a lightweight classification head consisting of global average pooling, dropout, and a dense softmax layer.
+
+\subsection{Model Hyperparameters}
+\begin{itemize}
+	\item Input shape: $(224, 224, 3)$
+	\item Base model: MobileNetV2 (ImageNet pretrained)
+	\item Dropout rate: $0.2$
+	\item Output layer: Dense softmax layer (13 classes)
+\end{itemize}
+
+\subsection{Training Hyperparameters}
+
+Training is performed in two stages to balance convergence stability and fine-grained feature adaptation.
+
+\subsubsection{Stage 1: Frozen Feature Extractor}
+\begin{itemize}
+	\item Trainable layers: Classification head only
+	\item Optimizer: Adam
+	\item Learning rate: $1 \times 10^{-3}$
+	\item Maximum epochs: 30
+	\item Early stopping patience: 12
+\end{itemize}
+
+\subsubsection{Stage 2: Fine-Tuning}
+\begin{itemize}
+	\item Trainable layers: Top 20 layers of MobileNetV2
+	\item Optimizer: Adam
+	\item Learning rate: $1 \times 10^{-5}$
+	\item Maximum epochs: 170
+	\item Learning rate reduction on plateau
+	\item Early stopping patience: 20
+\end{itemize}
+
+\subsection{Data Parameters}
+\begin{itemize}
+	\item Batch size: 16
+	\item Training/validation split: 80/20
+	\item Loss function: Sparse categorical cross-entropy
+	\item Evaluation metric: Accuracy
+\end{itemize}
+
+\section{Input}
+
+At runtime, the system receives image data directly from the Raspberry Pi High Quality Camera using the PiCamera2 interface. Frames are captured in RGB888 format at a resolution of $640 \times 480$ pixels.
+
+Each captured frame is resized to $224 \times 224$ pixels and reshaped into a single-batch tensor of shape $(1, 224, 224, 3)$ before inference. Inference is performed on individual frames in a continuous loop, enabling near real-time responsiveness while maintaining low computational overhead.
+
+\section{Training}
+
+Model training is conducted using TensorFlow and Keras in a desktop-based development environment. Image data are loaded from a directory-based dataset structure that enables automatic label inference and efficient batching.
+
+After training, the optimized model is converted into TensorFlow Lite format to support execution on resource-constrained embedded hardware. Floating-point precision is retained to ensure compatibility with the Raspberry Pi inference environment. A corresponding label file is generated to maintain a deterministic mapping between output indices and bird species names during deployment.
+
+\section{Interpretation}
+
+The model produces a softmax probability vector representing the likelihood of each supported bird species. Interpretation follows a single-label decision paradigm, where only the class with the highest predicted confidence is considered.
+
+No post-hoc explainability techniques are applied in the deployed system. This design choice prioritizes real-time performance, low computational complexity, and operational reliability over interpretability methods that are more suitable for offline analysis.
+
+\section{Output}
+
+The system generates multiple forms of output during operation. Visual output is provided through a live camera feed displaying the predicted class label and confidence score. A fixed central bounding box is overlaid on the display to provide a simple visual reference for localization.
+
+For persistent storage, frames that meet the confidence threshold are saved locally with timestamp-based filenames. In addition, all inference results are appended to a structured log file containing the timestamp, predicted confidence, predicted label, classification status, and associated image filename if available.
+
+Although the software architecture includes logic for hardware-based indicators, no external signaling hardware is implemented in the current system configuration. This architectural decision preserves extensibility for future enhancements without impacting the current deployment.

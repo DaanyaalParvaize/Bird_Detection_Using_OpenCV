@@ -1,0 +1,105 @@
+\chapter{Networking and Connectivity}
+
+The Raspberry Pi 5 offers robust networking capabilities suitable for industrial, IoT, and development environments. With high-speed wired and wireless interfaces, developers can build connected applications ranging from data acquisition systems to AI-powered edge devices. This chapter details the available connectivity options, recommended configurations, and best practices.
+
+\section{Wired Networking}
+
+\subsection{Gigabit Ethernet}
+\begin{itemize}
+	\item Full Gigabit Ethernet port supporting 10/100/1000 Mbps speeds.
+	\item Compatible with standard RJ45 cables; supports auto-negotiation and auto-MDIX.
+	\item Recommended for high-bandwidth applications, such as media streaming, large dataset transfers, or server deployments.
+	\item Supports Wake-on-LAN and VLAN tagging for advanced network setups.
+\end{itemize}
+
+\section{Wireless Networking}
+
+\subsection{Wi-Fi}
+\begin{itemize}
+	\item Dual-band 802.11ac Wi-Fi (2.4 GHz \& 5 GHz).
+	\item Supports WPA2/WPA3 security standards.
+	\item Ideal for IoT, robotics, and edge computing where cabling is inconvenient.
+	\item Developers can leverage \texttt{wpa\_supplicant} or NetworkManager for programmatic control.
+\end{itemize}
+
+\subsection{Bluetooth}
+\begin{itemize}
+	\item Bluetooth 5.0, offering improved range and throughput over previous versions.
+	\item Supports BLE (Bluetooth Low Energy) for low-power peripherals.
+	\item Can be used for device-to-device communication, sensor integration, and wireless control applications.
+\end{itemize}
+
+\section{Peripheral Connectivity}
+
+\subsection{USB Interfaces}
+\begin{itemize}
+	\item 2 × USB 3.0 ports for high-speed peripherals (\texttt{SSD}, cameras, external NICs).
+	\item 2 × USB 2.0 ports for keyboards, mice, and low-bandwidth devices.
+	\item USB-C for power delivery and peripheral expansion.
+\end{itemize}
+
+\subsection{GPIO, I2C, SPI, UART}
+\begin{itemize}
+	\item 40-pin GPIO header for digital input/output.
+	\item Supports I2C, SPI, and UART protocols for sensor and peripheral integration.
+	\item Ideal for custom electronics, robotics, and industrial control systems.
+\end{itemize}
+
+\section{Display and Camera Interfaces}
+\begin{itemize}
+	\item Dual micro-HDMI outputs supporting up to 4K @ 60 fps.
+	\item Dual MIPI CSI camera interfaces for high-resolution cameras.
+	\item MIPI DSI interface for compatible touchscreens and display modules.
+\end{itemize}
+
+\section{Best Practices for Developers}
+\begin{todolist}
+	\item Use wired Ethernet for critical data transfer and high reliability.
+	\item Secure wireless networks using WPA3 or VPN tunnels.
+	\item Avoid mixing high-power USB devices without a powered hub.
+	\item Use level shifters or voltage protection when connecting GPIO to external electronics.
+	\item Document pin assignments and network configurations for reproducibility.
+\end{todolist}
+
+
+\section{Connectivity Overview}
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		box/.style={draw, rounded corners, minimum width=2.2cm, minimum height=0.8cm, align=center, font=\footnotesize},
+		arrow/.style={->, thick, >=stealth},
+		node distance=1.2cm
+		]
+		
+		% Central Pi
+		\node[box=blue!20] (pi) {Raspberry Pi 5};
+		
+		% Wired
+		\node[box=green!20, above left=2.5cm and 2cm of pi] (eth) {Gigabit Ethernet};
+		
+		% Wireless
+		\node[box=orange!20, above right=2.5cm and 2cm of pi] (wifi) {Wi-Fi 802.11ac};
+		\node[box=orange!20, right=of wifi] (bt) {Bluetooth 5.0};
+		
+		% USB
+		\node[box=purple!20, below right=2.5cm and 1.5cm of pi] (usb3) {USB 3.0};
+		\node[box=purple!20, below=of usb3] (usb2) {USB 2.0};
+		
+		% GPIO & Protocols
+		\node[box=red!20, below left=2.5cm and 1.5cm of pi] (gpio) {GPIO 40-pin \\ I2C, SPI, UART};
+		
+		% Display & Camera
+		\node[box=cyan!20, above=2cm of pi] (disp) {Dual HDMI / DSI / CSI Cameras};
+		
+		% Arrows
+		\draw[arrow] (pi.north) -- (disp.south);
+		\draw[arrow] (pi.north west) -- (eth.south east);
+		\draw[arrow] (pi.north east) -- (wifi.south west);
+		\draw[arrow] (pi.north east) -- (bt.south west);
+		\draw[arrow] (pi.south east) -- (usb3.north west);
+		\draw[arrow] (usb3.south) -- (usb2.north);
+		\draw[arrow] (pi.south west) -- (gpio.north east);
+		
+	\end{tikzpicture}
+	\caption{Raspberry Pi 5 Networking and Peripheral Connectivity Overview}
+\end{figure}

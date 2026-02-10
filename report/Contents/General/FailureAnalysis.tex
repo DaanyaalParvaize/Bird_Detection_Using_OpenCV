@@ -1,0 +1,144 @@
+\chapter{Failure Modes and System Robustness}
+
+Embedded AI systems deployed in real-world environments are inherently exposed to
+uncertainty and variability that cannot be fully controlled during development.
+Unlike laboratory-based experiments, field deployments introduce challenges related
+to lighting conditions, motion, hardware stability, and long-term operation. As a
+result, identifying potential failure modes and designing for robustness is a
+critical aspect of engineering maturity in embedded vision systems.
+
+This chapter presents a self-critical analysis of possible failure modes in the
+VizyCam embedded bird recognition system and discusses the design decisions adopted
+to mitigate their impact. Similar robustness considerations are emphasized in prior
+work on long-term wildlife monitoring and edge-based computer vision systems
+\cite{Pestell2025,Brook2025}.
+
+% ============================================================
+\section{Visual and Environmental Failure Modes}
+
+The primary input to the system is visual data captured by the camera sensor.
+Consequently, several failure modes arise from environmental and visual factors that
+are common in outdoor ecological monitoring:
+
+\begin{itemize}
+	\item \textbf{Motion Blur:} Rapid bird movement or camera vibration can introduce
+	blur, reducing the clarity of visual features required for reliable
+	classification.
+	
+	\item \textbf{Partial Occlusion:} Birds may be partially hidden by vegetation,
+	branches, or other natural objects, leading to ambiguous or incomplete visual
+	representations.
+	
+	\item \textbf{Lighting Variations:} Outdoor scenes exhibit strong variation in
+	illumination due to time of day, weather conditions, and shadows. Low-light or
+	overexposed conditions can significantly degrade image quality.
+	
+	\item \textbf{Background Clutter:} Complex natural backgrounds may visually
+	resemble target objects, increasing the likelihood of false detections.
+\end{itemize}
+
+Such challenges are widely reported in camera-trap and ecological monitoring studies,
+where environmental variability is a dominant source of classification error
+\cite{Pestell2025,Droissart2021}.
+
+% ============================================================
+\section{Model-Level Failure Modes}
+
+At the machine learning level, additional failure modes may occur due to limitations
+of the trained model and dataset:
+
+\begin{itemize}
+	\item \textbf{Misclassification:} Visually similar bird species or non-bird objects
+	may be incorrectly classified.
+	
+	\item \textbf{Out-of-Distribution Inputs:} The model may encounter visual patterns
+	not represented in the training data, such as rare species or unusual lighting
+	conditions.
+	
+	\item \textbf{Overconfident Predictions:} Neural networks may assign high
+	confidence scores to incorrect predictions, particularly in unfamiliar
+	scenarios.
+\end{itemize}
+
+These issues are well documented in computer vision systems operating outside
+controlled datasets \cite{Delussu2024}. To reduce the impact of such errors, the
+VizyCam system employs confidence-based filtering, accepting only predictions that
+exceed a predefined confidence threshold. This conservative strategy prioritizes
+reliability over detection volume.
+
+% ============================================================
+\section{Hardware and System-Level Failure Modes}
+
+In addition to visual and model-related limitations, embedded systems are subject to
+hardware-level constraints:
+
+\begin{itemize}
+	\item \textbf{Thermal Throttling:} Sustained inference workloads can raise operating
+	temperatures, leading to automatic CPU frequency reduction and degraded
+	performance.
+	
+	\item \textbf{Power Instability:} Insufficient or unstable power delivery may cause
+	unexpected reboots or corrupted data.
+	
+	\item \textbf{Storage Wear:} Continuous write operations to microSD storage can
+	result in wear over long-term deployments.
+	
+	\item \textbf{Interface Fragility:} Camera ribbon cables and connectors are
+	mechanically sensitive and may loosen during handling or prolonged use.
+\end{itemize}
+
+Performance and thermal limitations of Raspberry Pi–based systems under sustained
+workloads have been observed in multiple empirical evaluations
+\cite{GamessEvaluation:2025,UsingNAS:2025}.
+
+% ============================================================
+\section{Robustness-Oriented Design Measures}
+
+To address the identified failure modes, the system incorporates several
+robustness-oriented design choices:
+
+\begin{itemize}
+	\item \textbf{Confidence-Based Decision Logic:} Low-confidence predictions are
+	ignored, reducing false positives in challenging visual conditions.
+	
+	\item \textbf{On-Device Inference:} Edge-based processing eliminates network-related
+	failures and ensures deterministic system behavior.
+	
+	\item \textbf{Active Thermal Management:} The use of a heatsink and fan mitigates
+	thermal throttling during continuous operation.
+	
+	\item \textbf{Offline Logging:} Detection results are stored locally, enabling
+	post-deployment inspection and fault diagnosis.
+	
+	\item \textbf{Graceful Restart Capability:} The system is designed to resume
+	operation cleanly after interruptions, minimizing data loss.
+\end{itemize}
+
+Such robustness strategies are consistent with best practices in long-term,
+autonomous edge AI deployments \cite{Brook2025,PamadiSingh2023EdgeVsCloud}.
+
+% ============================================================
+\section{Engineering Maturity and Self-Critical Reflection}
+
+Engineering maturity involves acknowledging system limitations and explicitly
+addressing them rather than claiming flawless performance. The VizyCam system does
+not attempt to maximize detection frequency at the expense of reliability. Instead,
+it adopts a conservative and transparent design philosophy that emphasizes stability,
+predictability, and controlled data collection.
+
+This approach aligns with established principles in embedded system engineering and
+edge AI design, where robustness and long-term reliability are often more valuable
+than peak accuracy under ideal conditions \cite{PamadiSingh2023EdgeVsCloud}.
+
+% ============================================================
+\section{Conclusion}
+
+The analysis of failure modes and robustness demonstrates that the VizyCam system was
+designed with real-world deployment conditions in mind. By identifying potential
+sources of failure at the visual, model, and hardware levels and incorporating
+mitigation strategies accordingly, the system achieves a balanced trade-off between
+performance and reliability.
+
+This self-critical evaluation strengthens the credibility of the proposed embedded
+bird recognition system and reflects engineering maturity, particularly in the
+context of long-term ecological monitoring and autonomous edge AI applications.

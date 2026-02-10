@@ -1,0 +1,13 @@
+American_Crow
+Baird_Sparrow
+California_Gull
+Downy_Woodpecker
+Gray_Catbird
+Green_Kingfisher
+Mangrove_Cuckoo
+Mockingbird
+Parakeet_Auklet
+Savannah_Sparrow
+Tree_Sparrow
+White_necked_Raven
+Yellow_headed_Blackbird

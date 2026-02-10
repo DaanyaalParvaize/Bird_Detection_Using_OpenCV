@@ -1,0 +1,105 @@
+\chapter{Features and Specifications}
+
+This chapter provides a detailed breakdown of the Raspberry Pi 5’s hardware and software specifications. The design philosophy of Raspberry Pi 5 balances cost-effectiveness with cutting-edge performance, enabling both experimentation and professional prototyping.
+
+\section{Processor and Graphics}
+\begin{itemize}
+	\item \textbf{CPU}: Quad-core ARM Cortex-A76, 64-bit, clocked at 2.4 GHz
+	\item \textbf{GPU}: VideoCore VII, supporting OpenGL ES 3.1 and Vulkan 1.2
+	\item \textbf{Performance}: Up to 2.5× faster CPU performance compared to Raspberry Pi 4
+	\item \textbf{Video Output}: Dual micro-HDMI ports supporting dual 4Kp60 displays with HDR
+	\item \textbf{Hardware Acceleration}: 4Kp60 HEVC video decode, H.264 encode/decode
+\end{itemize}
+
+\section{Memory and Storage}
+\begin{itemize}
+	\item \textbf{RAM Options}: Available in 4 GB and 8 GB LPDDR4X variants
+	\item \textbf{Memory Bandwidth}: Significantly increased compared to Raspberry Pi 4, ensuring efficient multitasking
+	\item \textbf{Storage Options}:
+	\begin{itemize}
+		\item microSD card slot with SDR104 high-speed mode (up to 100 MB/s throughput)
+		\item PCIe 2.0 x1 lane for NVMe SSDs (via adapter board)
+		\item USB 3.0 ports for external drives
+	\end{itemize}
+\end{itemize}
+
+\section{Connectivity}
+\begin{itemize}
+	\item \textbf{Networking}:
+	\begin{itemize}
+		\item Gigabit Ethernet (full throughput without USB bottleneck)
+		\item Dual-band Wi-Fi 6 (802.11ax) for higher speed and reduced latency
+		\item Bluetooth 5.0 for peripherals and IoT integration
+	\end{itemize}
+	\item \textbf{USB Ports}:
+	\begin{itemize}
+		\item 2 × USB 3.0 (5 Gbps)
+		\item 2 × USB 2.0
+	\end{itemize}
+	\item \textbf{Display Support}:
+	\begin{itemize}
+		\item 2 × micro-HDMI 2.0 (up to 4Kp60 each)
+		\item DSI display interface
+	\end{itemize}
+	\item \textbf{Camera Support}:
+	\begin{itemize}
+		\item Dual MIPI CSI camera connectors
+		\item Supports Raspberry Pi Camera Module 2/3 and third-party camera boards
+	\end{itemize}
+\end{itemize}
+
+\section{I/O Interfaces}
+\begin{itemize}
+	\item \textbf{GPIO}: 40-pin header, fully backward-compatible with previous Raspberry Pi models
+	\item \textbf{PCIe}: Single-lane PCIe 2.0, exposed through FFC connector (requires adapter board)
+	\item \textbf{Other Interfaces}:
+	\begin{itemize}
+		\item I²C, I²S, SPI, UART
+		\item PWM outputs for motor control and audio applications
+	\end{itemize}
+\end{itemize}
+
+\section{Power Management}
+\begin{itemize}
+	\item \textbf{Power Input}: USB-C connector, supporting 5V/5A supply
+	\item \textbf{Onboard Power Management}: Advanced PMIC ensuring stable operation under high loads
+	\item \textbf{PoE Support}: Compatible with PoE+ HAT for network-powered operation
+	\item \textbf{Power Consumption}:
+	\begin{itemize}
+		\item Idle: ~2.5 W
+		\item Typical Load: ~6–8 W
+		\item Peak Load: Up to 12 W with peripherals
+	\end{itemize}
+\end{itemize}
+
+\section{Physical Characteristics}
+\begin{itemize}
+	\item \textbf{Dimensions}: 85 mm × 56 mm (credit-card sized)
+	\item \textbf{Weight}: Approx. 45 g (board only)
+	\item \textbf{Mounting}: Standard mounting holes compatible with cases and industrial fixtures
+	\item \textbf{Thermal Management}: Improved passive cooling design, optional active cooler and heatsink accessories
+\end{itemize}
+
+\section{Summary Table}
+\begin{table}[h!]
+	\centering
+	\begin{tabular}{|l|l|}
+		\hline
+		\textbf{Component} & \textbf{Specification} \\
+		\hline
+		CPU & Quad-core ARM Cortex-A76 @ 2.4 GHz \\
+		GPU & VideoCore VII, OpenGL ES 3.1, Vulkan 1.2 \\
+		Memory & 4 GB / 8 GB LPDDR4X \\
+		Storage & microSD (100 MB/s), PCIe 2.0 (NVMe), USB 3.0 drives \\
+		Networking & Gigabit Ethernet, Wi-Fi 6, Bluetooth 5.0 \\
+		USB Ports & 2 × USB 3.0, 2 × USB 2.0 \\
+		Display & Dual micro-HDMI 2.0 (4Kp60), DSI \\
+		Camera & Dual MIPI CSI \\
+		GPIO & 40-pin header, backward-compatible \\
+		Power & USB-C, 5V/5A input \\
+		Dimensions & 85 mm × 56 mm \\
+		Weight & 45 g (approx.) \\
+		\hline
+	\end{tabular}
+	\caption{Raspberry Pi 5 Key Specifications}
+\end{table}

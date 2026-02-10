@@ -1,0 +1,130 @@
+\chapter{Bill of Material: Core Hardware Components}
+
+\section{Description}
+The \textbf{Bill of Material (BOM)} provides a comprehensive list of all the hardware components used in the \textbf{ML26-06 Vizy-CAM} system.  
+Each component was selected to optimize performance, compatibility, and cost for AI-assisted visual computing applications based on the Raspberry Pi 5 platform.
+
+Key modules include the Raspberry Pi 5 board, high-quality camera sensor (Sony IMX477), M.2 AI Hat for Edge TPU acceleration, and essential peripherals for stable operation and enclosure.
+
+\section{List of Core Hardware Modules and Associated Costs}
+The following table lists the components, their descriptions, pricing, and purchase sources used in the project.
+
+\begin{center}
+	\setlength{\extrarowheight}{3pt}
+	\begin{longtable}{
+			|c|
+			>{\centering\arraybackslash}m{1.8cm}|   % Image
+			>{\arraybackslash}m{4.5cm}|             % Description
+			>{\raggedleft\arraybackslash}m{1.4cm}|  % Price
+			m{3.0cm}|                               % Link
+			>{\centering\arraybackslash}m{1.8cm}|   % Notes
+		}
+		\caption{Hardware Components List for ML26-06 Vizy-CAM} \\ \hline
+		\textbf{S.No} & \textbf{Image} & \textbf{Item / Description} & \textbf{Price (€)} & \textbf{Link / Source} & \textbf{Notes} \\ \hline
+		\endfirsthead
+		
+		\multicolumn{6}{c}{{\bfseries \tablename\ \thetable{} -- continued from previous page}} \\ \hline
+		\textbf{S.No} & \textbf{Image} & \textbf{Item / Description} & \textbf{Price (€)} & \textbf{Link / Source} & \textbf{Notes} \\ \hline
+		\endhead
+		
+		\hline \multicolumn{6}{r}{{Continued on next page}} \\ \hline
+		\endfoot
+		
+		\hline
+		\endlastfoot
+		
+		1 &
+		\raisebox{0.1cm}{\includegraphics[height=1.4cm,keepaspectratio]{../../Images/RaspberryPi5.png}} &
+		\textbf{Raspberry Pi 5} — 2.4 GHz, 8 GB RAM, WLAN/BT. Main compute and control unit. &
+		84.50 &
+		\href{https://www.reichelt.de/de/de/shop/produkt/raspberry_pi_5_b_4x_2_4_ghz_8_gb_ram_wlan_bt-359846}{Reichelt Elektronic} &
+		Main board \\ \hline
+		
+		2 &
+		\raisebox{0.1cm}{\includegraphics[height=1.4cm,keepaspectratio]{../../Images/IMX477.png}} &
+		\textbf{Sony IMX477 Sensor} — 12.3 MP; 38 mm width; 1920×1080@30fps (HQ camera). &
+		55.40 &
+		\href{https://www.reichelt.com/de/en/shop/product/raspberry_pi_-_camera_12mp_75_-276919}{Reichelt Elektronic} &
+		Camera module \\ \hline
+		
+		3 &
+		\raisebox{0.1cm}{\includegraphics[height=1.4cm,keepaspectratio]{../../Images/CameraLens.png}} &
+		\textbf{Wide Angle Lens} — 6 mm focal length, improves FOV for IMX477. &
+		28.60 &
+		\href{https://www.reichelt.com/de/en/shop/product/raspberry_pi_-_6mm_camera_lens_wide_angle-276922}{Reichelt Elektronic} &
+		Optical lens \\ \hline
+		
+		4 &
+		\raisebox{0.1cm}{\includegraphics[height=1.4cm,keepaspectratio]{../../Images/MicroSD.png}} &
+		\textbf{SanDisk 32 GB MicroSDHC} — used for OS and data storage. &
+		6.95 &
+		\href{https://www.reichelt.com/de/en/shop/product/sandisk_32_gb_microsdhc_card-100189}{Reichelt Elektronic} &
+		Storage media \\ \hline
+		
+		5 &
+		\raisebox{0.1cm}{\includegraphics[height=1.4cm,keepaspectratio]{../../Images/adapter.png}} &
+		\textbf{Power Adapter Type-C (EU Plug)} — 100–240 V, 27 W output. &
+		12.40 &
+		\href{https://www.reichelt.com/de/en/shop/product/raspberry_pi_-_power_supply_5_1_v_5_0_a_usb_type-c_eu_plug_-360112}{Reichelt Elektronic} &
+		Power supply \\ \hline
+		
+		6 &
+		\raisebox{0.1cm}{\includegraphics[height=1.4cm,keepaspectratio]{../../Images/M2Hat.png}} &
+		\textbf{Raspberry Pi M2 AI Hat} — AI acceleration add-on board (13 TOPS). &
+		79.50 &
+		\href{https://www.reichelt.de/de/de/shop/produkt/raspberry_pi_shield_-_ai_ki_13_tops_raspberry_pi_5-390446}{Reichelt Elektronic} &
+		AI module \\ \hline
+		
+		7 &
+		\raisebox{0.1cm}{\includegraphics[height=1.4cm,keepaspectratio]{../../Images/WLAN.png}} &
+		\textbf{LAN Cable (1 m)} — Cat5e Ethernet for stable networking. &
+		1.40 &
+		\href{https://www.reichelt.de/de/de/shop/produkt/1_m_cat_5e-kabel_grau_netzwerkkabel_rj45-30364}{Reichelt Elektronic} &
+		Networking \\ \hline
+		
+		8 &
+		\raisebox{0.1cm}{\includegraphics[height=1.4cm,keepaspectratio]{../../Images/Tripod.png}} &
+		\textbf{Camera Tripod} — flexible mount for camera stability. &
+		19.99 &
+		\href{https://www.reichelt.com/de/en/shop/product/photo_tripod_flexible-297234}{Reichelt Elektronic} &
+		Mount \\ \hline
+		
+		9 &
+		\raisebox{0.1cm}{\includegraphics[height=1.4cm,keepaspectratio]{../../Images/CoolingKit.png}} &
+		\textbf{Cooling Fan Kit} — prevents thermal throttling. &
+		5.35 &
+		\href{https://www.reichelt.com/de/en/shop/product/housing_accessories_-_cooling_for_original_rpi_4_housing-290255}{Reichelt Elektronic} &
+		Cooling \\ \hline
+		
+		10 &
+		\raisebox{0.1cm}{\includegraphics[height=1.4cm,keepaspectratio]{../../Images/HousingFilament.png}} &
+		\textbf{Filament – PolyLite PETG 1.75 mm (1 kg, Grey)} — used for 3D housing. &
+		29.95 &
+		\href{https://www.reichelt.com/de/en/shop/product/filament_-polylite_petg_1_75_mm-1_kg-_grey-323883}{Reichelt Elektronic} &
+		3D material \\ \hline
+		
+		11 &
+		\raisebox{0.1cm}{\includegraphics[height=1.4cm,keepaspectratio]{../../Images/Laptop.PNG}} &
+		\textbf{Lenovo LOQ Essential Gen 9} — Ryzen 7 7435HS, RTX 4050, 16 GB DDR5, 512 GB SSD, Windows 11 Home. &
+		591.75 &
+		\href{https://www.lenovo.com/de/de/p/laptops/loq-laptops/lenovo-loq-essential-gen-9-15-intel/83lkcto1wwde1}{Lenovo} &
+		Development laptop \\ \hline
+		
+		12 &
+		\raisebox{0.1cm}{\includegraphics[height=1.4cm,keepaspectratio]{../../Images/HardDrive.PNG}} &
+		\textbf{SANDISK Portable SSD} — 1 TB, USB 3.2 Gen 2, external backup drive. &
+		79.99 &
+		\href{https://www.mediamarkt.de/de/product/_sandisk-portable-usb-32-gen-2-speicher-1-tb-ssd-extern-schwarz-2881031.html}{MediaMarkt} &
+		Dataset storage \\ \hline
+		
+		13 &
+		\raisebox{0.1cm}{\includegraphics[height=1.4cm,keepaspectratio]{../../Images/Mouse.PNG}} &
+		\textbf{Mouse} — ISY IGM-4000 Ultralight RGM Gaming Maus, Schwarz  &
+	    22,99 &
+		\href{https://www.mediamarkt.de/de/product/_isy-igm-4000-ultralight-rgm-gaming-maus-schwarz-2834158.html}{MediaMarkt} &
+		Input \\ \hline
+		
+		\multicolumn{3}{|r|}{\textbf{Total:}} & \textbf{1018.77} & \multicolumn{2}{l|}{} \\ \hline
+		
+	\end{longtable}
+\end{center}

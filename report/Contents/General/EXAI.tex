@@ -1,0 +1,179 @@
+\chapter{Explainable Artificial Intelligence for Embedded Vision Systems}
+
+The increasing use of deep learning models in safety-critical and scientific
+applications has raised important questions regarding transparency, interpretability,
+and trust in automated decision-making. While convolutional neural networks achieve
+high accuracy in image classification tasks, their internal decision processes are
+often opaque, leading to the characterization of such models as “black boxes.” This
+lack of interpretability can limit user trust and complicate debugging, validation,
+and ethical deployment.
+
+Explainable Artificial Intelligence (XAI) addresses these concerns by providing
+methods to interpret and visualize how machine learning models arrive at specific
+decisions. In the context of embedded wildlife monitoring systems, explainability is
+particularly important for validating model behavior under real-world conditions and
+ensuring responsible use of AI-driven observations.
+
+% ============================================================
+\section{Motivation for Explainability in Embedded AI}
+
+In ecological monitoring applications, incorrect classifications can lead to
+misinterpretation of environmental data or misleading conclusions. Unlike purely
+commercial applications, scientific monitoring systems require transparency to
+support reproducibility, credibility, and informed decision-making.
+
+Explainability enables system developers and researchers to assess whether a model
+bases its predictions on meaningful visual features or on spurious correlations.
+Previous studies emphasize that explainable models are essential for building trust
+and validating AI systems deployed in real-world and scientific environments
+\cite{Delussu2024,ShuYeKnowledgeDiscovery}.
+
+In embedded systems, explainability also supports practical debugging. By analyzing
+which image regions influence a prediction, developers can identify failure causes
+such as background bias, occlusion sensitivity, or dataset imbalance.
+
+% ============================================================
+\section{Explainability Techniques for Convolutional Neural Networks}
+
+Several techniques have been proposed to explain predictions made by convolutional
+neural networks. Among the most widely used approaches for image-based models are
+saliency maps, activation visualizations, and gradient-based attribution methods.
+
+One prominent method is Gradient-weighted Class Activation Mapping (Grad-CAM), which
+produces a heatmap highlighting image regions that contribute most strongly to a
+model’s prediction. Grad-CAM operates by computing gradients of the target class with
+respect to feature maps in the final convolutional layers, allowing spatial
+localization of important features. Such techniques are widely used in computer vision
+research to interpret deep neural networks \cite{Delussu2024}.
+
+In addition to visual explanations, confidence distributions across output classes
+provide valuable insight into model uncertainty. Low confidence or ambiguous
+probability distributions can indicate uncertain predictions and guide conservative
+decision-making strategies.
+
+% ============================================================
+\section{Explainability under Embedded System Constraints}
+
+Although XAI techniques offer valuable insights, their direct implementation on
+resource-constrained embedded devices poses challenges. Methods such as Grad-CAM
+require access to intermediate feature maps and gradient computations, which can be
+computationally intensive and memory demanding.
+
+As a result, explainability in embedded AI systems often follows a hybrid approach.
+Inference is performed on-device for real-time operation, while explainability
+analysis is conducted offline using stored image frames and logs. This approach
+preserves real-time performance while still enabling post-hoc interpretation of model
+behavior.
+
+Such offline explainability workflows are consistent with best practices in embedded
+and edge AI systems, where resource constraints necessitate careful separation between
+real-time inference and diagnostic analysis \cite{Warden2021TinyML}.
+
+% ============================================================
+\section{Explainability in the VizyCam System}
+
+In the presented VizyCam system, explainability is considered as an analytical and
+validation tool rather than a real-time feature. The system stores selected image
+frames along with predicted labels and confidence scores. These artifacts enable
+offline inspection of model behavior under various environmental conditions.
+
+By applying explainability techniques to stored images, it becomes possible to verify
+whether the model focuses on relevant bird features—such as shape, posture, or plumage—
+rather than background elements. This analysis supports validation of model robustness
+and helps identify systematic sources of error.
+
+Explainability also complements confidence-threshold mechanisms. Predictions with high
+confidence but visually implausible explanations can be flagged for further
+investigation, contributing to a more transparent and trustworthy monitoring pipeline.
+
+%
+\begin{figure}[H]
+	\centering
+	\tikzset{
+		edgeblock/.style={
+			rectangle,
+			draw,
+			rounded corners,
+			align=center,
+			minimum width=3.4cm,
+			minimum height=0.9cm,
+			fill=blue!10
+		},
+		storeblock/.style={
+			rectangle,
+			draw,
+			rounded corners,
+			align=center,
+			minimum width=3.4cm,
+			minimum height=0.9cm,
+			fill=gray!15
+		},
+		xaiblock/.style={
+			rectangle,
+			draw,
+			rounded corners,
+			align=center,
+			minimum width=3.6cm,
+			minimum height=0.9cm,
+			fill=green!15
+		},
+		arrow/.style={->, thick}
+	}
+	
+	\begin{tikzpicture}[node distance=1.4cm]
+		
+		% On-device inference (Edge AI)
+		\node (camera) [edgeblock] {IMX477 Camera\\Image Capture};
+		\node (preprocess) [edgeblock, below of=camera] {Preprocessing\\Resize, Normalize};
+		\node (model) [edgeblock, below of=preprocess] {MobileNetV2\\Inference (Edge AI)};
+		\node (decision) [edgeblock, below of=model] {Prediction\\Confidence Score};
+		
+		% Storage
+		\node (storage) [storeblock, below of=decision] {Local Storage\\Images + Logs};
+		
+		% Offline Explainability (XAI)
+		\node (xai) [xaiblock, right=3.6cm of model] {Offline Explainability\\Grad-CAM, Heatmaps};
+		\node (analysis) [xaiblock, below of=xai] {Human Interpretation\\Validation \& Debugging};
+		
+		% Main pipeline arrows
+		\draw[arrow] (camera) -- (preprocess);
+		\draw[arrow] (preprocess) -- (model);
+		\draw[arrow] (model) -- (decision);
+		\draw[arrow] (decision) -- (storage);
+		
+		% XAI branch arrows
+		\draw[arrow] (storage.east) -- ++(0.8,0) |- (xai.west);
+		\draw[arrow] (xai) -- (analysis);
+		
+	\end{tikzpicture}
+	
+	\caption{Explainable AI workflow illustrating the separation between real-time edge inference and offline explainability analysis}
+	\label{fig:xai_workflow}
+\end{figure}
+
+ 
+\section{Ethical and Scientific Implications}
+
+Beyond technical considerations, explainable AI plays a critical role in ethical and
+responsible deployment. Transparent models reduce the risk of unexamined bias and
+support accountability in automated decision-making systems.
+
+In scientific applications such as wildlife monitoring, explainability strengthens
+the credibility of AI-assisted observations by allowing researchers to understand and
+justify classification outcomes. This aligns with broader principles of responsible AI
+and reproducible research emphasized in contemporary AI literature
+\cite{ShuYeKnowledgeDiscovery}.
+
+% ============================================================
+\section{Implications}
+
+Explainable Artificial Intelligence provides essential tools for interpreting and
+validating deep learning models deployed in embedded vision systems. While direct
+on-device explainability is limited by computational constraints, offline analysis
+offers a practical compromise that preserves real-time performance without sacrificing
+transparency.
+
+Incorporating explainability considerations into the system design enhances trust,
+supports scientific rigor, and reflects responsible engineering practice. As embedded
+AI systems continue to evolve, explainability will remain a key factor in bridging the
+gap between high-performance models and reliable real-world deployment.

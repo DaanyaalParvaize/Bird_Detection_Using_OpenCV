@@ -1,0 +1,201 @@
+%%%
+%
+% $Autor: Meenakshi Jana $
+% $Datum: Today $
+% $Pfad: GitLab/CornerBlending $
+% $Dateiname: Algorithm
+% $Version: 4620 $
+%
+% !TeX spellcheck = de_GB
+%
+%%%
+
+
+\chapter{Deep Learning}
+\section{Convolution Neural Networks (CNN)}
+
+Convolutional neural networks (CNNs) emerged from the study of the brain’s visual
+cortex, and they have been used in image recognition since the 1980s. In the last few
+years, thanks to the increase in computational power, the amount of available training
+data, and the tricks presented for training deep nets, CNNs have man‐
+aged to achieve superhuman performance on some complex visual tasks. They power
+image search services, self-driving cars, automatic video classification systems, and
+more. Moreover, CNNs are not restricted to visual perception: they are also successful
+at other tasks, such as voice recognition or natural language processing (NLP); however,
+we will focus on visual applications for now.\cite{Geron:2017}
+
+\subsection{CNN Architecture}
+\bigskip
+\begin{center}
+	\includegraphics[width=0.9\textwidth]{Images/CNNArchitecture}
+	\captionof{figure}{CNN Architecture } 
+\end{center}
+
+\begin{itemize}
+	\item Convolutional Layer: This is the core building block of CNN. The convolutional layer applies filters (or kernels) to the input image to extract features such as edges, textures, or objects. The result is a set of feature maps, which highlight various patterns in the input.
+	
+	\item ReLU Layer (Rectified Linear Unit): After the convolutional layer, the ReLU activation function is applied. This introduces non-linearity into the model by converting negative values in the feature maps to zero, allowing the network to handle more complex patterns.
+	
+	\item Pooling Layer: Pooling layers, typically max pooling, reduce the spatial size of the feature maps by selecting the maximum value in small windows. This helps to make the network more efficient, reduce computational load, and provide invariance to small shifts and distortions in the input.
+	
+	\item Fully Connected Layer: After several convolutional and pooling layers, the network is flattened into a 1D vector and passed through fully connected layers. These layers combine features extracted by previous layers to make final predictions.
+	
+	\item Output Layer: The final layer often uses the softmax function to generate probabilities for classification, assigning the input to one of the predefined categories.\cite{Shahriar:2021}
+\end{itemize}
+
+The architecture of Convolutional Neural Network:
+\bigskip
+
+A typical CNN architecture is made up of three main components: the input layer, the hidden layers, and the output layer. The input layer receives the input image and passes it to the hidden layers, which are made up of multiple convolutional and pooling layers. The output layer provides the predicted class label or probability scores for each class.
+
+The hidden layers are the most important part of a CNN, and the number of hidden layers and the number of filters in each layer can be adjusted to optimize the network’s performance. A common architecture for a CNN is to have multiple convolutional layers, followed by one or more pooling layers, and then a fully connected layer that provides the final output.
+
+\subsection{Working of CNN}
+\bigskip
+A convolutional neural network starts by taking an input image, which is then transformed into a feature map through a series of convolutional and pooling layers. The convolutional layer applies a set of filters to the input image, each filter producing a feature map that highlights a specific aspect of the input image. The pooling layer then downsamples the feature map to reduce its size, while retaining the most important information.
+
+The feature map produced by the convolutional layer is then passed through multiple additional convolutional and pooling layers, each layer learning increasingly complex features of the input image. The final output of the network is a predicted class label or probability score for each class, depending on the task.\cite{Shahriar:2021}
+
+\begin{center}
+	\includegraphics[width=0.9\textwidth]{Images/WorkingofCNN}
+	\captionof{figure}{Working of Convolution Neural Networks } 
+\end{center}
+
+\subsection{Applications of CNN}
+\begin{itemize}
+	\item Object Detection: CNNs are widely used in object detection, which involves identifying specific objects within an image and marking their locations. In the context of motion detection, CNNs can detect and track moving objects, such as people or vehicles, in real-time. This makes it useful for security and surveillance systems, where detecting intruders or monitoring unusual movements is critical.\cite{Shahriar:2021}
+\end{itemize}
+
+\begin{itemize}
+	\item Image Classification: CNNs excel in image classification, where they assign labels to images based on learned patterns. In motion detection, CNNs can classify different types of movement or identify objects involved in the motion, allowing the system to differentiate between various types of motion (e.g., human vs. animal movement) and trigger appropriate alerts.
+\end{itemize}
+\begin{itemize}
+	\item Semantic Segmentation: CNNs are also used in semantic segmentation, where each pixel in an image is assigned a class label. This can enhance motion detection systems by enabling detailed analysis of the moving object, such as distinguishing different parts of a moving person (e.g., legs, arms) or segmenting different objects in a moving scene for further tracking and analysis.
+\end{itemize}
+
+\subsection{Benefits of CNN Algorithms}
+
+\begin{enumerate}
+	\item Feature extraction: CNNs are capable of automatically extracting relevant features from an input image, reducing the need for manual feature engineering.
+	\item Spatial invariance: CNNs can recognize objects in an image regardless of their location, size, or orientation, making them well-suited to object recognition tasks.
+	\item Robust to noise: CNNs can often handle noisy or cluttered images, making them useful for real-world applications where image quality may be variable.
+	\item Transfer learning: CNNs can leverage pre-trained models, reducing the amount of data and computational resources required to train a new model.
+	\item Performance: CNNs have demonstrated state-of-the-art performance on a range of computer vision tasks, including image classification, object detection, and semantic segmentation.\cite{Shahriar:2021}
+\end{enumerate}
+
+\subsection{Limitations of CNN Algorithm}
+\begin{enumerate}
+	\item Computational cost: Training a deep CNN can be computationally expensive, requiring significant amounts of data and computational resources.
+	\item Overfitting: Deep CNNs are prone to overfitting, especially when trained on small datasets, where the model may memorize the training data rather than generalize to new, unseen data.
+	\item Lack of interpretability: CNNs are considered to be a “black box” model, making it difficult to understand why a particular prediction was made.
+	\item Limited to grid-like structures: CNNs are limited to grid-like structures and cannot handle irregular shapes or non-grid-like data structures.\cite{Shahriar:2021}
+\end{enumerate}
+
+
+\section{Yolov8}
+YOLOv8 (You Only Look Once, version 8) is the latest iteration of the YOLO series of real-time object detection algorithms. It builds upon the foundational principles of the original YOLO model while incorporating improvements in accuracy, speed, and efficiency. YOLOv8 uses a single-stage detection approach, where the model predicts bounding boxes and class probabilities directly from the image in one pass through the network, making it highly suitable for real-time applications.
+\bigskip
+
+\subsection{YOLOv8 Architecture}
+\begin{center}
+	\includegraphics[width=0.9\textwidth]{Images/Yolov8architecture}
+	\captionof{figure}{YOLOv8 Architecture} 
+\end{center}
+
+
+The above Image illustrates the Architecture of YOLOv8 in step by step :
+\begin{itemize}
+	\item EfficientRep Backbone
+	\begin{enumerate}
+		\item Input Layer: This is where the input image enters the model, typically resized to a fixed resolution (e.g., 640x640 or 512x512).
+		\item EfficientRep Backbone: The backbone is responsible for extracting key features from the input image. In YOLOv8, the backbone uses EfficientRep, which is a variation of CSPNet (Cross Stage Partial Networks) to efficiently capture multi-level features while reducing the computation load. This backbone essentially extracts hierarchical features that can be used to detect objects of various sizes.
+		\item Conv + RepBlocks: These blocks consist of convolutional layers followed by RepBlocks, which are likely representations of residual blocks or modified blocks that enhance feature extraction. Residual connections allow the model to pass information across layers more effectively, improving learning and gradient flow.\cite{Viso:2024}
+	\end{enumerate}
+\end{itemize}
+
+\begin{itemize}
+	\item Neck
+	\begin{enumerate}
+		\item The "neck" of the architecture is responsible for creating feature pyramids, which allow the model to detect objects at different scales.
+		\item U-Up-sample: This part of the diagram shows up-sampling layers, which increase the spatial resolution of the feature maps, allowing the model to better detect smaller objects. Up-sampling is crucial for detecting objects at different scales in the same image.
+		\item Concatenation over Channel Dimension: This operation concatenates feature maps from different layers along the channel dimension. This process combines low-level features (more spatial details) with high-level features (more abstract, semantic information). The combination of these features helps the model detect objects of various sizes in the same image.\cite{Viso:2024}
+	\end{enumerate}
+\end{itemize}
+
+\begin{itemize}
+	\item Detection Head
+	\begin{enumerate}
+		\item The head of the YOLOv8 model is designed to predict bounding boxes, object class labels, and object confidence scores.
+		\item Efficient Decoupled Head: In YOLOv8, the head is decoupled, meaning that there are separate heads for different tasks, such as classification (cls) and regression (reg). This decoupled head improves the accuracy of both bounding box predictions and object classifications by treating these tasks independently.
+		\begin{enumerate}
+			\item cls: This head is responsible for classifying the detected objects into various categories (e.g., person, car, etc.).
+			\item reg: This head is responsible for predicting the coordinates and size of the bounding boxes around detected objects.\cite{Viso:2024}
+		\end{enumerate}
+	\end{enumerate}
+\end{itemize}
+
+\subsection{Evolution of Yolov8}
+
+YOLO was introduced to the computer vision community via a paper release in 2015 by Joseph Redmon et al.titled ‘You Only Look Once: Unified, Real-Time Object Detection’. The paper reframed object detection, presenting it essentially as a single pass regression problem, initiating with image pixels and moving to bounding box and class probabilities. The proposed approach based on the ‘unified’ concept enabled the simultaneous prediction of multiple bounding boxes and class probabilities, improving both speed and accuracy.
+Since its inception in 2016 until the present year (2023), the YOLO family has continued to evolve at a rapid pace. Although the initial author (Joseph Redmon) halted further work within the computer vision domain at YOLO-v3, the effectiveness and potential of the core ‘unified’ concept have been further developed by several authors, with the latest addition to the YOLO family coming in the form of YOLO-v8.
+
+The evolution of YOLO (You Only Look Once) represents a significant advancement in real-time object detection, with each version building on the strengths and addressing the limitations of its predecessors.
+\bigskip
+
+\begin{center}
+	\includegraphics[width=0.9\textwidth]{Images/YoloEvolution}
+	\captionof{figure}{Evolution of YOLO Application} \cite{Hussain:2023}
+\end{center}
+
+\begin{itemize}
+	
+	\item YOLOv1 (2015): Introduced the single-stage detection system, revolutionizing object detection by making it faster but initially less accurate than more complex models.
+	\item YOLOv2 (2016): Improved accuracy with batch normalization, higher resolution feature maps, and anchor boxes for better object localization.
+	\item YOLOv3 (2018): Enhanced accuracy with multi-scale feature extraction and refined predictions for objects of varying sizes.
+	\item YOLOv4 (2020): Introduced modular designs and innovations like the Spatial Attention Module and Mish activation function for better performance.
+	\item YOLOv5 (2020): Streamlined the architecture for efficiency, focusing on better small object detection and data augmentation.
+	\item YOLOv6 (2022): Reintroduced aspects of the original design, improving speed and feature extraction for different object scales.
+	\item YOLOv7 (2022): Pushed the boundaries of real-time performance with model optimization techniques, balancing speed and accuracy.
+	\item YOLOv8 (2023): Combines the strengths of previous versions, using advanced techniques like path aggregation networks for improved feature fusion and focus loss for refined bounding box prediction. \cite{Hussain:2023}
+\end{itemize}
+
+
+\subsection{YOLOv8 Working}
+
+YOLO v8 builds on the core YOLO concept developed by Ultralytics, further refining it for optimal performance. In essence, YOLO v8 works by dividing the input image into a grid, typically with a size of 13x13 or 26x26, depending on the specific type. Each grid cell takes responsibility for predicting objects within its spatial domain. Following are the basic steps of the working principle of YOLO v8:
+\bigskip
+
+\begin{enumerate}
+	\item Input Processing: YOLO v8 takes an image as input and divides it into a grid, typically with a size of 13x13 or 26x26, depending on the specific type. Each grid cell is responsible for predicting objects within its spatial domain.
+	
+	\item Feature Extraction: The network extracts high-level features from the input image using a deep convolutional neural network (CNN). The choice of the network architecture often taken from established models like ResNeXt or Darknet.
+	
+	\item Bounding Box Prediction: YOLO v8 predicts the bounding box for objects by regressing the coordinates of the top-left corner, width and height of the box. Additionally, it calculates a confidence score that indicates the probability that the predicted box contains the object.
+	
+	\item Class Prediction: Along with bounding box predictions, YOLO v8 also predicts class probabilities for each grid cell. This means that the model can not only detect objects but also identify their relative categories.
+	
+	\item Post-Processing: Once the predictions are made, a confidence threshold is applied to filter out low-confidence detections. Non-maximum suppression is then used to remove duplicate or overlapping bounding boxes, ensuring that only the most accurate search continues.
+\end{enumerate}
+
+\subsection{YOLO Real-World Applications}
+\begin{itemize}
+	\item  Autonomous Vehicles: YOLO's real-time detection capabilities are steering the future of self-driving cars, identifying obstacles and ensuring safe navigation.
+	
+	\item Security and Surveillance: Enhancing security protocols, YOLO can detect breaches and unauthorized activities with unmatched precision.
+	
+	\item Wildlife Conservation: From tracking endangered species to monitoring habitats, YOLO is the conservationist's tech companion.\cite{Demarcq:2023}
+\end{itemize}
+
+\subsection{Benefits of YOLO}
+\begin{itemize}
+	\item Real-Time Detection: One of the primary advantages of YOLO v8 is its real-time object detection capabilities. The model can process images and identify objects in milliseconds, making it suitable for applications that require quick decision-making, such as autonomous vehicles or robotics.
+	
+	\item Accuracy and Precision: YOLO v8 builds on the success of its predecessors, maintaining high accuracy and precision in object detection. The model excels in recognizing objects of varying sizes and orientations, providing reliable results across diverse datasets.
+	
+     \item Unified Framework: YOLO v8 offers a unified framework for object detection, localization, and classification. This simplifies the implementation process, as developers don’t need to integrate multiple models for different tasks. The streamlined architecture enhances both training and inference efficiency.
+	
+	\item Flexibility in Deployment: YOLO v8 supports various platforms, including CPUs, GPUs, and edge devices. This flexibility in deployment makes it adaptable to different hardware configurations, allowing for widespread usage in diverse environments.
+	
+	\item Robustness to Occlusions: The model exhibits robustness in handling occluded objects. Even when part of an object is hidden or obscured, YOLO v8 demonstrates a capacity to infer the presence and location of the complete object, contributing to its reliability in complex scenarios.\cite{Nadeem:2024}
+\end{itemize}
+

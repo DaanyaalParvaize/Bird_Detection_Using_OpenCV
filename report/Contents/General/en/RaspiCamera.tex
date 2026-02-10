@@ -1,0 +1,100 @@
+%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Jana Meenakshi $
+% $Datum: 2020-02-24 14:29:03Z $
+% $Version: 1791 $
+%
+%
+%%%%%%%%%%%%%%%%%%%
+
+
+\section{Raspberry Pi Camera}
+The Raspberry Pi camera software provides functionality for capturing images and video, as well as interfacing with various camera modules. The main software packages discussed include libcamera, raspicam, raspistill, raspivid, and motion. Each of these components has specific roles and functionalities, allowing users to effectively utilize camera hardware for various applications.
+
+\subsubsection{Description of each Hardware}
+
+\begin{enumerate}
+	\item libcamera
+	\begin{itemize}
+		\item Description: A library that provides a unified API for camera control and image capture. It abstracts the hardware details and allows users to easily integrate camera functionality into their applications.
+		\item Key Features:
+		\begin{itemize}
+			\item Supports various camera sensors and configurations.
+			\item Enables advanced imaging features like HDR (High Dynamic Range) and multiple exposure modes.
+			\item Designed to be compatible with a wide range of devices and frameworks.
+		\end{itemize}
+		
+	\end{itemize}
+	
+	\item raspicam
+	
+	\begin{itemize}
+		\item Description: A library that provides a C++ interface for accessing the Raspberry Pi Camera Module. It is built on top of the original raspistill and raspivid applications.
+		\item Key Features:
+		\begin{itemize}
+			\item Simplifies camera control for C++ applications.
+			\item Offers functionalities to capture images and video in different formats.
+			\item Allows adjustment of camera parameters such as brightness, contrast, saturation, and more.
+		\end{itemize}
+	\end{itemize}
+	
+	\item raspistill
+	
+	\begin{itemize}
+		\item Description: A command-line tool for capturing still images using the Raspberry Pi Camera Module.
+		\item Key Features:
+		\begin{itemize}
+			\item Supports various output formats (JPEG, PNG).
+			\item Provides options to set image resolution, quality, and other parameters.
+			\item Can capture images in burst mode and apply effects such as sharpening and denoising.
+		\end{itemize}
+	\end{itemize}
+	
+	\item raspivid
+	
+	\begin{itemize}
+		\item Description: A command-line tool for capturing video from the Raspberry Pi Camera Module.
+		\item Key Features:
+		\begin{enumerate}
+			\item Allows video recording in different formats and resolutions.
+			\item Provides options for setting frame rates, bitrate, and video encoding (H.264).
+			\item Supports audio capture and synchronization with video.
+		\end{enumerate}
+	\end{itemize}
+	
+	\item motion
+	
+	\begin{itemize}
+		\item Description: A software motion detector that captures images or video when motion is detected.
+		\item Key Features
+		\begin{enumerate}
+			\item Configurable detection parameters to suit various environments.
+			\item Can send alerts via email or save images to a remote server.
+			\item Provides a web interface for monitoring and configuration.\cite{raspberrypi_camera_software}
+		\end{enumerate}
+	\end{itemize}
+\end{enumerate}
+
+\subsubsection{File Location}
+
+\begin{enumerate}
+	\item Configuration Files: Usually located in /boot/config.txt for setting camera parameters and enabling the camera module.
+\end{enumerate}
+
+
+\section{Setting up the Camera}
+
+After starting the system, the Raspberry Pi icon menu can be activated at the top left. There you can go to the settings \menu[>]{Preferences > Raspberry Pi Configuration > Interfaces}. To use the camera, it must then be activated (Enabled). After activating the camera, the computer must be restarted. A dialogue with a camera command line can be opened with \keys{\ctrl + \Alt + T}. There you can make a test shot of an image by entering the following information:
+
+\begin{lstlisting}
+raspistill -v -o test.jpg
+xdg-open /home/pi/test.jpg
+\end{lstlisting}
+
+The picture is then stored in the file \FILE{test.jpg}.
+
+
+%\begin{notes}
+%\item Das Pi-Kameraprogramm des Kameramoduls hilft bei der Durchführung der Echtzeit-Live-Identifikation von Objekten.
+%Damit das Pi-Kamera-Modul speziell für die Live-Objektidentifizierung im VNC-Viewer funktioniert, aktivieren Sie den Direktaufnahmemodus des VNC-Viewers.
+%\end{notes}

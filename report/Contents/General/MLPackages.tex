@@ -1,0 +1,456 @@
+\chapter{Machine Learning Packages}
+
+Machine learning and computer vision applications rely heavily on a set of core 
+Python libraries that enable efficient numerical computation, image processing, 
+data handling, and model inference. In the context of the Vizy Cam project, these 
+packages play a crucial role in processing camera frames, running detection models, 
+managing media, and performing analytical operations. Vizy internally represents 
+camera frames as NumPy arrays, uses OpenCV for basic image manipulation, and 
+relies on additional libraries such as Kritter and TensorFlow Lite for detection 
+and classification. This chapter describes the key packages used in the project, 
+starting with NumPy.
+
+\section{NumPy}
+
+\subsection{Introduction}
+NumPy, short for Numerical Python, is a powerful open-source library for numerical 
+computing in Python. It provides support for large multidimensional arrays and 
+matrices along with a collection of high-performance mathematical functions 
+operating on these arrays. As highlighted by Harris et al.~\cite{harris2020array}, 
+NumPy forms the foundation for many scientific computing workflows. In the context 
+of the Vizy Cam project, image frames captured by the device are internally 
+represented as NumPy arrays, making NumPy essential for frame manipulation and 
+analysis.
+
+\subsection{Description}
+As described by Harris et al.\cite{harris2020array}, NumPy introduces the 
+\texttt{ndarray}, a multidimensional array structure optimized for fast vectorized 
+operations. Unlike Python lists, NumPy arrays support element-wise operations, 
+broadcasting, and efficient memory usage. This makes NumPy suitable for intensive 
+numerical tasks used in machine learning, image processing, scientific computing, 
+and engineering applications.
+
+\subsection{Installation}
+Follow these steps to install NumPy correctly.
+
+\begin{enumerate}
+	\item \textbf{Check if Python is installed:}
+	\begin{framed}
+		\begin{verbatim}
+			python --version
+		\end{verbatim}
+	\end{framed}
+	
+	\item \textbf{Ensure pip is available:}
+	\begin{framed}
+		\begin{verbatim}
+			python -m ensurepip --upgrade
+		\end{verbatim}
+	\end{framed}
+	
+	\item \textbf{Install NumPy:}
+	\begin{framed}
+		\begin{verbatim}
+			pip install numpy
+		\end{verbatim}
+	\end{framed}
+	
+	\item \textbf{Verify installation:}
+	\begin{framed}
+		\begin{verbatim}
+			python
+			>>> import numpy as np
+			>>> print(np.__version__)
+		\end{verbatim}
+	\end{framed}
+\end{enumerate}
+
+\noindent
+\textbf{Tip:} If using Anaconda:
+
+\begin{framed}
+	\begin{verbatim}
+		conda install numpy
+	\end{verbatim}
+\end{framed}
+
+\subsection{Example – Description}
+NumPy is used in a wide range of tasks such as:
+
+\begin{itemize}
+	\item \textbf{Statistical Analysis}: mean, variance, standard deviation.
+	\item \textbf{Matrix Operations}: dot products, transposes, multiplications.
+	\item \textbf{Array Manipulation}: reshaping, stacking, slicing.
+\end{itemize}
+
+\subsection{Example – Manual}
+
+\begin{enumerate}
+	\item \textbf{Mean and Standard Deviation}
+	\begin{framed}
+		\begin{verbatim}
+			data = np.array([4, 7, 1, 9])
+			mean = np.mean(data)
+			std = np.std(data)
+		\end{verbatim}
+	\end{framed}
+	
+	\item \textbf{2D Matrix Multiplication}
+	\begin{framed}
+		\begin{verbatim}
+			A = np.array([[1, 2], [3, 4]])
+			B = np.array([[5, 6], [7, 8]])
+			result = np.dot(A, B)
+		\end{verbatim}
+	\end{framed}
+	
+	\item \textbf{Broadcasting Example}
+	\begin{framed}
+		\begin{verbatim}
+			arr = np.array([1, 2, 3])
+			print(arr + 5)
+		\end{verbatim}
+	\end{framed}
+	
+\end{enumerate}
+
+\subsection{Example – Version}
+
+\begin{framed}
+	\begin{verbatim}
+		import numpy as np
+		print(np.__version__)
+	\end{verbatim}
+\end{framed}
+
+This confirms the installed NumPy version and ensures compatibility.
+
+\subsection{Example – Files}
+
+\begin{lstlisting}[style=pythonstyle,caption={Save and Load Array}]
+	import numpy as np
+	arr = np.array([100, 200, 300])
+	np.save('saved_array.npy', arr)
+	loaded = np.load('saved_array.npy')
+	print("Loaded:", loaded)
+\end{lstlisting}
+
+\begin{lstlisting}[style=pythonstyle,caption={Save Multiple Arrays}]
+	np.savez('multiple_arrays.npz', x=arr, y=arr*2)
+	data = np.load('multiple_arrays.npz')
+	print("x:", data['x'], "y:", data['y'])
+\end{lstlisting}
+
+\begin{lstlisting}[style=pythonstyle,caption={Save as Text}]
+	np.savetxt('data.txt', arr, delimiter=',')
+	loaded_text = np.loadtxt('data.txt', delimiter=',')
+	print("Loaded text:", loaded_text)
+\end{lstlisting}
+
+\subsection{Further Reading}
+\begin{itemize}
+	\item Official Documentation: \url{https://numpy.org/doc/}
+	\item Tutorials: \url{https://numpy.org/learn/}
+	\item Quickstart Guide: \url{https://numpy.org/doc/stable/user/quickstart.html}
+\end{itemize}
+
+\subsection{In a Nutshell}
+NumPy provides the numerical foundation required for scientific and machine 
+learning computing in Python, as emphasized by Harris et al.\cite{harris2020array}. 
+In the Vizy Cam project, every captured image frame is processed as a NumPy array, 
+making the library indispensable for any form of image manipulation, preprocessing, 
+or analytical computation.
+
+\subsection*{Role in the Bird Detection System}
+NumPy plays an essential role in the Bird Detection System by acting as the data
+backbone for all image and numerical computations. Every frame captured by the
+Vizy camera is represented internally as a NumPy array, enabling fast indexing,
+pixel manipulation, cropping, and transformation operations required before 
+feeding images into TensorFlow Lite models. Without NumPy's optimized array 
+operations, real-time processing on the embedded device would not be possible.
+
+
+
+\section{OpenCV}
+
+\subsection{Introduction}
+OpenCV (Open Source Computer Vision Library) is a widely used open-source library 
+for real-time computer vision and image processing tasks. It provides a large 
+collection of optimized algorithms for filtering, feature extraction, object 
+detection, and video analysis. As introduced by Bradski~\cite{bradski2000opencv}, 
+OpenCV was designed to support computationally efficient vision applications and 
+is now one of the most influential tools in the computer vision community. In the 
+Vizy Cam project, OpenCV is used to handle image frames, perform pre-processing, 
+and assist in tasks such as visualization and region extraction.
+
+\subsection{Description}
+OpenCV provides efficient implementations of fundamental computer vision 
+operations such as image resizing, color-space conversions, filtering, edge 
+detection, geometric transformations, and video frame capture. Bradski’s original 
+paper~\cite{bradski2000opencv} highlights how OpenCV was created with a modular 
+architecture and optimized C/C++ backend, enabling real-time performance even on 
+resource-constrained systems. Today, the Python bindings (\texttt{cv2}) allow 
+developers to access these optimized routines directly from Python scripts, making 
+OpenCV invaluable for robotics, surveillance, augmented reality, and machine 
+learning applications. In Vizy Cam, OpenCV assists in interpreting and modifying 
+NumPy-based image arrays during the processing pipeline.
+
+\subsection{Installation}
+To install OpenCV for Python, follow these steps:
+
+\begin{enumerate}
+	\item \textbf{Check Python installation:}
+	\begin{framed}
+		\begin{verbatim}
+			python --version
+		\end{verbatim}
+	\end{framed}
+	
+	\item \textbf{Install OpenCV using pip:}
+	\begin{framed}
+		\begin{verbatim}
+			pip install opencv-python
+		\end{verbatim}
+	\end{framed}
+	
+	\item \textbf{Verify installation:}
+	\begin{framed}
+		\begin{verbatim}
+			python
+			>>> import cv2
+			>>> print(cv2.__version__)
+		\end{verbatim}
+	\end{framed}
+\end{enumerate}
+
+\noindent
+\textbf{Alternative:} For additional features, you can install the full 
+\texttt{opencv-contrib-python} package:
+
+\begin{framed}
+	\begin{verbatim}
+		pip install opencv-contrib-python
+	\end{verbatim}
+\end{framed}
+
+\subsection{Example – Description}
+Common applications of OpenCV include:
+
+\begin{itemize}
+	\item \textbf{Image Preprocessing:} resizing, cropping, blurring.
+	\item \textbf{Feature Extraction:} edges, corners, contours.
+	\item \textbf{Object Detection:} Haar cascades, DNN inference.
+	\item \textbf{Video Processing:} frame capture, tracking.
+\end{itemize}
+
+\subsection{Example – Manual}
+
+\begin{enumerate}
+	\item \textbf{Convert Image to Grayscale}
+	\begin{framed}
+		\begin{verbatim}
+			import cv2
+			img = cv2.imread("image.jpg")
+			gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+		\end{verbatim}
+	\end{framed}
+	
+	\item \textbf{Resize an Image}
+	\begin{framed}
+		\begin{verbatim}
+			resized = cv2.resize(img, (300, 300))
+		\end{verbatim}
+	\end{framed}
+	
+	\item \textbf{Draw a Rectangle}
+	\begin{framed}
+		\begin{verbatim}
+			cv2.rectangle(img, (50, 50), (200, 200), (0, 255, 0), 2)
+		\end{verbatim}
+	\end{framed}
+\end{enumerate}
+
+\subsection{Example – Version}
+
+\begin{framed}
+	\begin{verbatim}
+		import cv2
+		print(cv2.__version__)
+	\end{verbatim}
+\end{framed}
+
+This confirms the installed OpenCV version and ensures compatibility.
+
+\subsection{Example – Files}
+
+\begin{lstlisting}[style=pythonstyle,caption={Read and Display an Image}]
+	import cv2
+	img = cv2.imread("bird.jpg")
+	cv2.imshow("Bird", img)
+	cv2.waitKey(0)
+\end{lstlisting}
+
+\begin{lstlisting}[style=pythonstyle,caption={Save an Edited Image}]
+	gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+	cv2.imwrite("bird_gray.jpg", gray)
+\end{lstlisting}
+
+\begin{lstlisting}[style=pythonstyle,caption={Capture Frame from Camera}]
+	import cv2
+	cap = cv2.VideoCapture(0)
+	ret, frame = cap.read()
+	cv2.imwrite("frame.jpg", frame)
+	cap.release()
+\end{lstlisting}
+
+\subsection{Further Reading}
+\begin{itemize}
+	\item Official Documentation: \url{https://docs.opencv.org/}
+	\item OpenCV Tutorials: \url{https://opencv.org/course/}
+	\item Original Paper: Bradski~\cite{bradski2000opencv}
+\end{itemize}
+
+\subsection{All-in All}
+OpenCV is a cornerstone library for image processing and computer vision. As 
+demonstrated in Bradski’s foundational work~\cite{bradski2000opencv}, its 
+efficiency and real-time capability make it ideal for embedded vision systems 
+such as Vizy Cam. In this project, OpenCV provides essential tools for handling 
+frames, performing transformations, and enabling practical computer vision 
+functionalities.
+
+\subsection*{Role in the Bird Detection System}
+OpenCV is used extensively for image preprocessing within the Bird Detection 
+System. Tasks such as color conversion, resizing, drawing bounding boxes, and 
+extracting regions of interest are performed using OpenCV’s optimized routines. 
+This allows the system to prepare input frames for the detection and 
+classification models, display visual overlays, and handle basic computer vision 
+operations efficiently in real time.
+
+
+
+
+
+\section{TensorFlow Lite}
+
+\subsection{Introduction}
+TensorFlow Lite (TFLite) is a lightweight machine learning framework designed for 
+efficient on-device inference on edge systems such as single-board computers and 
+embedded Linux platforms. It enables low-latency execution of trained neural 
+network models without relying on cloud connectivity. TensorFlow Lite is 
+specifically optimized for reduced memory usage, fast inference, and energy 
+efficiency, making it suitable for deployment on resource-constrained devices 
+such as the Raspberry Pi \cite{Kashyap2024ObjectDetectionTFLite}.
+
+In the Bird Detection System, TensorFlow Lite is used to execute a quantized 
+\texttt{.tflite} model locally on the Raspberry Pi~5. This allows real-time bird 
+classification directly on the device using Python-based inference, ensuring 
+low-latency and privacy-preserving operation without external server dependency.
+
+\subsection{Description}
+TensorFlow Lite is a streamlined runtime derived from TensorFlow that focuses on 
+efficient inference rather than training. Unlike full TensorFlow, TensorFlow Lite 
+uses a simplified execution graph and optimized kernels to reduce computational 
+overhead. Prior research has demonstrated that TensorFlow Lite enables reliable 
+real-time object detection on embedded platforms with limited computational 
+resources \cite{Kashyap2024ObjectDetectionTFLite}.
+
+The framework supports:
+\begin{itemize}
+	\item \textbf{Quantized and floating-point models}
+	\item \textbf{CPU-based inference on embedded Linux devices}
+	\item \textbf{Low-latency execution suitable for real-time applications}
+	\item \textbf{Integration with Python and C++ applications}
+\end{itemize}
+
+In this project, TensorFlow Lite runs inside a Python environment on Raspberry Pi 
+OS. The inference pipeline loads the trained \texttt{model.tflite} file using the 
+TensorFlow Lite interpreter and performs classification on camera frames after 
+preprocessing with NumPy and OpenCV.
+
+\subsection{Installation}
+TensorFlow Lite inference support was installed using the lightweight runtime 
+package compatible with Raspberry Pi OS. This avoids installing the full 
+TensorFlow framework and reduces storage and memory usage, which is consistent 
+with recommendations for embedded deployment discussed in recent TensorFlow Lite 
+applications \cite{Kashyap2024ObjectDetectionTFLite}.
+
+\begin{enumerate}
+	\item \textbf{Install TensorFlow Lite runtime:}
+	\begin{framed}
+		\begin{verbatim}
+			pip install tflite-runtime
+		\end{verbatim}
+	\end{framed}
+	
+	\item \textbf{Verify installation:}
+	\begin{framed}
+		\begin{verbatim}
+			python3
+			>>> import tflite_runtime.interpreter as tflite
+			>>> print("TensorFlow Lite runtime available")
+		\end{verbatim}
+	\end{framed}
+\end{enumerate}
+
+\subsection{Example – Description}
+TensorFlow Lite is used in the Bird Detection System for:
+\begin{itemize}
+	\item \textbf{Image classification} using a trained bird species model
+	\item \textbf{On-device inference} without network dependency
+	\item \textbf{Real-time processing} of camera frames
+\end{itemize}
+
+These use cases align with embedded object detection and classification pipelines 
+described in recent TensorFlow Lite research \cite{Kashyap2024ObjectDetectionTFLite}.
+
+\subsection{Example – Manual}
+The following example demonstrates how a TensorFlow Lite model is loaded and 
+executed in Python, which reflects the logic used in the project:
+
+\begin{framed}
+	\begin{verbatim}
+		import tflite_runtime.interpreter as tflite
+		import numpy as np
+		
+		# Load TFLite model
+		interpreter = tflite.Interpreter(model_path="model.tflite")
+		interpreter.allocate_tensors()
+		
+		# Get model input and output details
+		input_details = interpreter.get_input_details()
+		output_details = interpreter.get_output_details()
+		
+		# Prepare input image
+		input_data = np.random.rand(1, 224, 224, 3).astype("float32")
+		interpreter.set_tensor(input_details[0]['index'], input_data)
+		
+		# Run inference
+		interpreter.invoke()
+		output = interpreter.get_tensor(output_details[0]['index'])
+		
+		print(output)
+	\end{verbatim}
+\end{framed}
+
+\subsection{Example – Files}
+TensorFlow Lite model-related files used in the Bird Detection System include:
+\begin{itemize}
+	\item \texttt{model.tflite} – trained bird classification model
+	\item \texttt{labels.txt} – class label mapping
+\end{itemize}
+
+\subsection{Highlights}
+TensorFlow Lite enables efficient execution of machine learning models directly 
+on embedded Linux devices. Prior studies have shown that TFLite-based inference 
+pipelines provide reliable accuracy and low latency for object detection tasks 
+on edge devices \cite{Kashyap2024ObjectDetectionTFLite}. In the Bird Detection 
+System, TensorFlow Lite provides the core inference capability, allowing the 
+Raspberry Pi to classify birds in real time using a compact and optimized 
+\texttt{.tflite} model.
+
+\subsection{Role in the Bird Detection System}
+TensorFlow Lite forms the machine learning backbone of the Bird Detection System. 
+It executes the trained bird classification model locally on the Raspberry Pi, 
+processing camera frames prepared using NumPy and OpenCV. This on-device inference 
+approach ensures low latency, reliability, and independence from cloud-based 
+services, making the system suitable for real-world deployment.

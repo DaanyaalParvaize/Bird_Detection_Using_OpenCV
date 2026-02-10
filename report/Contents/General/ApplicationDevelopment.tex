@@ -1,0 +1,151 @@
+\chapter{Application Development}
+
+This area of report discusses the data-oriented aspects of the application development process for the bird detection system. The focus is placed on database construction, data selection, and data processing stages in accordance with the Knowledge Discovery in Databases (KDD) methodology. Special attention is given to data origin, structure, quality, and preprocessing decisions, as these factors play a decisive role in the performance, robustness, and deployability of machine learning models on resource-constrained embedded platforms.
+
+\section{KDD-Oriented Data Management}
+
+The development workflow follows the Knowledge Discovery in Databases (KDD) paradigm, which structures the transformation of raw data into actionable knowledge through a sequence of systematic and iterative stages. Within this framework, particular emphasis is placed on the early KDD phases, namely data selection, data quality assessment, and data preprocessing. These stages are especially critical for fine-grained image classification tasks, where subtle inter-class visual differences require high levels of data consistency, label correctness, and preprocessing reliability.
+
+The applicability of KDD-based methodologies has been demonstrated across multiple data-intensive domains, including environmental monitoring and sustainability-oriented decision support systems. Llatas et al.~\cite{Llatas2021KDD} illustrate how KDD principles can be applied to heterogeneous environmental, economic, and social indicators within complex digital workflows, highlighting the importance of structured data preparation and quality control for downstream analytical tasks. This reinforces the suitability of the KDD framework as a methodological foundation for embedded computer vision systems operating on real-world ecological data.
+
+In the context of this project, data handling decisions were guided not only by statistical considerations but also by practical constraints associated with embedded deployment. These include limited memory availability, restricted computational capacity, and strict real-time inference requirements. Such constraints directly influence dataset selection, preprocessing strategies, and database design, necessitating a carefully optimized and resource-aware data management pipeline.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		node distance=2.6cm,
+		every node/.style={
+			draw,
+			rectangle,
+			rounded corners,
+			align=center,
+			minimum width=3.6cm,
+			minimum height=1cm,
+			font=\small
+		},
+		arrow/.style={->, thick}
+		]
+		
+		% Nodes (Pipeline)
+		\node[fill=blue!10] (raw) {Raw Image Data\\(Bird Images)};
+		\node[fill=cyan!10, below of=raw] (selection) {Data Selection\\(Class Subset)};
+		\node[fill=green!10, below of=selection] (quality) {Data Quality Assessment\\(Integrity \& Consistency)};
+		\node[fill=yellow!20, below of=quality] (preprocess) {Data Preprocessing\\(Resize, Normalization)};
+		\node[fill=orange!15, below of=preprocess] (dataset) {Prepared Dataset\\for Model Training};
+		
+		% Constraints
+		\node[
+		right=3.8cm of selection,
+		draw,
+		dashed,
+		fill=red!10,
+		align=left,
+		font=\small
+		] (constraints) 
+		{Embedded System Constraints\\
+			\small Memory Limitations\\
+			\small Computational Capacity\\
+			\small Real-time Inference};
+		
+		% Arrows
+		\draw[arrow] (raw) -- (selection);
+		\draw[arrow] (selection) -- (quality);
+		\draw[arrow] (quality) -- (preprocess);
+		\draw[arrow] (preprocess) -- (dataset);
+		
+		\draw[arrow, dashed] (constraints) -- (selection);
+		\draw[arrow, dashed] (constraints) -- (quality);
+		\draw[arrow, dashed] (constraints) -- (preprocess);
+		
+	\end{tikzpicture}
+	\caption{Early stages of the Knowledge Discovery in Databases (KDD) process applied to embedded bird species classification.}
+\end{figure}
+
+
+
+\section{Database}
+
+\subsection{Data Selection}
+
+\subsubsection{Origin}
+
+The dataset used in this project originates from a publicly available bird species image repository hosted on Kaggle. The dataset, titled \textit{Bird Species Classification (220 Categories)}, contains images of bird species collected under diverse environmental and visual conditions. It is suitable for supervised image classification tasks and is commonly used in fine-grained visual categorization research.
+
+The dataset is accessible at:
+\begin{itemize}
+	\item \url{https://www.kaggle.com/datasets/kedarsai/bird-species-classification-220-categories}
+\end{itemize}
+
+The original dataset contains images spanning approximately 220 bird species. Due to storage, memory, and computational constraints associated with the target embedded platform, a curated subset of 13 bird species was selected for this project. This reduction ensures computational feasibility while preserving sufficient visual diversity for meaningful species discrimination.
+
+\subsubsection{Features}
+
+The dataset consists exclusively of RGB images depicting birds in natural or semi-natural environments. Feature extraction is performed implicitly by the convolutional neural network during model training. As a result, no handcrafted or manually engineered features are defined.
+
+Instead, the model learns hierarchical feature representations capturing color distributions, texture patterns, morphological characteristics, pose variations, and contextual background information. This end-to-end feature learning strategy aligns with contemporary deep learning practices and minimizes dependency on domain-specific feature engineering.
+
+\subsubsection{Data Types}
+
+The database includes the following data types:
+\begin{itemize}
+	\item \textbf{Input data:} Raster image files stored in standard formats such as JPEG and PNG
+	\item \textbf{Labels:} Discrete categorical class labels corresponding to bird species
+	\item \textbf{Structural metadata:} Directory-based class assignments inferred automatically during data loading
+\end{itemize}
+
+Class labels are derived directly from folder names, eliminating the need for separate annotation files and reducing labeling complexity.
+
+\subsubsection{Data Quality}
+
+Data quality assurance was conducted through a combination of automated validation procedures and manual inspection. Corrupt, unreadable, or incompatible image files were removed prior to training. Folder-to-label mappings were verified to ensure consistent class assignments across the dataset.
+
+Natural variability in image resolution, lighting conditions, background complexity, and bird pose was intentionally preserved. This design choice reflects realistic ecological monitoring conditions and improves the generalization capability of the trained model during real-world deployment.
+
+\subsubsection{Data Quantity}
+
+The final dataset consists of 13 bird species classes, each containing approximately 21 to 30 images. While the dataset size is moderate, it is sufficient for training a lightweight convolutional neural network optimized for embedded inference.
+
+The resulting class distribution is intentionally non-uniform and mirrors realistic data acquisition scenarios, where certain species are observed more frequently than others. This balance supports efficient model convergence while remaining representative of real-world ecological data.
+
+\subsubsection{Fairness and Bias}
+
+Potential sources of bias within the dataset include class imbalance, visual distinctiveness bias, and environmental bias arising from image capture conditions. Such biases may affect classification performance across species.
+
+Mitigation strategies include the selection of visually diverse species, the application of data augmentation techniques during training, and the partial retention of challenging samples. Although complete elimination of bias is not feasible, these measures improve robustness and reduce systematic misclassification tendencies.
+
+\section{Data Processing}
+
+\subsection{Single Database Design}
+
+All selected samples are maintained within a single, unified database. Images are organized in a directory-based class structure, enabling direct compatibility with standard deep learning frameworks. This design ensures consistency between training, validation, and deployment environments and simplifies reproducibility.
+
+\subsection{Database Properties}
+
+The dataset exhibits the following key properties:
+\begin{itemize}
+	\item Uniform input resolution after preprocessing (224 $\times$ 224 pixels)
+	\item Consistent RGB color space representation
+	\item Compatibility with TensorFlow and TensorFlow Lite pipelines
+	\item Minimal metadata overhead
+\end{itemize}
+
+These properties support low-latency inference and efficient memory utilization on embedded hardware platforms.
+
+\subsection{Outliers}
+
+Outliers are defined as samples that deviate significantly from typical visual characteristics and may negatively affect training stability. Examples include images with extreme motion blur, severe underexposure or overexposure, and heavy occlusion.
+
+Outlier handling followed a selective retention policy. Corrupt or unusable images were removed, while difficult yet interpretable samples were retained. This approach improves model robustness under real-world deployment conditions without introducing excessive noise.
+
+\subsection{Anomalies}
+
+Anomalies primarily consist of mislabeled images, duplicate files, and inconsistent directory entries. Such anomalies were detected through manual inspection and lightweight automated checks, including failed image loading and file duplication analysis.
+
+Identified anomalies were corrected or removed to reduce label noise and preserve dataset integrity. These steps are particularly important in small-sample training scenarios, where minor inconsistencies can significantly impact model performance.
+
+\subsection{Data Augmentation}
+
+To compensate for the limited dataset size and enhance generalization, lightweight data augmentation techniques were applied during training. These include random horizontal flipping, small rotations, and zoom transformations.
+
+Data augmentation was intentionally restricted to the training phase and excluded from real-time inference. This ensures consistent deployment behavior while benefiting from increased data variability during model learning.
+

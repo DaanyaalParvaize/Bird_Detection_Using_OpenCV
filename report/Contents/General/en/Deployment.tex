@@ -1,0 +1,367 @@
+%%%%%%
+%
+% $Autor: Jana Meenakshi $
+% $Datum: Today $
+% $Pfad: WuSt/Skript/Produktspezifikation/powerpoint/ImageProcessing.tex $
+% $Version: 4620 $
+%
+%%%%%%
+
+\chapter{Deployment}
+\section{Application Description}
+\subsection{Structure}
+The deployment involves integrating the TensorFlow Lite (TFLite) model with the Raspberry Pi hardware and sensor camera. It ensures real-time object detection for monitoring a baby's environment. The structure includes:
+\begin{itemize}
+	\item Hardware Components:
+	\begin{enumerate}
+		\item Raspberry Pi 5
+		\item Sensor camera (high resolution)
+	\end{enumerate}
+	
+	\item Software Components:
+	\begin{enumerate}
+		\item 	TensorFlow Lite model for object detection
+		\item Python application for handling inference, notifications, and system monitoring
+	\end{enumerate}
+
+	\item Processes:
+	\begin{enumerate}
+		\item 	Video capture
+		\item Real-time inference
+		\item Alert generation
+		\item Logging and error monitoring
+	\end{enumerate}
+\end{itemize}
+
+\subsection{Idea}
+The deployment system processes live video feeds from the sensor camera and detects potential dangers (sharp objects) around a baby. If a risk is detected:
+\begin{itemize}
+	\item The model identifies the object.
+	\item An alert is triggered to notify caregivers.
+\end{itemize}
+
+\subsection{Flow Chart}
+\begin{tikzpicture}[node distance=2cm]
+	
+	\node (start) [startstop] {Start: Initialize system};
+	\node (capture) [process, below of=start] {Capture video from sensor camera};
+	\node (preprocess) [process, below of=capture] {Preprocess video frames};
+	\node (detect) [process, below of=preprocess] {Run TensorFlow Lite model for detection};
+	\node (decision) [decision, below of=detect, yshift=-0.5cm] {Danger detected?};
+	\node (alert) [process, right of=decision, xshift=4cm] {Send alert to caregiver};
+	\node (continue) [process, below of=decision, yshift=-1.5cm] {Continue monitoring};
+	\node (stop) [startstop, below of=continue] {Stop system};
+	
+	\draw [arrow] (start) -- (capture);
+	\draw [arrow] (capture) -- (preprocess);
+	\draw [arrow] (preprocess) -- (detect);
+	\draw [arrow] (detect) -- (decision);
+	\draw [arrow] (decision) -- node[anchor=south] {Yes} (alert);
+	\draw [arrow] (decision) -- node[anchor=east] {No} (continue);
+	\draw [arrow] (continue) -- (stop);
+	
+\end{tikzpicture}
+
+\subsection{ML Pipeline}
+The machine learning pipeline for deployment includes:
+\begin{itemize}
+	\item Data Collection: Video and images annotated for training the YOLOv8 model.
+	\item Preprocessing: Image resizing, normalization, and splitting into training, validation, and test sets.
+	\item Model Training: Training YOLOv8 to detect objects (including sharp objects) with accuracy.
+	\item Model Conversion: Export YOLOv8 to TensorFlow Lite for compatibility with Raspberry Pi.
+	\item Deployment: Loading the model into the Raspberry Pi application for inference.
+	\item Monitoring and Feedback: Real-time detection and continuous performance monitoring.
+\end{itemize}
+
+
+\section{TensorFlowLite}
+\subsection{Description}
+TensorFlow Lite is a lightweight framework designed for deploying ML models on resource-constrained devices like Raspberry Pi. It is optimized for low-latency inference and smaller model sizes, making it suitable for your project's real-time object detection needs.
+
+\subsection{Code Example}
+Here is an example of loading and using a TFLite model:
+\begin{lstlisting}[style=pythonstyle]
+	import tensorflow as tf
+	import numpy as np
+	import cv2
+	
+	# Load the TFLite model
+	interpreter = tf.lite.Interpreter(model_path="best.tflite")
+	interpreter.allocate_tensors()
+	
+	# Get input and output tensors
+	input_details = interpreter.get_input_details()
+	output_details = interpreter.get_output_details()
+	
+	# Preprocess input (example with a camera feed)
+	cap = cv2.VideoCapture(0)
+	while cap.isOpened():
+	ret, frame = cap.read()
+	if not ret:
+	break
+	
+	# Resize and normalize the frame
+	input_data = cv2.resize(frame, (input_details[0]['shape'][1], input_details[0]['shape'][2]))
+	input_data = np.expand_dims(input_data, axis=0).astype('float32') / 255.0
+	
+	# Run inference
+	interpreter.set_tensor(input_details[0]['index'], input_data)
+	interpreter.invoke()
+	
+	# Process output
+	output_data = interpreter.get_tensor(output_details[0]['index'])
+	print("Detected Objects:", output_data)
+	
+	cap.release()
+	cv2.destroyAllWindows()
+\end{lstlisting}
+
+\subsection{Use in the Project}
+The TensorFlow Lite model is used to:
+\begin{enumerate}
+	\item Detect sharp objects in real-time.
+	\item Provide predictions with high efficiency on the Raspberry Pi.
+	\item Enable lightweight deployment for quick alerts in low-resource environments.
+\end{enumerate}
+
+\section{Program Explanation}
+\subsection{Readability}
+The program uses modular and readable Python code. Functions and modules are clearly documented to ensure maintainability.
+
+\subsection{Structure/Modules}
+The program is divided into:
+
+\begin{enumerate}
+	\item Main application script: Controls the flow (e.g., camera feed, inference, and alerts).
+	\item Model interface: Handles TensorFlow Lite model loading and inference.
+	\item Notification module: Manages alerting mechanisms like email or mobile notifications.
+\end{enumerate}
+
+\subsection{Parameter Handling}
+All parameters (e.g., detection thresholds, camera resolution) are configurable through a separate settings file or command-line arguments.
+
+\subsection{Error Handling}
+Error handling ensures robust operations:
+\begin{enumerate}
+	\item Camera initialization errors are logged and retried.
+	\item Model loading errors prompt fallback mechanisms or system shutdown.
+\end{enumerate}
+
+\subsection{Message Handling}
+The program logs all major operations (e.g., model loading, inference start/stop) and error messages to a log file for debugging and monitoring.
+
+
+\section{Folders, Files, Modules, Functions, Variables}
+\subsection{Folders}
+\begin{enumerate}
+	\item src: Contains the main application code.
+	\item models: Stores the trained TensorFlow Lite model files.
+	\item logs: Holds system and error logs.
+\end{enumerate}
+
+\subsection{Files}
+\begin{enumerate}
+	\item main.py: The entry point for the application.
+	\item camera.py: Handles the sensor camera feed.
+	\item detection.py: Integrates the TensorFlow Lite model for inference.
+	\item notifications.py: Manages alerting mechanisms.
+\end{enumerate}
+
+
+\subsection{Modules}
+\begin{enumerate}
+	\item TensorFlow Lite
+	\item OpenCV
+	\item NumPy
+	\item Logging
+\end{enumerate}
+
+\subsection{Functions}
+\begin{enumerate}
+	\item initialize\_camera(): Sets up the sensor camera.
+	\item run\_inference(): Runs the TensorFlow Lite model on input frames.
+	\item send\_alert(): Triggers an alert if a sharp object is detected.
+\end{enumerate}
+
+\subsection{Variables}
+\begin{enumerate}
+	\item camera\_feed: Holds the video feed.
+	\item model\_path: Specifies the path to the TensorFlow Lite model.
+	\item alert\_threshold: Defines the threshold for triggering alerts
+\end{enumerate}
+
+
+\chapter{Testing}
+\section{Test complete system}
+Testing Part of Vizycam Project:
+During the testing phase of the Vizycam project, various components and functionalities were evaluated to ensure the system operates as intended. The testing process involved connecting the Raspberry Pi to a PC via LAN, accessing the Raspberry Pi OS remotely using VNC, and running Python code for camera operation and model inference.
+
+\subsection{Test System's Functions}
+This section focuses on verifying that the system components interact correctly and perform their intended functions.
+
+Key Functions Tested:
+
+\begin{enumerate}
+	\item Network Connectivity: Ensure that the Raspberry Pi can communicate with the PC over the LAN.
+	\item Remote Access: Validate that the VNC connection allows control of the Raspberry Pi desktop.
+	\item Camera Functionality: Confirm that the camera can capture video input.
+\end{enumerate}
+\subsection{SampleCode}
+\begin{lstlisting}[style=pythonstyle]
+	# Check network connectivity (from Raspberry Pi terminal)
+	ping <PC\_IP\_ADDRESS>
+\end{lstlisting}
+
+
+\subsection{Test Parts}
+In this section, we break down the system into its key components and test each one individually
+
+Test parts Include:
+
+\begin{enumerate}
+	\item Network Configuration: Verify that the Raspberry Pi is correctly configured to connect to the local network.
+	\item VNC Setup: Ensure that the VNC server is running on the Raspberry Pi and can accept connections.
+	\item Camera Functionality: Test if the camera captures video and if the captured video can be processed.
+\end{enumerate}
+
+\subsection{Sample Code}
+\begin{lstlisting}[style=pythonstyle]
+	# Start the VNC server (on Raspberry Pi)
+	vncserver
+	
+	# Check camera functionality using OpenCV
+	import cv2
+	
+	# Initialize camera
+	camera = cv2.VideoCapture(0)  # Use appropriate index for the camera
+	if not camera.isOpened():
+	print("Error: Camera not found.")
+	else:
+	ret, frame = camera.read()
+	if ret:
+	cv2.imshow("Camera Frame", frame)
+	cv2.waitKey(0)
+	camera.release()
+\end{lstlisting}
+
+\subsection{ Test Software Modules}
+This section evaluates the different software modules used in the project.
+\begin{enumerate}
+	\item Key Software Modules:
+	\begin{itemize}
+		\item YOLOv8 Module: For object detection and frame processing.
+		\item TensorFlow Lite Conversion Module: For optimizing the model for Raspberry Pi.
+	\end{itemize}
+	
+	\item Testing Approach
+	\begin{enumerate}
+		\item Test the YOLOv8 model's performance on sample frames.
+		Validate the TensorFlow Lite conversion process.
+	\end{enumerate}
+\end{enumerate}
+\subsubsection{Samplecode}
+\begin{lstlisting}[style=pythonstyle]
+	# YOLOv8 inference example
+	from ultralytics import YOLO
+	
+	# Load the model
+	model = YOLO('yolov8n.pt')  # Load the pretrained YOLOv8 model
+	
+	# Perform inference
+	results = model(frame)
+	results.show()  # Display results
+\end{lstlisting}
+
+\subsection{Test Software Classes}
+Testing specific classes ensures that the object-oriented design of the software functions correctly.
+Classes Tested:
+\begin{enumerate}
+	\item CameraHandler: Manages camera initialization and frame capture.
+	\item ModelHandler: Handles model loading and inference processes.
+\end{enumerate}
+
+\subsubsection{Code}
+\begin{lstlisting}[style=pythonstyle]
+	class CameraHandler:
+	def __init__(self):
+	self.camera = cv2.VideoCapture(0)
+	
+	def capture_frame(self):
+	ret, frame = self.camera.read()
+	return frame if ret else None
+	
+	def release_camera(self):
+	self.camera.release()
+	
+	class ModelHandler:
+	def __init__(self, model_path):
+	self.model = YOLO(model_path)
+	
+	def infer(self, frame):
+	results = self.model(frame)
+	return results
+\end{lstlisting}
+
+\subsection{Test Software Functions}
+Individual functions are tested to ensure they perform their tasks correctly.
+
+Functions Tested:
+\begin{enumerate}
+	\item capture\_frame(): Captures a frame from the camera.
+	\item convert\_to\_tflite(): Converts the model to TensorFlow Lite format.
+\end{enumerate}
+
+\subsubsection{Sample Code for Frame Capture}
+\begin{lstlisting}[style=pythonstyle]
+	def capture\_and\_display():
+	camera\_handler = CameraHandler()
+	frame = camera\_handler.capture\_frame()
+	if frame is not None:
+	cv2.imshow("Captured Frame", frame)
+	camera\_handler.release\_camera()
+\end{lstlisting}
+
+\subsection{Automation of the Tests}
+Automating tests helps streamline the testing process and ensures consistency.
+
+Automation Strategy:
+\begin{enumerate}
+	\item Use scripts to run automated tests for camera functionality and model inference.
+	\item Implement logging to capture test results and any errors.
+\end{enumerate}
+
+\subsubsection{Sample Automation Script}
+\begin{lstlisting}[style=pythonstyle]
+	import time
+	import logging
+	
+	logging.basicConfig(filename='test_log.txt', level=logging.INFO)
+	
+	def automated_test():
+	camera_handler = CameraHandler()
+	for _ in range(10):  # Capture 10 frames
+	frame = camera_handler.capture_frame()
+	if frame is not None:
+	# Perform inference
+	results = model_handler.infer(frame)
+	logging.info(f'Test Frame Captured: {time.time()}')
+	time.sleep(1)  # Wait before next capture
+	camera_handler.release_camera()
+\end{lstlisting}
+
+\subsection{Test Protocol}
+Establishing a clear protocol helps ensure that tests are conducted systematically.
+Test Protocol Steps:
+\begin{enumerate}
+	\item Setup: Configure the Raspberry Pi and network settings.
+	\item Execution: Run tests on individual components and record results.
+	\item Validation: Check that each component meets expected functionality.
+	\item Documentation: Maintain detailed records of test procedures and outcomes.
+\end{enumerate}
+
+\subsection{Example Protocol}
+\begin{itemize}
+	\item Start the VNC server and verify the connection.
+	\item Run the camera test and capture video.
+\item Document the results, noting any issues encountered.
+\end{itemize}

@@ -1,0 +1,130 @@
+%%%
+%
+% $Autor: Wings $
+% $Date: 2024-10-31 11:15:45Z $
+% $File: file.tex $
+% $Version: 1 $
+%
+% Project: 
+%
+%%%
+
+
+
+\chapter{Hardware: Description -- Raspberry Pi \& Raspi CAM}
+
+\section{Description}
+The \textbf{Raspberry Pi 5} is a high-performance single-board computer designed for embedded systems, edge AI, and real-time computer vision applications. In this project, it serves as the central processing unit for a Vizy-based bird species recognition system. Key hardware features include:
+\begin{itemize}
+	\item \textbf{CPU:} Quad-core 64-bit ARM Cortex-A76 processor operating at up to 2.4\,GHz, suitable for compute-intensive embedded AI workloads~\cite{Dhake:2025}.
+	\item \textbf{Memory:} LPDDR4X SDRAM (4\,GB / 8\,GB configuration), enabling efficient multitasking and inference execution.
+	\item \textbf{Connectivity:} Gigabit Ethernet interface used for network access and remote system control. Wireless interfaces were not utilized in this deployment.
+	\item \textbf{GPIO and Expansion:} 40-pin GPIO header supporting SPI, I2C, UART, and PWM protocols for hardware control and LED indicators.
+	\item \textbf{Camera Interface:} Dedicated MIPI CSI-2 interface for high-bandwidth camera input.
+	\item \textbf{Storage and OS:} Bootable from microSD cards running Raspberry Pi OS (64-bit).
+	\item \textbf{Power Requirements:} 5\,V / 5\,A USB-C power supply, required to support the Raspberry Pi 5 and attached AI acceleration hardware.
+	\item \textbf{Dimensions:} Approximately 85\,mm $\times$ 56\,mm, suitable for compact embedded enclosures.
+\end{itemize}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.6\textwidth]{../../report/Images/RaspberryPi/raspberrypi.jpg}
+	\caption{Raspberry Pi 5 Board}
+	\label{fig:raspberrypi5}
+\end{figure}
+\FloatBarrier
+
+The \textbf{Raspberry Pi High Quality Camera (RASP CAM HQ)} is used as the primary imaging sensor in the system. It is designed for high-fidelity image capture and supports interchangeable optics, making it suitable for outdoor and ecological monitoring applications. Key specifications include:
+\begin{itemize}
+	\item \textbf{Sensor:} 12.3\,MP Sony IMX477R back-illuminated CMOS sensor with 12-bit RAW output.
+	\item \textbf{Optics:} Interchangeable C- and CS-mount lenses with manual focus adjustment.
+	\item \textbf{Connectivity:} Flexible flat cable (FPC) connection via the MIPI CSI-2 interface.
+	\item \textbf{Applications:} Suitable for research and edge-AI vision tasks such as species classification.
+	\item \textbf{Mounting:} Tripod-compatible for stable and reproducible imaging setups.
+\end{itemize}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.6\textwidth]{../../report/Images/RaspCam/RpizCam6mmWW4.png}
+	\caption{Raspberry Pi High Quality Camera (RASP CAM HQ)}
+	\label{fig:raspicam}
+\end{figure}
+\FloatBarrier
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.6\textwidth]{../../report/Images/RaspCam/hamaStativ3.jpg}
+	\caption{Raspberry Pi HQ Camera Mounted on Tripod}
+	\label{fig:raspicamtripod}
+\end{figure}
+\FloatBarrier
+
+\section{Interfaces}
+The Raspberry Pi 5 provides multiple hardware interfaces to support camera input and peripheral integration:
+\begin{itemize}
+	\item \textbf{GPIO Pins:} 40-pin header supporting SPI, I2C, UART, and PWM for LEDs and control signals.
+	\item \textbf{USB Ports:} USB interfaces for storage devices and peripherals.
+	\item \textbf{Ethernet:} RJ45 Gigabit Ethernet used for remote access via VNC.
+	\item \textbf{Camera Interface:} MIPI CSI-2 interface for the RASP CAM HQ.
+\end{itemize}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.6\textwidth]{../../report/Images/RaspberryPi/pindiagram.jpg}
+	\caption{Raspberry Pi 5 GPIO and Interface Layout}
+	\label{fig:raspberrypi5layout}
+\end{figure}
+\FloatBarrier
+
+\section{Data}
+
+The Raspberry Pi 5 combined with the RASP CAM HQ forms a compact platform capable of handling real-time image data for embedded AI applications~\cite{Dhake:2025, Jolles:2021, Wings2025VizyVisionAI}.
+
+\subsection{Quantity}
+The system supports continuous image capture from the HQ camera. Video capture is feasible up to 1920$\times$1080 pixels at 30\,fps, while still images can be captured at the sensor’s full resolution. Additional GPIO-connected components do not significantly impact image acquisition performance~\cite{Belcore2019}.
+
+\subsection{Quality}
+High-fidelity imaging is achieved using the Sony IMX477R sensor, which provides low-noise RAW output suitable for computer vision and classification tasks. Image quality is sufficient for downstream preprocessing and TensorFlow Lite inference~\cite{Droissart2021, Brook2025}.
+
+\section{Constraints}
+
+Although the Raspberry Pi 5 and RASP CAM HQ provide strong capabilities for edge AI, several operational constraints must be considered~\cite{Dhake:2025, Jolles:2021, Wings2025VizyVisionAI}:
+
+\begin{itemize}
+	\item \textbf{Power Supply:} A regulated 5\,V / 5\,A USB-C power supply is required, particularly when using AI acceleration hardware.
+	\item \textbf{Environment:} Operation should be restricted to dry, well-ventilated conditions.
+	\item \textbf{Handling:} Components should be handled carefully to avoid electrostatic discharge or mechanical damage.
+	\item \textbf{Cable Safety:} Camera ribbon cables must only be connected or disconnected when the system is powered off.
+	\item \textbf{Camera Output Limitations:} Video output is constrained by the 2-lane CSI-2 interface to 1080p at 30\,fps.
+	\item \textbf{Firmware Compatibility:} Kernel and driver mismatches may affect camera stability and frame rates.
+\end{itemize}
+
+\section{Calibration}
+
+Calibration ensures consistent imaging performance from the Raspberry Pi HQ Camera. Manual lens focus adjustment is performed to achieve optimal sharpness, while exposure and white balance are configured using camera utilities such as \texttt{raspistill} and \texttt{picamera2}. For AI-driven applications, calibration targets may be used to correct optical distortion and color deviations~\cite{Kersten2024}.
+
+\section{Dimensions}
+
+\noindent
+Table~\ref{tab:hardware_dimensions} summarizes the physical dimensions of the Raspberry Pi 5 and the Raspberry Pi High Quality Camera, both in bare PCB form and when fully assembled with lens and tripod mount.
+
+\begin{table}[h!]
+	\centering
+	\renewcommand{\arraystretch}{1.2}
+	\normalsize
+	\begin{tabular}{|p{4cm}|c|c|p{4cm}|} 
+		\hline
+		\textbf{Component} & \textbf{Length (mm)} & \textbf{Width (mm)} & \textbf{Height (mm)} \\ \hline
+		Raspberry Pi 5 & 85.00 & 56.00 & 18.00 \\ \hline
+		Raspberry Pi HQ Camera (PCB) & 38.00 & 38.00 & 18.40 \\ \hline
+		Raspberry Pi HQ Camera (Assembled) & 38.00 & 38.00 & 29.00 \\ \hline
+	\end{tabular}
+	\caption{Dimensions of Raspberry Pi 5 and RASP CAM HQ}
+	\label{tab:hardware_dimensions}
+\end{table}
+
+\section{Conclusions}
+
+The Raspberry Pi 5 combined with the Raspberry Pi High Quality Camera provides a powerful yet compact platform for real-time embedded AI applications. With Ethernet-based headless operation, AI acceleration support, and high-quality imaging, the system is well-suited for bird species classification and ecological monitoring tasks~\cite{Dhake:2025, Jolles:2021, Wings2025VizyVisionAI}.
+
+Careful consideration of power, calibration, and operational constraints ensures reliable long-term deployment. Overall, this hardware configuration offers a balanced trade-off between performance, scalability, and cost for embedded computer vision systems.

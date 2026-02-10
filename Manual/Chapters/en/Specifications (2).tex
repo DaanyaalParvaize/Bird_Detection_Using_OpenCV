@@ -1,0 +1,104 @@
+%%%%%%%%%%%%
+%
+% $Autor: Wings $
+% $Datum: 2019-03-05 08:03:15Z $
+% $Pfad: ListOfParts.tex $
+% $Version: 4250 $
+% !TeX spellcheck = en_GB/de_DE
+% !TeX encoding = utf8
+% !TeX root = manual 
+% !TeX TXS-program:bibliography = txs:///biber
+%
+%%%%%%%%%%%%
+
+
+
+\chapter{Specifications}
+
+The Vizy Cam is a high-performance AI-enabled camera system designed for robotics, computer vision, industrial automation, and research applications. It combines a powerful sensor, flexible lens options, and multiple connectivity interfaces to provide real-time image processing and machine learning capabilities. This section details its technical specifications with in-depth explanations.
+
+\section{Camera Sensor}
+\begin{itemize}
+	\item \textbf{Model:} Sony IMX477 CMOS sensor, known for its high quantum efficiency and low readout noise, which ensures high image quality even in low-light environments.
+	\item \textbf{Resolution:} 12.3 megapixels for still images, with support for 3MP HD video capture at high frame rates (up to 60 FPS), suitable for real-time vision applications.
+	\item \textbf{Dynamic Range:} Wide dynamic range (HDR) for capturing both bright and dark regions simultaneously, critical for industrial and outdoor deployments where lighting conditions vary.
+	\item \textbf{Low-Light Performance:} Optimized for low-light conditions using backside-illuminated (BSI) technology, allowing for night-time monitoring and infrared imaging.
+	\item \textbf{Sensor Interface:} Supports CSI-2 interface for high-speed image transfer to onboard processing units, minimizing latency for AI inference.
+\end{itemize}
+
+\section{Lens Features}
+\begin{itemize}
+	\item \textbf{Focal Length:} Factory-installed 6mm IR CCTV lens, providing a moderate field of view suitable for both near and medium-distance imaging.
+	\item \textbf{Focus:} Manual near/far adjustment to achieve precise focus for objects at varying distances, crucial in robotics navigation or object detection tasks.
+	\item \textbf{Optical Quality:} Multi-coated glass elements reduce chromatic aberrations, glare, and distortion to maintain high-fidelity image data for AI algorithms.
+	\item \textbf{Infrared Compatibility:} Optimized for near-infrared wavelengths, enabling use with IR illumination for night vision or low-light robotics applications.
+\end{itemize}
+
+\section{Connectivity and Ports}
+\begin{itemize}
+	\item \textbf{USB-C:} Primary power input and high-speed data transfer; supports up to 5V/3A, ensuring stable operation under full load.
+	\item \textbf{USB 2.0/3.0:} Four ports for connecting peripherals such as external storage, additional sensors, or AI accelerators (e.g., Google Coral USB TPU).
+	\item \textbf{HDMI:} Provides uncompressed video output to external displays, useful for live monitoring or debugging.
+	\item \textbf{Ethernet:} Wired connectivity with low latency and high reliability, essential for real-time robotics applications.
+	\item \textbf{Audio Jack:} Optional audio input/output for multimedia or sensor fusion applications.
+\end{itemize}
+
+\section{Mechanical Features}
+\begin{itemize}
+	\item \textbf{Cooling:} Passive grill and internal fan ensure thermal stability during prolonged AI inference or high-frame-rate video capture.
+	\item \textbf{Mounting:} Standard tripod mount compatible with robotic arms, drones, or industrial stands, allowing flexible deployment in varied environments.
+	\item \textbf{Dimensions:} Compact and modular form factor for integration into mobile robotics platforms without affecting maneuverability.
+	\item \textbf{Weight:} Lightweight design reduces strain on robotic manipulators and facilitates portable use.
+\end{itemize}
+
+\section{Power Requirements}
+\begin{itemize}
+	\item \textbf{Input Voltage:} 5V DC with stable supply essential for consistent image capture and AI processing.
+	\item \textbf{Current:} Up to 3A during full operation, including AI inference and peripherals.
+	\item \textbf{Power Optimization:} Efficient onboard processing ensures minimal heat generation and low energy consumption, important for mobile robotics.
+\end{itemize}
+
+\section{Environmental Requirements}
+\begin{itemize}
+	\item \textbf{Operating Temperature:} 0°C to 40°C; suitable for indoor and controlled industrial environments.
+	\item \textbf{Storage Temperature:} -20°C to 60°C; ensures safe transport and long-term storage without degradation.
+	\item \textbf{Humidity:} 10\% to 90\% non-condensing to prevent condensation inside the optics or electronics.
+	\item \textbf{Vibration Resistance:} Built to withstand moderate vibration from mobile platforms, drones, or robotic arms without misalignment or sensor damage.
+\end{itemize}
+
+\section{Software and AI Compatibility}
+\begin{itemize}
+	\item Supports popular AI and computer vision libraries including Python, OpenCV, TensorFlow, and PyTorch.
+	\item Compatible with proprietary Vizy Cam AI software for object detection, classification, and image processing.
+	\item Firmware updates provide new features, security patches, and improved AI model integration.
+	\item Real-time AI inference can be performed onboard, reducing network dependency and latency for critical applications.
+\end{itemize}
+
+\section{Summary Table of Specifications}
+
+\begin{center}
+	\begin{tabular}{|l|l|}
+		\hline
+		\textbf{Feature} & \textbf{Specification} \\
+		\hline
+		Sensor Model & Sony IMX477 CMOS \\
+		Resolution & 12.3MP still, 3MP HD video, 60 FPS \\
+		Lens & 6mm IR CCTV, manual focus, multi-coated optics \\
+		USB Ports & 1x USB-C, 4x USB 2.0/3.0 \\
+		HDMI & 1 port \\
+		Ethernet & 1 port \\
+		Cooling & Fan + side grill \\
+		Mount & Tripod mount \\
+		Power Input & 5V DC, 3A \\
+		Operating Temp. & 0°C to 40°C \\
+		Storage Temp. & -20°C to 60°C \\
+		Humidity & 10\% to 90\% non-condensing \\
+		Vibration Resistance & Moderate (mobile/robotic use) \\
+		Software & Python, OpenCV, TensorFlow, PyTorch, Vizy AI \\
+		Weight & Lightweight \\
+		\hline
+	\end{tabular}
+\end{center}
+
+\bigskip
+This specifications section provides a detailed, technical overview of the Vizy Cam, supporting **system integration, deployment planning, AI application development, and advanced research use cases**.

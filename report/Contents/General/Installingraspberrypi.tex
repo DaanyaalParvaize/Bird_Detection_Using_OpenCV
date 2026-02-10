@@ -1,0 +1,31 @@
+\chapter{Installing Raspberry Pi OS}
+
+This chapter explains how to install Raspberry Pi OS using graphical and command-line methods.
+
+\section{Basic Mode: Raspberry Pi Imager (GUI)}
+\begin{enumerate}
+	\item Download Raspberry Pi Imager from \url{https://www.raspberrypi.com/software}.
+	\item Insert the microSD card into your computer.
+	\item Select:
+	\begin{itemize}
+		\item \texttt{CHOOSE OS → Raspberry Pi OS (64-bit, Debian legacy) with Desktop},
+		\item \texttt{CHOOSE STORAGE → your microSD card}.
+	\end{itemize}
+	\item Configure advanced options:
+	\begin{itemize}
+		\item Set hostname (e.g., \texttt{vizycam.local}),
+		\item Set username as \texttt{pi},
+		\item Set password as \texttt{12345678},
+		\item Enable SSH,
+		\item Skip Wi-Fi configuration (Ethernet-based setup),
+		\item Set locale and keyboard layout.
+	\end{itemize}
+	\item Click \texttt{WRITE} to flash the OS.
+\end{enumerate}
+
+After flashing, the microSD card was inserted into the Raspberry Pi~5 and the system was powered on. 
+The device was connected to the local network via Ethernet and assigned a static IP address 
+(\texttt{192.168.0.105}), which was later used for remote access through SSH and VNC.
+
+
+

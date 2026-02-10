@@ -1,0 +1,292 @@
+ % !TeX document-id = {4fd35a58-4d81-4339-96e0-3bf082686f10}
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Daanyaal Parvaize, Ayush Plawat $
+% $Datum: 2025-10-11 16:36:22Z $
+% $Pfad: D:/ML_Project/ML26-06-Vizy-CAM/report/System/EdgeComputer/VizyCam_Report_2025.tex $
+% $Version: 1793 $
+%
+% !TeX encoding = utf8
+% !TeX root = Rename
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%
+
+% $Autor: Wings $
+
+% $Datum: 2020-02-24 14:30:26Z $
+
+% $Pfad: ESP32/ESP32.tex $
+
+% $Version: 1792 $
+
+%
+
+% !TeX encoding = utf8
+
+% !TeX root = NiclaVision
+
+% !TeX TXS-program:bibliography = txs:///bibtex
+
+%
+
+%
+
+%%%%%%%%%%%%%%%
+
+
+
+% ! TeX TXS-SCRIPT = foobar
+
+% //Trigger = ?load-this-file
+
+% app.load("/tmp/test/test.tex");
+
+% app.load("/tmp/test/a.tex");
+
+% TXS-SCRIPT-END
+
+%%%
+
+%
+
+% Auswahl der Sprache
+
+% Die nicht gewünschte Sprache muss auskommentiert werden:
+
+%\def\isGerman{1}
+
+\def\isEnglish{1}
+
+%
+
+%%%%%%%%%%%%%%%
+
+
+
+\documentclass[10pt,a4paper,bibliography=totoc]{scrbook}
+
+
+
+
+
+\input{../../General/packages}
+
+\input{../../General/commands}
+
+\input{../../General/tikzdefs}
+
+
+
+\input{../../General/acronyms}
+
+\input{../../General/Hyphenations}%
+
+
+
+
+\addbibresource{../../../MLbib/MyLiterature.bib}
+
+
+\let\cleardoublepage\clearpage
+
+
+
+%\renewcommand{\Ausblenden}[1]{#1}
+
+
+
+\begin{document}
+
+    
+
+   
+
+\InputLanguage{Contents/General/}{Titlepage}
+
+
+
+%Inhaltsverzeichnis
+
+\tableofcontents
+
+\newpage
+
+
+
+\listoffigures
+
+\newpage
+
+
+
+%\addcontentsline{toc}{chapter}{\TRANS{Liste der Programme}{List of Listings}}
+
+%\lstlistoflistings
+
+\listofcodes
+
+\cleardoublepage
+
+
+
+% Ist in acronyms/Acronymlist aufgegangen
+
+%\input{../contents/JetsonNano/Symbollist}
+
+%\newpage
+
+
+
+\InputLanguage{Contents/General/}{Acronymlist}
+
+\newpage
+
+
+
+
+
+  
+
+% =========================
+% INTRODUCTION
+% =========================
+
+\input{../../Contents/General/Introduction}
+
+
+% =========================
+% PART 1 – DOMAIN KNOWLEDGE (ML / ALGORITHMS)
+% =========================
+
+\let\cleardoublepage\clearpage
+\part{Domain Knowledge - Machine Learning / Algorithms}
+\let\cleardoublepage\clearpage
+
+\input{../../Contents/General/AppBirdRecognition}
+\input{../../Contents/General/MLPackages}
+\input{../../Contents/General/DomainTools}
+
+% =========================
+% PART 2 – DOMAIN KNOWLEDGE (TOOLS)
+% =========================
+
+\let\cleardoublepage\clearpage
+\part{Domain Knowledge - Tools}
+\let\cleardoublepage\clearpage
+
+\input{../../Contents/General/HardwareRaspBerryPi3+}
+\input{../../Contents/General/HardwareandToolRequired}
+\input{../../Contents/General/DevelopmentEnvironmentPython}
+\input{../../Contents/General/DevelopmentEnvironmentHardware}
+
+
+% =========================
+% PART 3 – METHODOLOGY
+% =========================
+
+\let\cleardoublepage\clearpage
+\part{Methodology}
+\let\cleardoublepage\clearpage
+
+\input{../../Contents/General/Methodology}
+\input{../../Contents/General/KDD}
+
+
+% =========================
+% PART 4 – DEVELOPMENT
+% =========================
+
+\let\cleardoublepage\clearpage
+\part{Application Development}
+\let\cleardoublepage\clearpage
+
+\input{../../Contents/General/Initiation}
+\input{../../Contents/General/Hardwaresetupandassembly}
+\input{../../Contents/General/Installingraspberrypi}
+\input{../../Contents/General/FirstBoot}
+\input{../../Contents/General/SSH}
+\input{../../Contents/General/SSHACCESS}
+\input{../../Contents/General/CameraTesting}
+\input{../../Contents/General/AIHAT}
+\input{../../Contents/General/Fullcam}
+\input{../../Contents/General/Automation}
+
+\input{../../Contents/General/ApplicationDevelopment}
+\input{../../Contents/General/DomainSystem}
+\input{../../Contents/General/ModelArchitecture}
+\input{../../Contents/General/EXAI}
+\input{../../Contents/General/Edgevscloud}
+\input{../../Contents/General/Energy}
+\input{../../Contents/General/EVC}
+
+
+% =========================
+% PART 5 – DEVELOPMENT TO DEPLOYMENT
+% =========================
+
+\let\cleardoublepage\clearpage
+\part{Development to Deployment}
+\let\cleardoublepage\clearpage
+
+\input{../../Contents/General/FromDevelopmentToDeployment}
+\input{../../Contents/General/docdevloper}
+
+
+% =========================
+% PART 6 – DEPLOYMENT
+% =========================
+
+\let\cleardoublepage\clearpage
+\part{Deployment}
+\let\cleardoublepage\clearpage
+
+\input{../../Contents/General/ApplicationDeployment}
+\input{../../Contents/General/DVC}
+
+
+% =========================
+% PART 7 – MONITORING
+% =========================
+
+\let\cleardoublepage\clearpage
+\part{Monitoring}
+\let\cleardoublepage\clearpage
+
+\input{../../Contents/General/Monitoring}
+\input{../../Contents/General/FailureAnalysis}
+\input{../../Contents/General/HardwareTest}
+\input{../../Contents/General/Troubleshooting}
+\input{../../Contents/General/Cheatsheet}
+
+
+
+% =========================
+% PART 8 – APPENDIX
+% =========================
+
+\cleardoublepage
+\part{Appendix}
+\appendix
+
+\input{../../Contents/General/RenameBOMXY}
+\cleardoublepage
+\input{../../Contents/General/RenameSBOMXY}
+
+
+% =========================
+% BIBLIOGRAPHY & INDEX
+% =========================
+
+\printbibliography[heading=bibintoc,title={\TRANS{Literaturverzeichnis}{Literature}}]
+
+\newpage
+\printindex
+
+\end{document}
+
+
+

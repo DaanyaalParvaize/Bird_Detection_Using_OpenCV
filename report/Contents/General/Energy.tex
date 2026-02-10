@@ -1,0 +1,98 @@
+\chapter{Energy-Efficient and Sustainable Edge AI}
+
+Energy efficiency has become a critical consideration in the design of modern
+artificial intelligence systems, particularly for embedded and long-term deployment
+scenarios. In applications such as ecological monitoring, systems are often required
+to operate continuously over extended periods, sometimes in remote locations with
+limited power availability. Consequently, minimizing energy consumption is not only a
+technical concern but also a sustainability and reliability requirement.
+
+This chapter analyzes the energy efficiency aspects of the VizyCam embedded bird
+recognition system and explains how the choice of edge-based inference, lightweight
+model architectures, and hardware acceleration contributes to a sustainable system
+design.
+
+% ============================================================
+\section{Motivation for Energy-Aware System Design}
+
+Wildlife monitoring systems are frequently deployed for weeks or months, often with
+limited opportunities for maintenance or power replenishment. High energy consumption
+can reduce system uptime, increase operational costs, and limit scalability.
+
+Cloud-based AI solutions typically rely on continuous data transmission and remote
+computation, which introduces additional energy overhead associated with networking
+infrastructure and data centers. In contrast, edge-based AI systems perform inference
+locally, significantly reducing communication-related energy costs. Prior studies
+highlight energy efficiency as a key advantage of edge AI over cloud-centric
+approaches, particularly for latency-sensitive and autonomous applications
+\cite{PamadiSingh2023EdgeVsCloud}.
+
+% ============================================================
+\section{Energy Characteristics of Edge AI}
+
+Edge AI systems operate within a fixed and predictable power envelope defined by the
+embedded hardware platform. By avoiding continuous data transmission, edge-based
+inference reduces both network energy usage and dependency on external infrastructure.
+
+In the VizyCam system, image acquisition, preprocessing, inference, and logging are
+performed locally on the Raspberry Pi platform. This localized processing model
+ensures that energy consumption scales linearly with device activity rather than with
+network usage or cloud workload. Such characteristics make edge AI particularly
+suitable for distributed monitoring deployments \cite{Warden2021TinyML}.
+
+% ============================================================
+\section{Role of Lightweight Neural Network Architectures}
+
+The choice of machine learning model plays a crucial role in determining energy
+consumption. Large and complex neural networks require substantial computational
+resources, leading to higher power usage and thermal stress.
+
+The VizyCam system employs MobileNetV2, a lightweight convolutional neural network
+architecture specifically designed for resource-constrained environments. By using
+depthwise separable convolutions and inverted residual blocks, MobileNetV2
+significantly reduces the number of parameters and multiply–accumulate operations
+compared to traditional CNN architectures. This design results in lower computational
+load and reduced energy consumption during inference, while maintaining competitive
+classification performance \cite{Sandler2018MobileNetV2}.
+
+% ============================================================
+\section{Contribution of Hardware Acceleration}
+
+In addition to model efficiency, hardware acceleration plays a key role in reducing
+energy consumption. Executing neural network inference solely on the CPU can lead to
+high utilization, increased power draw, and elevated operating temperatures.
+
+The integration of the AI-HAT enables offloading inference tasks to a dedicated neural
+processing unit (NPU), which is optimized for efficient execution of deep learning
+operations. By shifting computationally intensive workloads away from the general-
+purpose CPU, the system achieves lower CPU utilization, improved thermal stability,
+and more energy-efficient operation. Empirical evaluations of Raspberry Pi platforms
+have shown that such hardware acceleration improves energy efficiency under sustained
+AI workloads \cite{GamessEvaluation:2025}.
+
+% ============================================================
+\section{Sustainability and Environmental Considerations}
+
+Beyond technical efficiency, energy-aware system design contributes to broader
+sustainability goals. Edge-based AI systems reduce reliance on centralized cloud
+infrastructure, which is associated with significant energy consumption and carbon
+emissions.
+
+By enabling localized processing and minimizing data transfer, the VizyCam system
+supports a more environmentally sustainable monitoring approach. This is particularly
+relevant in ecological research, where minimizing environmental impact aligns with the
+core objectives of conservation and responsible data collection \cite{Brook2025}.
+
+% ============================================================
+\section{Conclusion}
+
+The analysis demonstrates that energy efficiency is a fundamental advantage of the
+proposed edge-based design. Through the combined use of lightweight neural network
+architectures, on-device inference, and dedicated hardware acceleration, the VizyCam
+system achieves a balanced trade-off between performance, reliability, and power
+consumption.
+
+This energy-efficient and sustainable design supports long-term, autonomous wildlife
+monitoring and reflects responsible engineering practice. As edge AI technologies
+continue to evolve, energy-aware system design will remain a key factor in enabling
+scalable and environmentally conscious AI deployments.

@@ -1,0 +1,305 @@
+\chapter{Methodology}
+
+This chapter presents the methodological framework adopted for the development 
+of the Bird Detection System. The project is described from a high-level 
+\textbf{CRISP-DM} (Cross-Industry Standard Process for Data Mining) perspective 
+to explain the overall lifecycle of the system, while the actual implementation 
+follows the \textbf{Knowledge Discovery in Databases (KDD)} process and a 
+practical \textbf{machine learning pipeline}. This combined approach ensures 
+conceptual clarity, technical correctness, and suitability for real-time 
+deployment on embedded hardware platforms.
+
+\section{What is CRISP-DM?}
+
+CRISP-DM is a widely accepted, technology-independent process model that provides 
+a structured view of data-driven projects, ranging from problem understanding to 
+deployment. Importantly, CRISP-DM does not require strict linear execution of its 
+phases and is frequently used as an interpretative framework rather than a rigid 
+implementation guideline. Systematic studies highlight that CRISP-DM is 
+particularly effective for describing complex data mining and machine learning 
+projects at a conceptual level, even when practical workflows deviate from a 
+strictly sequential process \cite{Schroeer2020CRISPDMSLR}.
+
+\subsection{Business Understanding}
+
+From the CRISP-DM perspective, the business understanding phase focuses on 
+defining project objectives and identifying constraints. The primary goal of 
+this project is to design and deploy a real-time bird species detection system 
+capable of operating on an embedded computing platform. Such systems are 
+relevant for wildlife monitoring, ecological studies, and demonstrations of 
+edge-based computer vision technologies.
+
+A key requirement of the system is reliable classification performance under 
+limited computational and memory resources. These constraints directly 
+influenced the selection of a lightweight model architecture and an optimized 
+deployment strategy.
+In the context of this project, the business understanding phase focused on defining a practical and deployable bird recognition system rather than achieving maximum classification accuracy under unconstrained conditions. Early project goals emphasized feasibility on embedded hardware, real-time responsiveness, and operational simplicity. These priorities guided subsequent decisions, including the selection of lightweight models and the avoidance of cloud-based processing.
+
+
+\subsection{Data Understanding}
+
+The data understanding phase involves acquiring and exploring the dataset to 
+assess its suitability for the defined objective. A publicly available bird 
+image dataset was used, containing images of multiple bird species organized 
+for multi-class image classification. Initial exploration focused on dataset 
+structure, class distribution, image quality, and visual variability across 
+classes.
+During the data understanding phase, the dataset was examined not only for class coverage and image quality, but also for its suitability for real-time camera-based inference. Sample inspections highlighted variations in lighting, pose, and background complexity, which closely resemble conditions encountered during live camera operation. This assessment informed the decision to retain certain challenging samples to improve robustness under real-world deployment conditions.
+
+
+\subsection{Data Preparation}
+
+Within the CRISP-DM framework, data preparation encompasses data selection, 
+organization, and validation prior to modeling. Due to storage, training time, 
+and deployment constraints associated with embedded hardware, a subset of 
+\textbf{13 bird species} was selected from the full dataset.
+
+Images were organized into class-specific directory structures to ensure 
+compatibility with standard deep learning workflows. Label consistency was 
+manually verified to maintain a correct mapping between images, class indices, 
+and output labels, thereby reducing the risk of classification errors during 
+training and inference.
+Data preparation was performed with deployment constraints in mind. Preprocessing steps were deliberately kept lightweight to ensure compatibility with the embedded inference pipeline. Augmentation techniques were applied selectively during training to improve generalization, while the deployment pipeline relied solely on deterministic resizing and normalization to maintain consistency and low inference latency.
+
+
+\subsection{Modeling}
+
+The modeling phase involves selecting and training a suitable machine learning 
+model to address the defined problem. In this project, a convolutional neural 
+network based on the MobileNetV2 architecture was employed using transfer 
+learning. MobileNetV2 was chosen due to its balance between computational 
+efficiency and classification accuracy, making it well suited for real-time 
+inference on embedded platforms.
+Modeling decisions were guided by a balance between classification performance and computational efficiency. Initial experiments explored model configurations that were subsequently refined to reduce memory footprint and inference time. This iterative refinement ensured that the final model architecture remained suitable for TensorFlow Lite deployment on the Raspberry Pi platform without sacrificing practical recognition reliability.
+
+
+Figure~\ref{fig:mobilenetv2-architecture} shows a schematic representation of 
+the MobileNetV2-based network architecture used during model training. The 
+illustration highlights the lightweight design principles of MobileNetV2, 
+which rely on depthwise separable convolutions to reduce computational cost 
+while maintaining strong representational capacity.
+
+\begin{figure}[H]
+	\centering
+	\begin{tcolorbox}[
+		colback=white,
+		colframe=black,
+		boxrule=0.6pt,
+		arc=2mm,
+		width=0.9\textwidth
+		]
+		\centering
+		\includegraphics[width=0.85\textwidth]{../../Images/MobileV2net.png}
+	\end{tcolorbox}
+	\caption{MobileNetV2 architecture used for bird species classification}
+	\label{fig:mobilenetv2-architecture}
+\end{figure}
+
+
+
+\subsection{Evaluation}
+
+Model performance was evaluated using a validation dataset derived from an 
+internal train--validation split. Validation loss and accuracy were monitored 
+throughout the training process to assess model convergence, stability, and 
+generalization performance.
+Evaluation during development extended beyond standard accuracy metrics to include qualitative inspection of inference outputs and runtime behavior. Intermediate models were tested using representative camera frames to assess stability, confidence behavior, and error patterns. These evaluations informed adjustments to confidence thresholds and logging mechanisms prior to deployment.
+
+
+Figure~\ref{fig:model-training-snippet} presents a snapshot from the model 
+training process, illustrating the evolution of training and validation metrics 
+over multiple epochs. This visualization was generated during the training phase 
+and reflects the behavior of the MobileNetV2-based model under the applied 
+two-stage training and fine-tuning strategy.
+
+\begin{figure}[H]
+	\centering
+	\begin{tcolorbox}[
+		colback=white,
+		colframe=black,
+		boxrule=0.9pt,
+		arc=2mm,
+		width=0.9\textwidth
+		]
+		\centering
+		\includegraphics[width=0.85\textwidth]{../../Images/ModelTrainingSnippet.png}
+	\end{tcolorbox}
+	\caption{Training and validation loss and accuracy observed during the model training process}
+	\label{fig:model-training-snippet}
+\end{figure}
+
+
+
+\subsection{Deployment}
+
+After training and evaluation, the final model was converted to the 
+\textbf{TensorFlow Lite} format and deployed on a Raspberry Pi device. The 
+deployed system performs \textbf{real-time, continuous inference} by processing 
+live camera frames in a loop. Optional automation using the Linux 
+\texttt{systemd} service manager was implemented and documented to demonstrate 
+deployment readiness for unattended operation.
+The deployment phase translated validated development artifacts into a stable embedded system. Trained models were converted to TensorFlow Lite format, inference code was adapted for real-time camera input, and execution was automated using system-level services. This phase emphasized robustness, reproducibility, and long-term operability, marking the transition from experimental development to continuous deployment.
+
+
+\section{KDD Process Followed}
+
+While CRISP-DM is used to describe the project at a conceptual level, the actual 
+implementation of the Bird Detection System follows the 
+\textbf{Knowledge Discovery in Databases (KDD)} process. The KDD methodology 
+provides a data-centric framework that explicitly addresses data selection, 
+cleaning, transformation, mining, and knowledge extraction, making it well 
+aligned with modern machine learning workflows \cite{ShuYeKnowledgeDiscovery}.
+
+\subsection{Data Selection and Cleaning}
+
+The dataset was obtained from a publicly available Kaggle repository and reduced 
+to 13 classes to ensure efficient training and deployment. Dataset directories 
+and image files were manually inspected to identify and remove inconsistencies 
+such as missing files, corrupted images, or incorrect class assignments.
+
+\subsection{Data Transformation}
+
+All images were resized to a fixed resolution of $224 \times 224$ pixels to 
+match the input requirements of the neural network architecture. During 
+training, data augmentation techniques such as random flipping, rotation, and 
+zooming were applied to improve robustness and generalization.
+
+\subsection{Data Mining and Knowledge Extraction}
+
+The transformed dataset was used to train a MobileNetV2-based convolutional 
+neural network in a two-stage process consisting of an initial training phase 
+with frozen base layers followed by fine-tuning of selected higher-level layers. 
+In accordance with the KDD process, the trained model represents the extracted 
+knowledge and was preserved by exporting it to TensorFlow Lite format along with 
+an associated label file, enabling reuse and deployment \cite{ShuYeKnowledgeDiscovery}.
+
+\section{Machine Learning Pipeline}
+
+While CRISP-DM and KDD provide conceptual and data-centric perspectives 
+respectively, the \textbf{machine learning pipeline} describes the concrete, 
+technical workflow implemented in this project. The pipeline defines how raw 
+data are transformed into actionable predictions through a sequence of well-
+defined processing stages. This perspective is essential for understanding 
+system behavior during both training and real-time inference.
+
+The pipeline adopted in this project reflects standard practices in applied 
+machine learning systems and aligns with established knowledge discovery and 
+model deployment methodologies \cite{ShuYeKnowledgeDiscovery}.
+
+\subsection{Overview of the Pipeline}
+
+At a high level, the machine learning pipeline consists of the following stages:
+\begin{itemize}
+	\item Dataset acquisition and organization
+	\item Data preprocessing and augmentation
+	\item Model training and optimization
+	\item Model evaluation and validation
+	\item Model conversion and deployment
+	\item Real-time inference and result handling
+\end{itemize}
+
+Each stage contributes to the reliability, efficiency, and robustness of the 
+overall system.
+
+\subsection{Training Pipeline}
+
+The training pipeline begins with loading images from class-specific directories, 
+where each directory corresponds to a single bird species. The dataset is split 
+internally into training and validation subsets to enable unbiased performance 
+evaluation during training.
+
+Preprocessing operations include resizing images to a fixed resolution of 
+$224 \times 224$ pixels, ensuring compatibility with the MobileNetV2 input layer. 
+To improve generalization and reduce overfitting, data augmentation techniques 
+such as random horizontal flipping, rotation, and zooming are applied dynamically 
+during training.
+
+Feature extraction is performed using the MobileNetV2 backbone initialized with 
+pre-trained weights. Training proceeds in two stages. In the first stage, the 
+base network is frozen and only the newly added classification layers are trained. 
+In the second stage, selected higher-level layers are fine-tuned using a reduced 
+learning rate to adapt the model more precisely to the bird classification task.
+
+Throughout training, validation loss and accuracy are continuously monitored to 
+assess convergence and detect potential overfitting. This structured training 
+procedure ensures stable learning behavior and reproducible results.
+
+\subsection{Model Optimization and Conversion}
+
+After training, the optimized model is converted into the TensorFlow Lite format. 
+This conversion step reduces model size and improves inference efficiency, making 
+the model suitable for execution on resource-constrained embedded hardware. The 
+converted model, together with the corresponding label file, forms the deployable 
+output of the learning process.
+
+\subsection{Inference Pipeline}
+
+The inference pipeline operates on the Raspberry Pi device and runs in a 
+\textbf{real-time, continuous loop}. Live image frames are captured from the 
+camera and resized to match the model’s input dimensions. These frames are then 
+passed to the TensorFlow Lite interpreter for inference.
+
+For each frame, the model outputs class confidence scores. The class with the 
+highest confidence is selected, and a predefined confidence threshold is applied 
+to distinguish between bird presence and absence. Detection results are displayed 
+in real time, external indicators are controlled accordingly, and inference 
+outcomes are logged for later analysis.
+
+This pipeline enables continuous, low-latency operation and demonstrates the 
+practical applicability of the trained model in real-world embedded scenarios.
+
+\section{Methodological Alignment and Rationale}
+
+The methodological design of this project intentionally combines multiple 
+perspectives. CRISP-DM is used to provide a clear and widely accepted conceptual 
+framework for describing the overall project lifecycle, including objectives, 
+constraints, and deployment considerations \cite{Schroeer2020CRISPDMSLR}. The KDD 
+process accurately reflects the practical data handling, transformation, and 
+knowledge extraction steps followed during implementation \cite{ShuYeKnowledgeDiscovery}.
+\section{Machine Learning Pipeline}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		node distance=2.2cm,
+		base/.style={
+			draw,
+			rectangle,
+			rounded corners,
+			align=center,
+			minimum width=4.2cm,
+			minimum height=1.2cm,
+			font=\small,
+			text=black
+		},
+		data/.style={base, fill=blue!10},
+		prep/.style={base, fill=orange!15},
+		model/.style={base, fill=green!15},
+		eval/.style={base, fill=yellow!20},
+		opt/.style={base, fill=purple!15},
+		deploy/.style={base, fill=red!15}
+		]
+		
+		% Nodes
+		\node[data] (dataset) {Image Dataset\\(13 Bird Species)};
+		\node[prep] (clean) [below of=dataset] {Data Cleaning \& Validation};
+		\node[prep] (transform) [below of=clean] {Preprocessing \& Augmentation\\Resize, Flip, Rotate, Zoom};
+		\node[model] (train) [below of=transform] {Model Training\\MobileNetV2 (Transfer Learning)};
+		\node[eval] (evalnode) [below of=train] {Model Evaluation\\Validation Accuracy \& Loss};
+		\node[opt] (tflite) [below of=evalnode] {Model Optimization\\TensorFlow Lite Conversion};
+		\node[deploy] (deploy) [below of=tflite] {Deployment on VizyCam-Raspberry Pi};
+		\node[deploy] (infer) [below of=deploy] {Real-Time Continuous Inference\\Live Camera Input};
+		
+		% Arrows
+		\draw[->, thick] (dataset) -- (clean);
+		\draw[->, thick] (clean) -- (transform);
+		\draw[->, thick] (transform) -- (train);
+		\draw[->, thick] (train) -- (evalnode);
+		\draw[->, thick] (evalnode) -- (tflite);
+		\draw[->, thick] (tflite) -- (deploy);
+		\draw[->, thick] (deploy) -- (infer);
+		
+	\end{tikzpicture}
+	\caption{Summary of the Machine Learning Pipeline for the Bird Detection System}
+	\label{fig:ml-pipeline}
+\end{figure}

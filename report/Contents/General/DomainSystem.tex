@@ -1,0 +1,275 @@
+\chapter{Domain System - Hardware}
+
+This chapter presents the complete hardware evaluation of the proposed embedded bird
+recognition system. The analysis covers the domain hardware description, imaging and
+optical configuration, system design, hardware properties, AI acceleration, hardware
+interfaces, thermal management, calibration, data characteristics, constraints,
+physical dimensions, and concluding remarks. All explanations are grounded in system
+engineering principles and supported by relevant scientific literature.
+
+% ============================================================
+\section{Domain System: Hardware Description}
+
+The core of the system is the Raspberry Pi~5, a compact and low-cost embedded computer
+widely adopted in modern artificial intelligence and Internet-of-Things applications
+due to its favorable balance between performance and energy efficiency
+\cite{Ghael:2021,Mathe:2024}. The board is equipped with a quad-core ARM Cortex-A76 CPU
+operating at up to 2.4\,GHz, which enables real-time image processing and lightweight
+machine learning workloads on embedded platforms \cite{GamessEvaluation:2025}.
+
+The imaging subsystem is based on the Sony IMX477 high-quality camera module. This
+sensor is well known for its strong low-light sensitivity, high dynamic range, and
+stable color reproduction, making it suitable for outdoor ecological monitoring and
+wildlife observation tasks \cite{Jolles:2021}. The camera supports interchangeable
+lenses, allowing the optical configuration to be adapted to different deployment
+scenarios.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.78\textwidth]{../../Images/RaspberryPi5Board.png}
+	\caption{Raspberry Pi~5 board used as the central processing and control unit of the system.}
+	\label{fig:pi5_board}
+\end{figure}
+
+Key onboard components of the Raspberry Pi~5 include the Camera Serial Interface (CSI)
+for direct high-bandwidth communication with the camera module, USB~3.0 ports for
+peripheral connectivity, and a Gigabit Ethernet interface for reliable network access
+during development and maintenance. The 40-pin GPIO header enables direct electrical
+integration with expansion modules such as the AI-HAT, as well as auxiliary components
+including LEDs and sensors.
+
+From a system-level perspective, the Raspberry Pi~5 functions as the coordination and
+control unit, managing image acquisition, preprocessing, inference orchestration,
+logging, and overall system control.
+
+Additional hardware components include:
+\begin{itemize}
+	\item Active cooling system consisting of a fan and heatsink
+	\item MicroSD storage for operating system and data logging
+	\item CSI ribbon cable for camera communication
+	\item 5\,V / 5\,A USB-C power supply, recommended for stable operation with AI-HAT
+\end{itemize}
+
+Together, these components form a robust and low-cost embedded imaging platform
+consistent with established embedded AI system designs \cite{Mathe:2024,Hosny:2023}.
+
+% ============================================================
+\section{Imaging Hardware and Optical Configuration}
+
+The imaging subsystem directly determines the quality of data provided to downstream
+computer vision and machine learning algorithms. The system employs the Sony IMX477
+camera module in combination with interchangeable lenses to support a variety of
+monitoring scenarios.
+
+\subsection{Sony IMX477 Camera Module}
+
+The Sony IMX477 is a 12.3\,megapixel CMOS image sensor designed for applications that
+require high spatial resolution, reliable color reproduction, and good performance
+under low-light conditions. The sensor interfaces with the Raspberry Pi~5 via the CSI
+interface, enabling low-latency and high-throughput image acquisition suitable for
+real-time inference.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.62\textwidth]{../../Images/RaspCam2.png}
+	\caption{Sony IMX477 high-quality camera module (board view).}
+	\label{fig:imx477}
+\end{figure}
+
+\subsection{Optical Configuration and Lens Selection}
+
+To support different observation distances and scene coverage requirements, the system
+uses interchangeable lenses with different focal lengths.
+
+\begin{figure}[H]
+	\centering
+	\begin{minipage}{0.48\textwidth}
+		\centering
+		\includegraphics[width=0.9\linewidth]{../../Images/RpizCam6mmWW6.png}
+		\captionof{figure}{6\,mm lens used for wide field-of-view imaging.}
+		\label{fig:6mm_lens}
+	\end{minipage}\hfill
+	\begin{minipage}{0.48\textwidth}
+		\centering
+		\includegraphics[width=0.9\linewidth]{../../Images/RpizCam16mmWW.png}
+		\captionof{figure}{16\,mm lens used for longer-range imaging.}
+		\label{fig:16mm_lens}
+	\end{minipage}
+\end{figure}
+
+The 6\,mm lens provides a wide field of view suitable for close-range monitoring and
+broad spatial coverage, while the 16\,mm lens offers higher magnification for longer-
+distance observation. This trade-off allows the system to be adapted to deployment
+conditions without modifying the underlying hardware or software pipeline.
+
+\subsection{Impact on Data Quality and Inference}
+
+Sensor quality, lens selection, and calibration directly influence the reliability of
+machine learning inference. Sharp focus, stable mounting, and consistent exposure
+reduce noise and ambiguity in the captured data, enabling more reliable classification
+results during on-device inference.
+
+% ============================================================
+\section{Complete System Design}
+
+The complete hardware setup follows a modular embedded-vision architecture in which
+image acquisition, processing, and output handling are clearly separated while
+remaining tightly integrated on a single embedded platform.
+
+\begin{enumerate}
+	\item The IMX477 camera captures image frames.
+	\item Frames are transmitted to the Raspberry Pi~5 via the CSI interface.
+	\item Preprocessing and inference orchestration are performed locally, with neural
+	network inference offloaded to the AI-HAT where available.
+	\item Inference results and selected frames are stored locally for offline analysis
+	and monitoring.
+\end{enumerate}
+
+This architecture reflects common design patterns in low-cost embedded AI vision
+systems used for wildlife monitoring and Internet-of-Things applications
+\cite{Dhake:2025,Delussu2024}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.75\textwidth]{../../Images/VizyCam2.jpg}
+	\caption{Example assembly of the Raspberry Pi, AI-HAT, and camera module illustrating the compact system design.}
+	\label{fig:rpi_assembly}
+\end{figure}
+
+% ============================================================
+\section{Hardware Properties}
+
+Key hardware properties include:
+\begin{itemize}
+	\item \textbf{CPU:} Quad-core ARM Cortex-A76 (2.4\,GHz)
+	\item \textbf{RAM:} 4\,GB or 8\,GB LPDDR4X
+	\item \textbf{Camera Sensor:} Sony IMX477 (12.3\,MP)
+	\item \textbf{Power Supply:} 5\,V, 5\,A
+	\item \textbf{Thermal Characteristics:} Active cooling required under sustained load
+\end{itemize}
+
+These baseline properties enable real-time embedded vision while maintaining energy
+efficiency \cite{Mathe:2024}. Based on these characteristics, the system integrates a
+dedicated AI acceleration module to support sustained inference workloads.
+
+% ============================================================
+\section{AI-HAT: On-Device AI Acceleration}
+
+The Raspberry Pi AI-HAT provides dedicated hardware acceleration for machine learning
+inference tasks. By offloading neural network execution from the CPU, the AI-HAT
+reduces inference latency, lowers CPU utilization, and improves overall energy
+efficiency during continuous operation.
+
+The AI-HAT conforms to the standard Raspberry Pi HAT form factor and mounts directly
+onto the 40-pin GPIO header. It integrates a dedicated neural processing unit (NPU)
+optimized for TensorFlow Lite–based inference, enabling efficient execution of
+convolutional neural networks commonly used in computer vision applications
+\cite{Warden2021TinyML,Kashyap2024ObjectDetectionTFLite}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.78\textwidth]{../../Images/hatai.png}
+	\caption{Raspberry Pi AI-HAT equipped with a dedicated neural processing unit (NPU).}
+	\label{fig:aihat_overview}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.78\textwidth]{../../Images/AIHat/AIHat5.png}
+	\caption{Assembly overview showing the AI-HAT mounted above the Raspberry Pi using standoffs.}
+	\label{fig:aihat_assembly}
+\end{figure}
+
+This modular stacking approach ensures mechanical stability, compact system footprint,
+adequate airflow, and reliable electrical connectivity between the host processor and
+the accelerator.
+
+% ============================================================
+\section{Hardware Interfaces}
+
+The system incorporates several essential hardware interfaces:
+\begin{itemize}
+	\item \textbf{CSI:} High-bandwidth image transfer from camera to processor
+	\item \textbf{USB~3.0 / USB~2.0:} Peripheral and storage connectivity
+	\item \textbf{40-pin GPIO:} Expansion modules, LEDs, and sensors
+	\item \textbf{MicroSD:} Operating system and data storage
+	\item \textbf{Gigabit Ethernet:} Network access for maintenance and development
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{../../Images/PinoutDiagram.png}
+	\caption{Raspberry Pi GPIO and interface overview.}
+	\label{fig:gpio_pinout}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.75\textwidth]{../../Images/MicroSD.png}
+	\caption{MicroSD card used for system storage and data logging.}
+	\label{fig:sd_card}
+\end{figure}
+
+% ============================================================
+\section{Thermal Management and Cooling}
+
+Both the Raspberry Pi~5 and the AI-HAT generate heat during sustained inference
+workloads. Active cooling using a heatsink and fan ensures efficient heat dissipation,
+prevents thermal throttling, and maintains stable inference performance.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.78\textwidth]{../../Images/AIHat/AIHat4.png}
+	\caption{Cooling module used for stable operation of the Raspberry Pi and AI-HAT.}
+	\label{fig:aihat_cooling}
+\end{figure}
+
+% ============================================================
+\section{Calibration}
+
+Calibration procedures include lens focus adjustment, exposure tuning using
+\texttt{libcamera}, sensor verification via \texttt{v4l2-ctl}, and thermal stability
+checks during prolonged operation \cite{Taylor2023}.
+
+% ============================================================
+\section{Data Quantity}
+
+High-resolution image capture produces significant data volumes:
+\begin{itemize}
+	\item Single images: 5--20\,MB
+	\item 1080p video: 3--10\,GB per hour
+\end{itemize}
+
+Frame-based capture was primarily used to support real-time inference.
+
+% ============================================================
+\section{Data Quality}
+
+The IMX477 provides high-quality image data due to its sensor characteristics, optical
+flexibility, and stable exposure after calibration. High-quality input data directly
+improves inference reliability \cite{Droissart2021,Delussu2024}.
+
+% ============================================================
+\section{Hardware Constraints}
+
+System constraints include limited compute capacity compared to GPU-based platforms,
+thermal sensitivity without cooling, SD card wear, CSI cable fragility, and reduced
+frame rates at high resolutions \cite{UsingNAS:2025}.
+
+% ============================================================
+\section{Hardware Dimensions}
+
+Physical dimensions of major components are summarized below:
+\begin{itemize}
+	\item Raspberry Pi 5: 85\,mm $\times$ 56\,mm $\times$ 17\,mm
+	\item IMX477 module: 38\,mm $\times$ 38\,mm
+	\item 6\,mm lens: approx.\ 30\,mm $\times$ 34\,mm
+\end{itemize}
+
+% ============================================================
+\section{Summing Up All}
+
+The presented hardware platform offers a balanced and low-cost solution for embedded
+computer vision. Combined with AI acceleration and effective thermal management, the
+system is well suited for real-time bird detection and long-term ecological monitoring
+\cite{Jolles:2021,Wilkinson2021,Brook2025}.
